@@ -27,6 +27,7 @@ bool interpTime(ITime* t);                            // false = nothing to inte
 bool onStack(const void* p);
 // the interpolated value (kept in e) or 0 to keep the original
 const float* trackMatrix(IE* e, const float* w, const ITime& t);
+const float* trackBone(IE* e, const float* w, const ITime& t);   // the same with the blend used for bones (screwMat)
 const float* trackVec3(IE* e, const float* v, const ITime& t);
 void interpClockFrameBegin();
 void interpClockFrameEnd();

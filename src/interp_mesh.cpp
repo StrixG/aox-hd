@@ -173,7 +173,7 @@ static void __fastcall HNodeMul(void* self, void* edx, float* out, char* node, v
             float* local = (float*)((char*)part + 0x18);
             IE* el = getIE(local, part, 11);
             el->seen = gNowMs;
-            const float* ml = trackMatrix(el, local, t);
+            const float* ml = trackBone(el, local, t);
             if (ml) { memcpy(savedLocal, local, 64); memcpy(local, ml, 64); pl = local; }
         }
     }
@@ -216,8 +216,9 @@ static PFNBONE oBone;
 // 0x81b210 (thiscall on mesh+0x518: st*, bone) returns the bone's matrix, evaluating parents recursively. The engine
 // blends the two slots of st key by key in each bone's LOCAL space, so a separately keyed bone (a peasant's pickaxe)
 // travels on a chord while the arm chain swings on an arc. At the top level of a call with both slots active the bone
-// is evaluated for slot A alone and slot B alone and the results are blended as rigid transforms instead: things
-// attached to each other at both keys stay attached at any weight.
+// is evaluated for slot A alone and slot B alone and the results are blended as screw motions instead: things attached
+// to each other at both keys stay attached at any weight, even if their pivots are apart (separate rotation + position
+// blending drifts by pivot distance * (1 - cos(half the turn)): the pickaxe left the hands in a fast swing).
 static int gBoneDepth;
 static float gBoneOut[64][16]; static unsigned gBoneOutN;
 static void* __fastcall HBone(void* anims, void* edx, int* st, int bone) {
@@ -230,7 +231,7 @@ static void* __fastcall HBone(void* anims, void* edx, int* st, int bone) {
         memcpy(Bm, oBone(anims, edx, sb, bone), 64);
         gBoneDepth--;
         float* out = gBoneOut[gBoneOutN++ & 63];
-        lerpMat(out, A, Bm, w);
+        screwMat(out, A, Bm, w);
         return out;
     }
     gBoneDepth++;

@@ -60,7 +60,7 @@ mixed endings have broken scripted edits before. Modules:
   original size, and swapping the buffer pointer crashes. Original contents are kept (`gOv`) so buffers can be
   re-patched after a resolution change.
 - *Render interpolation* (30 Hz ticks → render rate; `interp_track`, `interp_mesh`, `interp_ground`, `frame`): hooks on Mesh::Update variants, `0x7976d0` (node matrix),
-  `0x7977a0` (selection ring), HP-bar patch at `0x799f6c`, bone eval `0x81b210` (model-space blend),
+  `0x7977a0` (selection ring), HP-bar patch at `0x799f6c`, bone eval `0x81b210` (model-space screw blend, `screwMat`),
   SetAnimA/B, frame hook `0x6da8b0` (per-frame phase + restoring pending blended poses). Never write
   interpolated values into scene nodes in place — the render code updates node data itself.
 - *Mouse wheel* (`window`, `wheel`): a thread subclasses the `"eXigo Gui"` window; wheel scrolls GUI lists or zooms the camera.
