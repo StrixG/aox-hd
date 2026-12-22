@@ -77,6 +77,7 @@ Name: "{autodesktop}\{cm:Shortcut}"; Filename: "{app}\ExigoHD.exe"; WorkingDir: 
 Filename: "{app}\ExigoHD.exe"; WorkingDir: "{app}"; Description: "{cm:RunGame}"; Flags: nowait postinstall skipifsilent unchecked
 
 [UninstallDelete]
+Type: files; Name: "{app}\aoxhook.log"
 Type: dirifempty; Name: "{app}\xmlmod"
 
 [Code]
