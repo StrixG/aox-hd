@@ -3,6 +3,8 @@
 #include <windows.h>
 #include "cvars.h"
 #include "frame.h"
+#include "frame_rate.h"
+#include "game_clock.h"
 #include "interp.h"
 #include "libxml_proxy.h"
 #include "msaa.h"
@@ -15,10 +17,12 @@
 BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     if (reason != DLL_PROCESS_ATTACH) return TRUE;
     initLibxml();
+    installGameClock();
     installResolution();
     installCvars();
     installInterpolation();
     installFrameHook();
+    installFrameRateFixes();
     installRenderFixes();
     installOptionsCentering();
     installMsaa();

@@ -27,7 +27,7 @@ python aox.py installer   # build + Inno Setup 6 (per-user install) -> build\ins
 Verification:
 - `mkexe.py` asserts the original bytes of most patches; `make_layouts.py` asserts that every template reproduces all
   sample builds and fits the original file size.
-- `aox.py test` checks the hook helpers and compares the DLL's template evaluator with the Python one.
+- `aox.py test` checks the hook helpers, bone blending, camera smoothing at different FPS and compares the DLL's template evaluator with the Python one.
 - Smoke test = launch `ExigoHD.exe` from the game folder, wait ~25 s, check the process is alive, stop it by PID.
   **Always check `tasklist | grep -i exigo` first** — if the game is running the user is playing: don't launch,
   kill, or deploy; ask. Never run game tests in the background.
@@ -63,6 +63,12 @@ mixed endings have broken scripted edits before. Modules:
   `0x7977a0` (selection ring), HP-bar patch at `0x799f6c`, bone eval `0x81b210` (model-space screw blend, `screwMat`),
   SetAnimA/B, frame hook `0x6da8b0` (per-frame phase + restoring pending blended poses). Never write
   interpolated values into scene nodes in place — the render code updates node data itself.
+- *Frame-rate independence* (`frame_rate`, `camera_math`, `game_clock`): code that advanced by a fixed step per frame now goes by
+  time, the original constants being "per 1/30 s" (`kRefFps`). `0x4b4de0` (match camera: turn/zoom keys, smoothing, return to
+  centre) is reimplemented and called from `0x443927`; `0x4a8d70` (score screen count-up) is replaced. IAT `GetTickCount`
+  (`0x9b1178`) → a 1 ms clock (the system one steps by 15.6 ms). Checked and already time- or tick-driven: GUI animators, fades,
+  water, sound, briefing text, movies (drawn once per video frame), particles/physics/weather (run in the tick `0x707350`).
+  Still in 30 Hz steps at any FPS: scripted camera flights (`0x43f230`, `0x4b4a30`, `0x795090` use game time `+0x4ec`).
 - *Mouse wheel* (`window`, `wheel`): a thread subclasses the `"eXigo Gui"` window; wheel scrolls GUI lists or zooms the camera.
 - *Alt+F4* (`window`, `close_confirm`): the window procedure sets a flag, the confirmation runs from the frame hook.
 - *Engine bug fixes* (`render_fixes`): fog-refresh alpha, shadow of unstarted buildings.
