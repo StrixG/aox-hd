@@ -4,7 +4,7 @@
   python aox.py exe         Exigo.exe -> build/ExigoHD.exe
   python aox.py dll         src/*.cpp -> build/aoxhook.dll (MSVC x86)
   python aox.py layouts     layouts/  -> build/xmlmod/layouts/
-  python aox.py test        hook helpers; the DLL's template evaluator against the generator
+  python aox.py test        hook helpers; bone blending; the DLL's template evaluator against the generator
   python aox.py build       all of the above
   python aox.py deploy      copy build/ into the game folder (refuses while the game is running)
   python aox.py installer   build + Inno Setup -> build/installer/
@@ -47,6 +47,9 @@ def test():
     h = os.path.join(BUILD, 'obj', 'test_hook.exe')
     msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_hook.cpp'), os.path.join(ROOT, 'src', 'hook.cpp'), h))
     if subprocess.run([h]).returncode: sys.exit('hook test failed')
+    m = os.path.join(BUILD, 'obj', 'test_interp.exe')
+    msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_interp.cpp'), os.path.join(ROOT, 'src', 'interp_math.cpp'), m))
+    if subprocess.run([m]).returncode: sys.exit('interpolation test failed')
     t = os.path.join(BUILD, 'obj', 'eval_templates.exe')
     msvc('/O2 /MT "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'eval_templates.cpp'),
          *(os.path.join(ROOT, 'src', f) for f in ('layout_template.cpp', 'resolution.cpp', 'hook.cpp')), t))

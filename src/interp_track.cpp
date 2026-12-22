@@ -91,6 +91,11 @@ const float* trackMatrix(IE* e, const float* w, const ITime& t) {
     lerpMat(e->out, e->prev, e->cur, t.a);
     return e->out;
 }
+const float* trackBone(IE* e, const float* w, const ITime& t) {
+    if (!trackAdvance(e, w, 16, 12, t)) return 0;
+    screwMat(e->out, e->prev, e->cur, t.a);
+    return e->out;
+}
 const float* trackVec3(IE* e, const float* v, const ITime& t) {
     if (!trackAdvance(e, v, 3, 0, t)) return 0;
     for (int i = 0; i < 3; i++) e->out[i] = e->prev[i] + (e->cur[i] - e->prev[i]) * t.a;
