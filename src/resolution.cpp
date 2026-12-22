@@ -108,8 +108,7 @@ static void redirectCall(unsigned va, unsigned target, void* fn) {
 }
 void installResolution() {
     static const unsigned char orig[] = { 0x8b, 0x4c, 0x24, 0x04, 0x33, 0xc0 };                         // mov ecx,[esp+4]; xor eax,eax
-    if (memcmp((void*)0x45fcc0, orig, sizeof orig) != 0) return;
-    patchJump(0x45fcc0, 0, 5, (void*)ResHeightStub);
+    if (!patchJump(0x45fcc0, orig, sizeof orig, (void*)ResHeightStub)) return;
     redirectCall(0x5645ae, 0x461150, (void*)HSetMode);  // start-up
     redirectCall(0x564723, 0x461150, (void*)HSetMode);  // main loop, mode changed
     redirectCall(0x564f3f, 0x461150, (void*)HSetMode);

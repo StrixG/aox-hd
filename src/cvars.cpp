@@ -44,7 +44,7 @@ void installCvars() {
     CvarHandle* h = &gSkipIntro; patchBytes(0x56463b, movOrig, &h, 4);
     // undo the old unconditional skip (jmp) if the exe still carries it
     static const unsigned char jmpSkip[6] = { 0xe9, 0x89, 0x00, 0x00, 0x00, 0x90 }, jne[6] = { 0x0f, 0x85, 0x88, 0x00, 0x00, 0x00 };
-    patchBytes(0x56464a, jmpSkip, jne, 6);
+    if (memcmp((void*)0x56464a, jmpSkip, 6) == 0) patchBytes(0x56464a, 0, jne, 6);   // normally absent: not an error
     // Options screen cvar list: unused slot gfx_MipBiasForUnitPortrait -> ui_SkipIntro (checkbox in Gui\Options.xml)
     const char* oldName = (const char*)0x9ba838; const char* newName = kSkipIntro;
     patchBytes(0xa70b70, &oldName, &newName, 4);

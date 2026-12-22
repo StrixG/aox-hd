@@ -27,7 +27,7 @@ python aox.py installer   # build + Inno Setup 6 (per-user install) -> build\ins
 Verification:
 - `mkexe.py` asserts the original bytes of most patches; `make_layouts.py` asserts that every template reproduces all
   sample builds and fits the original file size.
-- `aox.py test` compares the DLL's template evaluator with the Python one.
+- `aox.py test` checks the hook helpers and compares the DLL's template evaluator with the Python one.
 - Smoke test = launch `ExigoHD.exe` from the game folder, wait ~25 s, check the process is alive, stop it by PID.
   **Always check `tasklist | grep -i exigo` first** — if the game is running the user is playing: don't launch,
   kill, or deploy; ask. Never run game tests in the background.
@@ -71,7 +71,8 @@ mixed endings have broken scripted edits before. Modules:
   hooks. dgVoodoo (`D3D9.dll`, `dgVoodoo.conf`) must keep `Antialiasing = appdriven`.
 
 `hookFn(va, expectedBytes, n, hook)` only patches when the prologue bytes match — new hooks need the exact
-first whole instructions (no relative branches).
+first whole instructions (no relative branches), 5..27 bytes. Skipped patches are reported in `aoxhook.log` next to
+the exe (created only on failure): check it first when a feature silently does not work.
 
 **Layout templates (`make_layouts.py`)**: builds the GUI files with the original transformations
 (`anchor_xml.py` = v1-derived anchoring, `center_xml.py` = centre 1280x1024 menus, `desktop()`,
