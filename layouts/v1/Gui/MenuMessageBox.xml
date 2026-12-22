@@ -1,0 +1,80 @@
+
+<CGuiObject Class="CGuiWindow" Name="MessageBox" ObjectRect="0 0 100 100">
+  <Property Name="Background">Gui\Spacer.gtex</Property>
+  <Property Name="Visible">no</Property>
+  <Property Name="TextureFrame">Gui\Frame\Win_main_000.gtex</Property>
+  <Property Name="FrameSize">0</Property>
+  <Property Name="ClientRect">4 4 96 96</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 312 148</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">MessageBox</Property>
+<Children>
+  <CGuiObject Class="CGuiLabel" Name="TopDesign2" ObjectRect="-10 -10 278 0">
+    <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+    <Property Name="BackgroundColor">0xffffffff</Property>
+    <Property Name="FocusMode">8</Property>
+    <Property Name="Visible">no</Property>
+    <Property Name="ClientRect">0 0 288 10</Property>
+  </CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="BottomDesign2" ObjectRect="-10 41 278 51">
+    <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+    <Property Name="BackgroundColor">0xffffffff</Property>
+    <Property Name="FocusMode">8</Property>
+    <Property Name="ClientRect">0 0 288 10</Property>
+  </CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="Caption" ObjectRect="0 0 0 0">
+    <Property Name="Visible">no</Property>
+    <Property Name="Font">MenuFontSmall</Property>
+    <Property Name="FontColor">fff4cb</Property>
+  </CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="Text" ObjectRect="134 16 134 28">
+    <Property Name="ClientRect">0 0 0 12</Property>
+    <Property Name="Align">Middle</Property>
+    <Property Name="Font">MenuFontBig</Property>
+    <Property Name="FontColor">fff4cb</Property>
+  </CGuiObject>
+ <CGuiObject Class="CGuiButton" Name="Button1" ObjectRect="0 0 0 0">
+    <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+    <Property Name="FocusMode">0</Property>
+    <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+    <Property Name="FrameSize">0</Property>
+    <Property Name="Text">Ok</Property><Property Name="Font">MenuFontSmall</Property>
+    <Property Name="FontColor">fff4cb</Property>
+    <Property Name="AdditionalOffset">0 -2</Property>
+    <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+    <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+    <Property Name="SinkSize">2</Property>
+  </CGuiObject>
+  <CGuiObject Class="CGuiButton" Name="Button2" ObjectRect="0 0 0 0">
+    <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+    <Property Name="FocusMode">0</Property>
+    <Property Name="Visible">no</Property>
+    <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+    <Property Name="FrameSize">0</Property>
+    <Property Name="Font">MenuFontSmall</Property>
+    <Property Name="FontColor">fff4cb</Property>
+    <Property Name="AdditionalOffset">0 -2</Property>
+    <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+    <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+    <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    <Property Name="SinkSize">2</Property>
+  </CGuiObject>
+  <CGuiObject Class="CGuiButton" Name="Button3" ObjectRect="0 0 0 0">
+    <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+    <Property Name="FocusMode">0</Property>
+    <Property Name="Visible">no</Property>
+    <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+    <Property Name="FrameSize">0</Property>
+    <Property Name="Font">MenuFontSmall</Property>
+    <Property Name="FontColor">fff4cb</Property>
+    <Property Name="AdditionalOffset">0 -2</Property>
+    <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+    <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+    <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    <Property Name="SinkSize">2</Property>
+  </CGuiObject>
+</Children>
+</CGuiObject>
+

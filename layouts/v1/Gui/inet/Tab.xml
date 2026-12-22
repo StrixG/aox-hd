@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiButton" Name="Tab" ObjectRect="4 4 144 43">
+  <Property Name="Background"></Property>
+  <Property Name="FocusMode">NoFocus</Property>
+  <Property Name="Frame">Sunken</Property>
+  <Property Name="TextureFrame">Gui\Button\tabSU_off_000.gtex</Property>
+  <Property Name="ClientRect">0 0 140 39</Property>
+  <Property Name="Font">GameFontNormal</Property>
+  <Property Name="FontColor">ffe9d09e</Property>
+  <Property Name="HighlightedFontColor">ffe7b7</Property>
+  <Property Name="FadeDisabled">no</Property>
+  <Property Name="PressedTextureFrame">Gui\Button\tabSU_on_000.gtex</Property>
+  <Property Name="ToggleButton">yes</Property>
+  <Property Name="Sensitive">yes</Property>
+</CGuiObject>

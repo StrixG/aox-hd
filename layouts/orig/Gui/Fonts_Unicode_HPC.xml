@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FontResources>
+
+<!-- generated fonts -->
+<Font Name="GameFontGiant"   File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="28"/>
+<Font Name="GameFontBiggest" File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="22"/>
+<Font Name="GameFontBig"     File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="20"/>
+<Font Name="GameFontMedium"  File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="18"/>
+<Font Name="GameFontNormal"  File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="16"/>
+<Font Name="GameFontNfo"  File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="16"/>
+<Font Name="GameFontSmall"   File="Gui\Fonts\StrayhornMTStd-Regular-Glyph.otf" Size="14"/>
+<Font Name="ExigoH" File="Gui\Fonts\Exigo_human.ttf" Size="24"/>
+
+<!-- pixeled fonts -->
+<Font Name="MenuFontSmall"   File="Gui\Fonts\HadrianCE.otf" Size="20" PixelSize="0" Tracking1="3" Tracking2="2" />
+<Font Name="MenuFontMed"     File="Gui\Fonts\HadrianCE.otf" Size="22" PixelSize="0" Tracking1="3" Tracking2="2" />
+<Font Name="MenuFontBig"     File="Gui\Fonts\HadrianCE.otf" Size="24" PixelSize="0" Tracking1="3" Tracking2="2" />
+
+<!-- temp: generated saved fonts
+
+<Font Name="save1" File="Gui\Fonts\HadrianCE.otf" Size="14" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian14.tga"/>
+<Font Name="save2" File="Gui\Fonts\HadrianCE.otf" Size="16" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian16.tga"/>
+<Font Name="save3" File="Gui\Fonts\HadrianCE.otf" Size="18" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian18.tga"/>
+<Font Name="save4" File="Gui\Fonts\HadrianCE.otf" Size="20" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian20.tga"/>
+<Font Name="save5" File="Gui\Fonts\HadrianCE.otf" Size="22" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian22.tga"/>
+<Font Name="save6" File="Gui\Fonts\HadrianCE.otf" Size="24" Shadow="no" PixelSize="0" Tracking1="3" Tracking2="2" Save="c:\Hadrian24.tga"/>
+-->
+<!-- alias for compatibility -->
+<FontAlias AliasName="Gui\InfoPanel\FontBig.gtex"        FontName="GameFontBig"/>
+<FontAlias AliasName="Gui\InfoPanel\FontNormal.gtex"     FontName="GameFontNormal"/>
+<FontAlias AliasName="Gui\InfoPanel\FontSmall.gtex"      FontName="GameFontSmall"/>
+<FontAlias AliasName="Gui\!Font22.tga"                   FontName="GameFontNormal"/>
+<FontAlias AliasName="Gui\!Font29.tga"                   FontName="GameFontBig"/>
+<FontAlias AliasName="Gui\Garamond19.tga"                FontName="GameFontNormal"/>
+<FontAlias AliasName="Gui\Hadrian20.tga"                 FontName="MenuFontSmall"/>
+<FontAlias AliasName="Gui\Hadrian22.tga"                 FontName="MenuFontMed"/>
+<FontAlias AliasName="Gui\Hadrian24.tga"                 FontName="MenuFontBig"/>
+<FontAlias AliasName="Gui\Hadrian33.tga"                 FontName="MenuFontBig"/>
+
+<!-- patch font table with icons -->
+
+</FontResources>

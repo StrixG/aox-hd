@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="LoadDialog" ObjectRect="446 51 939 595">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 487 537</Property>
+  <Property Name="PickupRect">0 0 493 544</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">LoadSaveDialog</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Load_Title" ObjectRect="-1 8 480 42">
+      <Property Name="ClientRect">0 0 481 34</Property>
+      <Property Name="Text">Load Game</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiFileList" Name="SavedgameListItv" ObjectRect="4 75 474 377">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="BackgroundColor">aaffffff</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">8 7 462 295</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">fffefefe</Property>
+      <Property Name="HighlightedFontColor">ffde6d</Property>
+      <Property Name="FocusedFontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TOpline_2" ObjectRect="-2 33 482 71">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="ClientRect">0 0 484 38</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="bottomline" ObjectRect="-2 438 482 476">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="ClientRect">0 0 484 38</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="DeleteBtn" ObjectRect="9 390 219 438">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 210 48</Property>
+      <Property Name="Text">Delete Game</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="LoadGameBtn" ObjectRect="261 390 471 438">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 210 48</Property>
+      <Property Name="Text">Load Game</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="CloseBtn" ObjectRect="138 469 348 517">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 210 48</Property>
+      <Property Name="Text">Close</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

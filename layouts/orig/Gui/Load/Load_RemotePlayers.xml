@@ -1,0 +1,756 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="Load_RemotePlayers" ObjectRect="2 89 1278 787">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1270 696</Property>
+  <Property Name="PickupRect">0 0 1276 698</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">Load_remotePLayers</Property>
+  <Children>
+    <CGuiObject Class="CGuiWindow" Name="player1" ObjectRect="907 5 1267 47">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player2" ObjectRect="906 57 1266 99">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 42</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player3" ObjectRect="906 109 1266 151">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player4" ObjectRect="906 161 1266 203">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player5" ObjectRect="906 213 1266 255">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player6" ObjectRect="906 265 1266 307">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player7" ObjectRect="906 317 1266 359">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player8" ObjectRect="906 369 1266 411">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player9" ObjectRect="906 421 1266 463">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player10" ObjectRect="906 473 1266 515">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player11" ObjectRect="906 525 1266 567">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="player12" ObjectRect="906 577 1266 619">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 360 50</Property>
+      <Property Name="PickupRect">0 0 360 42</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">player1</Property>
+      <Children>
+        <CGuiObject Class="CGuiProgressBar" Name="PlayerLoadProgress" ObjectRect="38 7 358 36">
+          <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">17 0 305 30</Property>
+          <Property Name="Value">100</Property>
+          <Property Name="ProgressImage">Gui\Frame\Statsbar_000.gtex</Property>
+          <Property Name="ProgressEndImage">Gui\Frame\Statsbar_001.gtex</Property>
+          <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+          <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+          <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+          <Property Name="Font"></Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerName" ObjectRect="62 10 330 32">
+          <Property Name="Text">Player Name</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HumanNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="FallenNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="Icon">Gui\ikons\Summoner_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="BeastNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="Background">Gui\ikons\beastchampion_000.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="CustomNationIcon_Lbl" ObjectRect="11 4 43 36">
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Unitportrait" ObjectRect="8 0 59 42">
+          <Property Name="Background">Gui\Frame\Loaderportrait.gtex</Property>
+          <Property Name="FocusMode">Transparent</Property>
+          <Property Name="Visible">no</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="AlwaysOnTop">yes</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

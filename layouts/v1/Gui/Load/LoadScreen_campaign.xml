@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="LoadScreen" ObjectRect="0 1 1280 1025">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="FocusMode">Transparent</Property>
+  <Property Name="ClientRect">0 0 1280 1024</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">LoadScreen</Property>
+  <Children>
+    <CGuiObject Class="CGuiTextBox" Name="Load_mapdescription" ObjectRect="110 837 1190 1007">
+      <Property Name="Background"></Property>
+      <Property Name="BackgroundColor">0</Property>
+      <Property Name="Disabled">yes</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="Font">GameFontBiggest</Property>
+      <Property Name="FontColor">00ffffff</Property>
+      <Property Name="HScrollBarMode">Off</Property>
+      <Property Name="VScrollBarMode">Off</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Load_Mapplaceholder" ObjectRect="-1 62 1279 798">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="PickupRect">0 0 1280 736</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Load_Mapplaceholder</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Load_border down" ObjectRect="1 798 1279 813">
+      <Property Name="Background">Gui\Frame\win_subdiv_bg.gtex</Property>
+      <Property Name="TextureFrame">Gui\Frame\win_subdiv_brd_000.gtex</Property>
+      <Property Name="ClientRect">16 3 1262 12</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Load_border_up2" ObjectRect="1 48 1280 63">
+      <Property Name="Background">Gui\Frame\win_subdiv_bg.gtex</Property>
+      <Property Name="TextureFrame">Gui\Frame\win_subdiv_brd_000.gtex</Property>
+      <Property Name="ClientRect">16 3 1263 12</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Load_border_up" ObjectRect="0 0 1280 6">
+      <Property Name="Background">Gui\Frame\win_subdiv.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Load_border_down2" ObjectRect="0 1016 1280 1024">
+      <Property Name="Background">Gui\Frame\win_subdiv.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="LoadProgress" ObjectRect="305 789 976 825">
+      <Property Name="Background">Gui\Frame\loader_bg_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">15 -1 660 34</Property>
+      <Property Name="ProgressImage">Gui\Frame\loaderbar_000.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\Frame\loaderbar_001.gtex</Property>
+      <Property Name="LeftImage">Gui\Frame\loader_000.gtex</Property>
+      <Property Name="RightImage">Gui\Frame\loader_002.gtex</Property>
+      <Property Name="TiledBorder">Gui\Frame\loader_001.gtex</Property>
+      <Property Name="Font">GameFontBiggest</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LoadTitlebg" ObjectRect="321 38 953 74">
+      <Property Name="Background">Gui\white.gtex</Property>
+      <Property Name="BackgroundColor">80010101</Property>
+      <Property Name="FocusMode">8</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Load_Titlelabel" ObjectRect="305 32 976 79">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="Text">Demo</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

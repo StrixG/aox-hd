@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ReplayControlDlg" ObjectRect="756 53 1020 275">
+  <Property Name="Background">Gui\Hud\replaybg.gtex</Property>
+  <Property Name="BackgroundMode">OnlyOnce</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">6 25 261 215</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 264 222</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">ReplayControlDlg</Property>
+  <Children>
+    <CGuiObject Class="CGuiButton" Name="AutoCamBtn" ObjectRect="194 1 249 56">
+      <Property Name="Background"></Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text">Cam</Property>
+      <Property Name="ToggleButton">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="PlayBtn" ObjectRect="1 1 56 56">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replayplay_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="PauseBtn" ObjectRect="1 1 56 56">
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replaypause_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="FasterBtn" ObjectRect="193 67 248 122">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replayffw_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="SlowerBtn" ObjectRect="1 68 56 123">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replayrew_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="FogofWarBtn" ObjectRect="65 1 120 56">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replayfow_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="ShowPlayerBtn" ObjectRect="130 1 185 56">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Icon">Gui\ikons\replayplayer_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="ReplayProgress" ObjectRect="8 147 243 176">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="ClientRect">16 0 219 28</Property>
+      <Property Name="Total">3749</Property>
+      <Property Name="Value">830</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\XPBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\XPBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ReplaySpeedTag" ObjectRect="73 73 180 96">
+      <Property Name="Align">Top</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="Text">Game Speed</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ReplaySpeedLbl" ObjectRect="75 91 175 121">
+      <Property Name="ClientRect">0 0 100 30</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">GameFontGiant</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ReplaySpeedTag_2" ObjectRect="72 122 179 145">
+      <Property Name="Align">Top</Property>
+      <Property Name="ToolTip"></Property>
+      <Property Name="Text">Progress</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff6d</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

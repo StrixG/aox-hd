@@ -1,0 +1,133 @@
+#include "resolution.h"
+#include "game.h"
+#include "hook.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// ---- resolution table ----
+// The game knows a mode by its width only (helper 0x45fcc0: width -> height), but the ui_Resolution cvar keeps the
+// whole text picked in Options ("2560x1080"), so modes of the same width are told apart by that text.
+// Sorted by width, then height. The desktop mode of the primary monitor is added on first use; layouts need at least
+// 1280x1024-class space, so only modes >= 1280 wide and >= 1024 high qualify; the GUI MaxSize (mkexe.py) caps them at 8192.
+#define MAXRES 48
+static int gRes[MAXRES][2] = {
+    {800,600}, {1024,768}, {1280,1024}, {1600,1200}, {1680,1050}, {1920,1080}, {1920,1200}, {1920,1440}, {2048,1152},
+    {2560,1080}, {2560,1440}, {2560,1600}, {2880,1800}, {3200,1800}, {3440,1440}, {3840,1080}, {3840,1600}, {3840,2160},
+    {5120,1440}, {5120,2160}, {5120,2880}, {7680,2160}, {7680,4320} };
+static int gResN = 23;
+static int gDeskW, gDeskH;
+static volatile bool gResReady;
+static bool gInstalled;                                 // false in the unit test: no game memory to look at
+static int gActW, gActH;                                // the mode that is really set, 0 before the first one
+static bool gSetting;                                   // inside the game's mode setup
+bool (*gModeSupported)(int w, int h);
+
+static bool known(int w, int h) { for (int i = 0; i < gResN; i++) if (gRes[i][0] == w && gRes[i][1] == h) return true; return false; }
+static void initRes() {
+    if (gResReady) return;
+    DEVMODEA dm; memset(&dm, 0, sizeof dm); dm.dmSize = sizeof dm;
+    if (EnumDisplaySettingsA(NULL, ENUM_CURRENT_SETTINGS, &dm)) {
+        int w = (int)dm.dmPelsWidth, h = (int)dm.dmPelsHeight, i;
+        if (w >= 1280 && h >= 1024 && w <= 8192 && h <= 8192) {
+            gDeskW = w; gDeskH = h;
+            if (!known(w, h) && gResN < MAXRES) {
+                for (i = gResN; i > 0 && (gRes[i - 1][0] > w || (gRes[i - 1][0] == w && gRes[i - 1][1] > h)); i--) { gRes[i][0] = gRes[i - 1][0]; gRes[i][1] = gRes[i - 1][1]; }
+                gRes[i][0] = w; gRes[i][1] = h; gResN++;
+            }
+        }
+    }
+    gResReady = true;
+}
+// height for a bare width: the desktop mode, else the mode closest to 16:9
+static int defaultHeight(int w) {
+    if (w == gDeskW) return gDeskH;
+    int best = 0;
+    for (int i = 0; i < gResN; i++) if (gRes[i][0] == w && (!best || abs(gRes[i][1] * 16 - w * 9) < abs(best * 16 - w * 9))) best = gRes[i][1];
+    return best;
+}
+// ui_Resolution: handle 0xac3a98, manager 0x10f4b88 (slot 0xb8 = get string, thiscall; slot 0xcc = set, cdecl)
+static void* cvarMgr() { return gInstalled ? *(void**)0x10f4b88 : 0; }
+static bool cvarMode(int* w, int* h) {
+    void* mgr = cvarMgr(); int id = mgr ? *(int*)0xac3a98 : 0;
+    if (!id) return false;
+    typedef const char* (__fastcall *PFNGETS)(void*, void*, int);
+    const char* s = ((PFNGETS)(*(void***)mgr)[0xb8 / 4])(mgr, 0, id);
+    return s && sscanf(s, "%dx%d", w, h) == 2 && known(*w, *h);
+}
+static void setCvarMode(int w, int h) {
+    void* mgr = cvarMgr(); int id = mgr ? *(int*)0xac3a98 : 0;
+    if (!id) return;
+    char b[32]; sprintf(b, "%dx%d", w, h);
+    void* str;                                          // the engine's refcounted string: 0x4543e0 = from char*, 0x43f980 = release
+    ((void (__fastcall*)(void*, void*, const char*))0x4543e0)(&str, 0, b);
+    ((void (__cdecl*)(void*, int, void*))(*(void***)mgr)[0xcc / 4])(mgr, id, str);
+    ((void (__fastcall*)(void*, void*))0x43f980)(&str, 0);
+}
+extern "C" int __cdecl ResHeight(int w) {
+    initRes();
+    int cw, ch;
+    if (!gSetting && gActW == w) return gActH;          // the cvar may already hold the next mode
+    if (cvarMode(&cw, &ch) && cw == w) return ch;
+    return defaultHeight(w);
+}
+// replaces Exigo's width->height helper at 0x45fcc0 (cdecl, result in eax, keeps edx like the original)
+static __declspec(naked) void ResHeightStub() {
+    __asm { push edx
+            push dword ptr [esp + 8]
+            call ResHeight
+            add esp, 4
+            pop edx
+            ret }
+}
+// 0x461150 = set the display mode from the cvars, returns success in al. When the new mode is refused, the previous one
+// is put back (cvar, GUI folder of the VFS, device), otherwise the next start would fall back to 1024x768.
+static bool setMode(int w) {
+    gSetting = true;
+    bool ok = ((bool (__cdecl*)(int))0x461150)(w);
+    gSetting = false;
+    if (ok) { unsigned char* g = guiManager(); gActW = *(int*)(g + 0x6678); gActH = *(int*)(g + 0x667c); }
+    return ok;
+}
+static bool __cdecl HSetMode(int w) {
+    if (setMode(w)) return true;
+    if (!gActW) return false;                           // at start-up the game has its own fallback
+    setCvarMode(gActW, gActH);
+    ((void (__fastcall*)(void*, void*, int))0x4eb800)((void*)0xecb9ac, 0, gActW);
+    return setMode(w);
+}
+// The game re-creates the mode when the cvar's width differs from the current one (0x460810): report a mismatch
+// for the same width with another height, too.
+static int __cdecl HCurrentWidth() {
+    int w = ((int (__cdecl*)())0x460810)(), cw, ch;
+    return cvarMode(&cw, &ch) && cw == gActW && ch != gActH ? -1 : w;
+}
+static void redirectCall(unsigned va, unsigned target, void* fn) {
+    unsigned char orig[5] = { 0xe8 }; *(int*)(orig + 1) = (int)(target - (va + 5));
+    patchCall(va, orig, 5, fn);
+}
+void installResolution() {
+    static const unsigned char orig[] = { 0x8b, 0x4c, 0x24, 0x04, 0x33, 0xc0 };                         // mov ecx,[esp+4]; xor eax,eax
+    if (memcmp((void*)0x45fcc0, orig, sizeof orig) != 0) return;
+    patchJump(0x45fcc0, 0, 5, (void*)ResHeightStub);
+    redirectCall(0x5645ae, 0x461150, (void*)HSetMode);  // start-up
+    redirectCall(0x564723, 0x461150, (void*)HSetMode);  // main loop, mode changed
+    redirectCall(0x564f3f, 0x461150, (void*)HSetMode);
+    redirectCall(0x49385b, 0x460810, (void*)HCurrentWidth);   // Options applied
+    redirectCall(0x43a304, 0x460810, (void*)HCurrentWidth);   // profile's Config.con loaded
+    gInstalled = true;
+}
+// "1280x1024&#10;1920x1080..." for the Options resolution combo: modes from 1280 up that the adapter can set
+// (the game refuses the others) and the current one
+int resList(char* out, int cap) {
+    int n = 0;
+    initRes();
+    for (int i = 0; i < gResN; i++) {
+        int w = gRes[i][0], h = gRes[i][1];
+        if (w < 1280 || (gModeSupported && !gModeSupported(w, h) && !(w == gActW && h == gActH))) continue;
+        char b[40]; int k = sprintf(b, "%s%dx%d", n ? "&#10;" : "", w, h);
+        if (n + k >= cap) break;
+        memcpy(out + n, b, k); n += k;
+    }
+    return n;
+}

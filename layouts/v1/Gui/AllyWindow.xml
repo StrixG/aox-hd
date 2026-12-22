@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="AllyWindow" ObjectRect="114 377 1219 642">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 1099 258</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 1105 265</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">AllyWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="-1 58 1094 94">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="ClientRect">0 0 1095 36</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Label1" ObjectRect="12 3 1078 37">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">1</Property>
+      <Property Name="ClientRect">0 0 1066 34</Property>
+      <Property Name="Text">Diplomacy</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="OK" ObjectRect="72 196 278 243">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Accept </Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Ally" ObjectRect="330 46 440 71">
+      <Property Name="Text">Ally</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Vision" ObjectRect="443 46 553 71">
+      <Property Name="Text">Vision</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Cancel" ObjectRect="790 197 996 244">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Cancel </Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Control" ObjectRect="540 46 687 71">
+      <Property Name="ClientRect">0 0 147 25</Property>
+      <Property Name="Text">Control</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Label2" ObjectRect="686 46 1080 71">
+      <Property Name="ClientRect">0 0 394 25</Property>
+      <Property Name="Text">Share resources</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Player1" ObjectRect="11 85 111 185">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 100 100</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="PlayerLbl" ObjectRect="62 43 338 70">
+      <Property Name="ClientRect">0 0 276 27</Property>
+      <Property Name="Text">Player</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Color Lbl" ObjectRect="5 46 99 71">
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Text">Color</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    
+  </Children>
+</CGuiObject>

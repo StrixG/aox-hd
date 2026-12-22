@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="AlliedResourceRow" ObjectRect="3 53 303 118">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 297 62</Property>
+  <Property Name="PickupRect">0 0 300 65</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="PlayerNameLbl" ObjectRect="35 2 274 32">
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffffffff</Property>
+      <Property Name="FocusMode">Transparent</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="PlayerColorLbl" ObjectRect="6 7 26 27">
+      <Property Name="Background">Gui\white.gtex</Property>
+      <Property Name="Text"></Property>
+      <Property Name="FocusMode">Transparent</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ResourceLbl" ObjectRect="2 35 285 60">
+      <Property Name="ClientRect">0 0 283 25</Property>
+      <Property Name="Text"></Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="TabSize">35</Property>
+      <Property Name="FocusMode">Transparent</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

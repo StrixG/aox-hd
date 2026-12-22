@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="EndGameMenu1280" ObjectRect="0 0 1280 1024">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 1274 1017</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">EndGame</Property>
+  <Children>
+    <CGuiObject Class="CGuiWoViewMM" Name="BackgroundObj" ObjectRect="0 0 1280 1024">
+      <Property Name="Background">sub: Gui\Gui.tga 128 86 130 88</Property>
+      <Property Name="BackgroundColor">ff000000</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="TrackMouse">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 1279 1023</Property>
+      <Property Name="MinSize">100 100</Property>
+      <Property Name="PickupRect">0 0 1279 1023</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">MenuBackground </Property>
+      <Property Name="NearCP">8.500</Property>
+      <Property Name="Fov">9.785</Property>
+      <Property Name="WoName">Gui\MainMenu.gobj</Property>
+      <Property Name="WoCameraName">cameraShape1 </Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Background" ObjectRect="0 104 1280 917">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 1280 813</Property>
+      <Property Name="PickupRect">0 0 1280 813</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Background</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="BottomDesign" ObjectRect="-3 901 1271 933">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TopDesign1" ObjectRect="-2 101 374 107">
+      <Property Name="Background">Gui\Frame\win_subdiv_tile.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="ClientRect">0 0 376 6</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TopDesign2" ObjectRect="138 158 366 164">
+      <Property Name="Background">Gui\Frame\win_subdiv_tile.gtex</Property>
+      <Property Name="ClientRect">0 0 228 6</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="GameTimeLbl" ObjectRect="73 44 362 70">
+      <Property Name="Text">Game Time: 00:05:27</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Page0" ObjectRect="366 48 592 106">
+      <Property Name="Background">Gui\Button\tabbg_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">0 0 226 58</Property>
+      <Property Name="Text">Score</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -3</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Page1" ObjectRect="592 48 818 106">
+      <Property Name="Background">Gui\Button\tabbg_000.gtex</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">0 0 226 58</Property>
+      <Property Name="Text">Units</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -3</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Page2" ObjectRect="818 48 1044 106">
+      <Property Name="Background">Gui\Button\tabbg_000.gtex</Property>
+      <Property Name="BackgroundColor">0</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">0 0 226 58</Property>
+      <Property Name="Text">Buildings</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -3</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Page3" ObjectRect="1044 48 1270 106">
+      <Property Name="Background">Gui\Button\tabbg_000.gtex</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">0 0 226 58</Property>
+      <Property Name="Text">Resources</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -3</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Page4" ObjectRect="1087 48 1269 106">
+      <Property Name="Background">Gui\Button\tabbg_000.gtex</Property>
+      <Property Name="Disabled">yes</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 157 42</Property>
+      <Property Name="Text">Details</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -3</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="MapNameLbl" ObjectRect="262 0 1002 48">
+      <Property Name="Text">Units and Buildings</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontGiant</Property>
+      <Property Name="FontColor">f7daa2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LadderLbl" ObjectRect="6 41 65 100">
+      <Property Name="Background">Gui\Frame\laddericon.tga</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 58 57</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="TeamsBtn" ObjectRect="63 114 140 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 52 33</Property>
+      <Property Name="Text">Teams</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="OkBtn" ObjectRect="965 944 1245 991">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="BackgroundColor">ffffffff</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 200 42</Property>
+      <Property Name="Text">Ok</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="SaveReplayBtn" ObjectRect="630 944 950 991">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="BackgroundColor">ffffffff</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 289 42</Property>
+      <Property Name="Text">Save Replay</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="UnitScoreBtn" ObjectRect="363 114 588 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">Sunken</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 200 33</Property>
+      <Property Name="Text">Unit Score</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">fff4cb</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column0" ObjectRect="366 114 518 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Units Produced</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column1" ObjectRect="516 114 668 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Units Killed</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column2" ObjectRect="666 114 818 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Units Lost</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column3" ObjectRect="816 114 968 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Mercenaries</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column4" ObjectRect="966 114 1118 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Largest Army</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Column5" ObjectRect="1116 114 1268 163">
+      <Property Name="Background"></Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Button\tabU_off_000.gtex</Property>
+      <Property Name="ClientRect">26 19 127 33</Property>
+      <Property Name="Text">Experience</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\tabU_on_000.gtex</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">-1</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="PlayerRow" ObjectRect="0 171 1266 231">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">1 0 1269 61</Property>
+      <Property Name="PickupRect">0 0 1266 60</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">PlayerRow</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="AllyColorBtn" ObjectRect="18 937 310 967">
+      <Property Name="Text">Set Player Color to Ally Color</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TopDesign2_2" ObjectRect="-1 158 65 164">
+      <Property Name="Background">Gui\Frame\win_subdiv_tile.gtex</Property>
+      <Property Name="ClientRect">0 0 66 6</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Difficulty" ObjectRect="73 73 362 99">
+      <Property Name="Text">Difficulty: Harmatos viragszal</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

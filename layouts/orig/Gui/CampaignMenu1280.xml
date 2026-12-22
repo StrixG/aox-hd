@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="CampaignMenu1280" ObjectRect="0 0 1280 1024">
+  <Property Name="Background"></Property>
+  <Property Name="BackgroundColor">ffffffff</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1279 1023</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Children>
+    <CGuiObject Class="CGuiButton" Name="Campaign1" ObjectRect="1005 460 1267 581">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Empire Campaign</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Campaign1Icon" ObjectRect="1005 504 1267 583">
+      <Property Name="Background">Gui\button\button_cmp_hmn.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Align">MidRight</Property>
+      <Property Name="Font">MenuFontBig</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Campaign2" ObjectRect="1005 598 1267 719">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Fallen Campaign </Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Campaign2Icon" ObjectRect="1005 642 1267 721">
+      <Property Name="Background">Gui\button\button_cmp_fln.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Align">MidRight</Property>
+      <Property Name="Font">MenuFontBig</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Campaign3" ObjectRect="1005 736 1267 857">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Beast Campaign </Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Campaign3Icon" ObjectRect="1005 780 1267 859">
+      <Property Name="Background">Gui\button\button_cmp_bst.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Align">MidRight</Property>
+      <Property Name="Font">MenuFontBig</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="TitlePanel" ObjectRect="1019 82 1270 208">
+      <Property Name="Background">Gui\Frame\exigologo.gtex</Property>
+      <Property Name="FixedSize">yes</Property>
+      <Property Name="FixedPos">yes</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="PickupRect">0 0 251 126</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">TitlePanel</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Back" ObjectRect="1005 893 1267 958">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Back </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="DifficultyPanel" ObjectRect="1005 243 1267 308">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="ClientRect">0 0 262 65</Property>
+      <Property Name="PickupRect">0 0 262 65</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">DifficultyPanel</Property>
+      <Children>
+        <CGuiObject Class="CGuiComboBox" Name="Difficulty" ObjectRect="0 0 262 65">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+          <Property Name="BackgroundColor">0</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="FrameColor">0</Property>
+          <Property Name="ClientRect">0 0 262 51</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="PopupIcon"></Property>
+          <Property Name="FrameColor">0</Property>
+          <Property Name="Items">Difficulty: Easy&#10;Difficulty: Normal&#10;Difficulty: Hard</Property>
+          <Property Name="FontColor">e9d09e</Property>
+          <Property Name="HighlightedFontColor">ffe7b7</Property>
+          <Property Name="HighlightedBackground">Gui\Button\button_main_hl_000.gtex</Property>
+          <Property Name="Font">MenuFontBig</Property>
+          <Children>
+            <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 262 74">
+              <Property Name="Background">Gui\white.gtex</Property>
+              <Property Name="BackgroundColor">ff010101</Property>
+              <Property Name="FocusMode">Click</Property>
+              <Property Name="Visible">no</Property>
+              <Property Name="Frame">Plain</Property>
+              <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+              <Property Name="ClientRect">8 7 254 67</Property>
+              <Property Name="Font">GameFontNormal</Property>
+              <Property Name="FontColor">e9d09e</Property>
+              <Property Name="HighlightedFontColor">ffe7b7</Property>
+              <Property Name="HScrollBarMode">Off</Property>
+              <Property Name="VScrollBarMode">Off</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="TutorialBtn" ObjectRect="1005 322 1267 443">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Tutorial</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TutorialIcon" ObjectRect="1005 366 1267 445">
+      <Property Name="Background">Gui\button\button_cmp_tut.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Align">MidRight</Property>
+      <Property Name="Font">MenuFontBig</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

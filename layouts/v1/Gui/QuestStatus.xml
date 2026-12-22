@@ -1,0 +1,10 @@
+
+<CGuiObject Class="CGuiWindow" Name="QuestStatus" ObjectRect="10 220 +300 +150"><Property Name="Background">(notexture)</Property><Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property><Property Name="ClientRect">7 6 283 194</Property><Property Name="PickupRect">0 0 289 201</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">QuestStatus</Property>
+<Children>
+  <CGuiObject Class="CGuiLabel" Name="ActiveQuestsTitle" ObjectRect="7 12 264 41"><Property Name="Text">@ New Objectives:</Property><Property Name="Font">GameFontBig</Property></CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="ActiveObjectiveList" ObjectRect="13 38 264 84"><Property Name="ClientRect">0 0 251 46</Property><Property Name="Text">- Sunmalac must not die&#10;- Build 3 gyesznool</Property><Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e7d382</Property></CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="CompletedQuestTitle" ObjectRect="6 90 263 119"><Property Name="ClientRect">0 0 257 29</Property><Property Name="Text">@ Completed Objectives</Property><Property Name="Font">GameFontBig</Property></CGuiObject>
+  <CGuiObject Class="CGuiLabel" Name="CompletedQuestList" ObjectRect="13 118 264 164"><Property Name="ClientRect">0 0 251 46</Property><Property Name="Text">- Find somebody&#10;- Switch Resoution</Property><Property Name="Font">GameFontNormal</Property><Property Name="FontColor">b6b6b6</Property></CGuiObject>
+</Children>
+</CGuiObject>
+

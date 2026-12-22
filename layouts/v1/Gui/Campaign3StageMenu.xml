@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="Campaign3StageMenu" ObjectRect="1 -1 1281 1023">
+  <Property Name="Background"></Property>
+  <Property Name="BackgroundColor">ffffffff</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1279 1023</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">Campaign3stagemenu</Property>
+  <Children>
+    <CGuiObject Class="CGuiWindow" Name="DifficultyPanel" ObjectRect="662 896 924 961">
+      <Property Name="Background"></Property>
+      <Property Name="BackgroundColor">ff000000</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="ClientRect">0 0 262 65</Property>
+      <Property Name="PickupRect">0 0 262 65</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">DifficultyPanel</Property>
+      <Children>
+        <CGuiObject Class="CGuiLabel" Name="DifficultyLabel" ObjectRect="16 16 160 64">
+          <Property Name="Visible">no</Property>
+          <Property Name="Text">Difficulty:</Property>
+          <Property Name="Align">MidLeft</Property>
+          <Property Name="Font">MenuFontBig</Property>
+          <Property Name="FontColor">ffffff</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiComboBox" Name="Difficulty" ObjectRect="0 0 262 65">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+          <Property Name="BackgroundColor">0</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="FrameColor">0</Property>
+          <Property Name="ClientRect">0 0 262 50</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="PopupIcon"></Property>
+          <Property Name="FrameColor">0</Property>
+          <Property Name="Items">Difficulty: Easy&#10;Difficulty: Normal&#10;Difficulty: Hard</Property>
+          <Property Name="FontColor">e9d09e</Property>
+          <Property Name="HighlightedFontColor">ffe7b7</Property>
+          <Property Name="HighlightedBackground">Gui\Button\button_main_hl_000.gtex</Property>
+          <Property Name="Font">MenuFontBig</Property>
+          <Children>
+            <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 262 74">
+              <Property Name="Background">Gui\white.gtex</Property>
+              <Property Name="BackgroundColor">ff010101</Property>
+              <Property Name="FocusMode">Click</Property>
+              <Property Name="Visible">no</Property>
+              <Property Name="Frame">Plain</Property>
+              <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+              <Property Name="ClientRect">8 7 254 67</Property>
+              <Property Name="Font">GameFontNormal</Property>
+              <Property Name="FontColor">e9d09e</Property>
+              <Property Name="HighlightedFontColor">ffe7b7</Property>
+              <Property Name="HScrollBarMode">Off</Property>
+              <Property Name="VScrollBarMode">Off</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Title" ObjectRect="826 26 1088 74">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="Text">Beast Campaign</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="TitleBackground" ObjectRect="826 69 1088 147">
+      <Property Name="Background">Gui\button\button_cmp_bst.gtex</Property>
+      <Property Name="BackgroundColor">ff000000</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 262 75</Property>
+      <Property Name="MinSize">100 27</Property>
+      <Property Name="PickupRect">0 0 262 78</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">TitleBackground</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Chapter2Panel" ObjectRect="641 222 1277 435">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 636 213</Property>
+      <Property Name="PickupRect">0 0 636 213</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Chapter1Panel</Property>
+      <Children>
+        <CGuiObject Class="CGuiWindow" Name="BottomLbl" ObjectRect="185 183 447 205">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 262 22</Property>
+          <Property Name="PickupRect">0 0 262 22</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">BottomLbl</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="BottomLabelgf" ObjectRect="0 -42 262 23">
+              <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+              <Property Name="Text">BottomLabelgf</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TopLbl" ObjectRect="186 0 448 8">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="ChapterWnd" ObjectRect="0 5 638 185">
+          <Property Name="Background">Gui\Frame\win_campaignbg.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="BackgroundColor">eddbc1</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 638 180</Property>
+          <Property Name="PickupRect">0 0 638 180</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">Chapter1Panel</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="44 0 595 3">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="44 177 595 180">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="EpisodesLbl" ObjectRect="340 35 540 63">
+              <Property Name="Text">Episodes</Property>
+              <Property Name="Icon">GUi\ikonok\finishedquest.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="ChapterLbl" ObjectRect="171 3 471 37">
+              <Property Name="Text">Chapter I.</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontGiant</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="Interludes" ObjectRect="106 35 306 63">
+              <Property Name="Text">Interludes</Property>
+              <Property Name="Icon">Gui\Ikonok\Manacost2.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage02" ObjectRect="6 59 306 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">Season of Fire</Property>
+              <Property Name="Align">MidRight</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="AdditionalOffset">-3 0</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage03" ObjectRect="341 59 641 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">1. The Red Hills</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage04" ObjectRect="341 87 641 115">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">2. Taming the Three Tribes</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage05" ObjectRect="6 115 306 143">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">A Father's Will</Property>
+              <Property Name="Align">MidRight</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="AdditionalOffset">-3 0</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage06" ObjectRect="341 115 641 143">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">3. Reclaiming the Herd</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage07" ObjectRect="341 143 641 171">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">4. Wall of Noran</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Chapter3Panel" ObjectRect="641 428 1277 641">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 636 246</Property>
+      <Property Name="PickupRect">0 0 636 213</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Chapter1Panel</Property>
+      <Children>
+        <CGuiObject Class="CGuiWindow" Name="BottomLbl" ObjectRect="185 183 447 205">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 262 22</Property>
+          <Property Name="PickupRect">0 0 262 22</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">BottomLbl</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="BottomLabelgf" ObjectRect="3 -42 265 23">
+              <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+              <Property Name="Text">BottomLabelgf</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TopLbl" ObjectRect="186 0 448 8">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="ChapterWnd" ObjectRect="0 5 638 185">
+          <Property Name="Background">Gui\Frame\win_campaignbg.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="BackgroundColor">eddbc1</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 638 180</Property>
+          <Property Name="PickupRect">0 0 638 180</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">Chapter1Panel</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="44 0 595 3">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="44 177 595 180">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="EpisodesLbl" ObjectRect="340 35 540 63">
+              <Property Name="Text">Episodes</Property>
+              <Property Name="Icon">GUi\ikonok\finishedquest.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="ChapterLbl" ObjectRect="171 3 471 37">
+              <Property Name="Text">Chapter II.</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontGiant</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="Interludes" ObjectRect="106 35 306 63">
+              <Property Name="Text">Interludes</Property>
+              <Property Name="Icon">Gui\Ikonok\Manacost2.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage08" ObjectRect="6 59 306 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">A Son's Duty</Property>
+              <Property Name="Align">MidRight</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="AdditionalOffset">-3 0</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage09" ObjectRect="341 59 641 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">5. A Gathering of Fire and Shadow</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage10" ObjectRect="341 87 612 115">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">6. Cold Blooded Kin</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage11" ObjectRect="341 115 612 143">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">7. Tyron Gral</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage12" ObjectRect="6 143 306 171">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">Enemy on the Doorstep</Property>
+              <Property Name="Align">MidRight</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="AdditionalOffset">-3 0</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage13" ObjectRect="341 143 612 171">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">8. The Gray Tower</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Chapter4Panel" ObjectRect="641 633 1277 846">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 636 272</Property>
+      <Property Name="PickupRect">0 0 636 213</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Chapter1Panel</Property>
+      <Children>
+        <CGuiObject Class="CGuiWindow" Name="BottomLbl" ObjectRect="185 183 447 205">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 262 22</Property>
+          <Property Name="PickupRect">0 0 262 22</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">BottomLbl</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="BottomLabelgf" ObjectRect="3 -42 265 23">
+              <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+              <Property Name="Text">BottomLabelgf</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TopLbl" ObjectRect="186 0 448 8">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="ChapterWnd" ObjectRect="0 5 638 185">
+          <Property Name="Background">Gui\Frame\win_campaignbg.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="BackgroundColor">eddbc1</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 638 180</Property>
+          <Property Name="PickupRect">0 0 638 180</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">Chapter1Panel</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="44 0 595 3">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="44 177 595 180">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="EpisodesLbl" ObjectRect="341 34 541 62">
+              <Property Name="Text">Episodes</Property>
+              <Property Name="Icon">GUi\ikonok\finishedquest.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="ChapterLbl" ObjectRect="171 3 471 37">
+              <Property Name="Text">Chapter III.</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontGiant</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="Interludes" ObjectRect="106 35 306 63">
+              <Property Name="Text">Interludes</Property>
+              <Property Name="Icon">Gui\Ikonok\Manacost2.gtex</Property>
+              <Property Name="Align">Middle</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage14" ObjectRect="6 59 306 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">Outcast</Property>
+              <Property Name="Align">MidRight</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="AdditionalOffset">-3 0</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage15" ObjectRect="341 59 641 87">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">9. Dragga's Rise</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage16" ObjectRect="341 87 612 115">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">10. The Sleeping Terror</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage17" ObjectRect="341 115 612 143">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">11. The Eleventh Hour</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage18" ObjectRect="341 143 612 171">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">12. Endgame</Property>
+              <Property Name="Align">MidLeft</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">ffe9d09e</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+              <Property Name="SinkSize">3</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Chapter1Panel" ObjectRect="641 157 1277 222">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 636 124</Property>
+      <Property Name="PickupRect">0 0 636 65</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Chapter1Panel</Property>
+      <Children>
+        <CGuiObject Class="CGuiWindow" Name="BottomLbl" ObjectRect="185 43 447 69">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 262 26</Property>
+          <Property Name="PickupRect">0 0 262 26</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">BottomLbl</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="BottomLabelgf" ObjectRect="0 -42 262 23">
+              <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+              <Property Name="Text">BottomLabelgf</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TopLbl" ObjectRect="186 0 448 8">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="ChapterWnd" ObjectRect="0 5 638 46">
+          <Property Name="Background">Gui\Frame\win_campaignbg.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="BackgroundColor">eddbc1</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 638 41</Property>
+          <Property Name="PickupRect">0 0 638 41</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">Chapter1Panel</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="44 0 595 3">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="44 37 595 40">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage01" ObjectRect="3 8 640 34">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">Reunion</Property>
+              <Property Name="Align">Top</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Back" ObjectRect="1005 893 1267 958">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Back </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="Chapter5Panel" ObjectRect="641 838 1277 903">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 636 124</Property>
+      <Property Name="PickupRect">0 0 636 65</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Chapter1Panel</Property>
+      <Children>
+        <CGuiObject Class="CGuiWindow" Name="BottomLbl" ObjectRect="185 43 447 69">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 262 26</Property>
+          <Property Name="PickupRect">0 0 262 26</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">BottomLbl</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="BottomLabelgf" ObjectRect="0 -42 262 23">
+              <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+              <Property Name="Text">BottomLabelgf</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TopLbl" ObjectRect="186 0 448 8">
+          <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="ChapterWnd" ObjectRect="0 5 638 46">
+          <Property Name="Background">Gui\Frame\win_campaignbg.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+          <Property Name="BackgroundColor">eddbc1</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 638 41</Property>
+          <Property Name="PickupRect">0 0 638 41</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">Chapter1Panel</Property>
+          <Children>
+            <CGuiObject Class="CGuiLabel" Name="TopLine" ObjectRect="44 0 595 3">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="44 37 595 40">
+              <Property Name="Background">Gui\Frame\win_campaignbg2.gtex</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="Stage19" ObjectRect="3 8 640 34">
+              <Property Name="Background"></Property>
+              <Property Name="Disabled">yes</Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="Text">Cinematic: Exigo</Property>
+              <Property Name="Align">Top</Property>
+              <Property Name="Font">GameFontBiggest</Property>
+              <Property Name="FontColor">ffa800</Property>
+              <Property Name="HighlightedFontColor">ffff00</Property>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

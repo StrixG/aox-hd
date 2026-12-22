@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="CreditsMenu1280" ObjectRect="0 0 1280 1024">
+  <Property Name="Background"></Property>
+  <Property Name="BackgroundColor">ffffffff</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1279 1023</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">  </Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Title1" ObjectRect="0 0 0 0">
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Text">Title1</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Title2" ObjectRect="0 0 0 0">
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Text">Title2</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Back" ObjectRect="1005 893 1267 955">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Disabled">yes</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Back </Property>
+      <Property Name="Font"></Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Title0" ObjectRect="852 0 1274 1001">
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="ClientRect">0 0 422 1001</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

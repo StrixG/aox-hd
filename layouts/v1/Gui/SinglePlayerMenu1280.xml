@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="SinglePlayerMenu1280" ObjectRect="0 1 1920 1081">
+  <Property Name="Background"></Property>
+  <Property Name="BackgroundColor">ffffffff</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1919 1079</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="PickupRect">0 0 1920 1080</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Children>
+    <CGuiObject Class="CGuiButton" Name="QuickPlay" ObjectRect="1645 261 1907 323">
+      <Property Name="ToolTip">Continue/replay the last played game</Property>
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Disabled">yes</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Quick Play</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Campaign" ObjectRect="1645 419 1907 481">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Campaign </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="CustomGame" ObjectRect="1645 498 1907 560">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Custom Game</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="LoadSavedGame" ObjectRect="1645 577 1907 639">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Load Saved Game </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="ViewReplay" ObjectRect="1645 656 1907 718">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">View Replay </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Back" ObjectRect="1645 892 1907 954">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Back </Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">3</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="TitlePanel" ObjectRect="1659 84 1910 210">
+      <Property Name="Background">Gui\Frame\exigologo.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="PickupRect">0 0 251 126</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">TitlePanel</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

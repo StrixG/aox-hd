@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiButton" Name="SuperWeaponButton" ObjectRect="0 0 66 66">
+  <Property Name="Background">Gui\Ikons\IdleButton.gtex</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">9 9 58 64</Property>
+  <Property Name="Font">GameFontSmall</Property>
+  <Property Name="FontColor">ffde6d</Property>
+  <Property Name="SinkSize">2</Property>
+</CGuiObject>

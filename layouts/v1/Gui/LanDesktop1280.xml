@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiDesktop" Name="LanDesktop1280" ObjectRect="0 0 1920 1080">
+<Property Name="Background">sub: Gui\Gui.tga 128 86 130 88</Property>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="FrameSize">0</Property>
+<Property Name="ClientRect">0 0 1919 1079</Property>
+<Property Name="MinSize">100 100</Property>
+<Property Name="Sizeable">no</Property>
+<Property Name="Moveable">no</Property>
+<Property Name="PickupRect">0 0 1920 1080</Property>
+<Property Name="TitleBarHeight">0</Property>
+<Children>
+  <CGuiObject Class="CGuiWoViewMM" Name="Background" ObjectRect="0 0 1920 1080">
+  <Property Name="Background">sub: Gui\Gui.tga 128 86 130 88</Property>
+  <Property Name="BackgroundColor">ff000000</Property>
+  <Property Name="FocusMode">8</Property>
+  <Property Name="TrackMouse">no</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1919 1079</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="Sizeable">no</Property>
+  <Property Name="Moveable">no</Property>
+  <Property Name="PickupRect">0 0 1919 1079</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">Background </Property>
+  <Property Name="Animated">yes</Property>
+  <Property Name="NearCP">0.100000</Property>
+  <Property Name="FarCP">4.000000</Property>
+  <Property Name="Fov">0.610865</Property>
+  <Property Name="Aspect">1.777777</Property>
+  <Property Name="WoName">Gui\LanMenu.gobj</Property>
+  <Property Name="WoCameraName">cameraShape1 </Property>
+  </CGuiObject>
+</Children>
+</CGuiObject>

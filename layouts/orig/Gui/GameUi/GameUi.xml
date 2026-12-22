@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiDesktop" Name="GameUi" ObjectRect="0 0 1280 1024"><Property Name="Background">(notexture)</Property><Property Name="Frame">NoFrame</Property><Property Name="ClientRect">0 0 1279 1023</Property><Property Name="PickupRect">0 0 1280 1024</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">Gui::Desktop</Property>
+  <Children>
+  
+    <CGuiObject Class="CGuiWindow" Name="BottomBar" ObjectRect="265 713 1279 1023">
+      <Property Name="FrameSize">0</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Background">Gui\Hud\Hud_Icons.gtex</Property>
+      <Property Name="ClientRect">-267 34 1752 395</Property>
+      <Property Name="PickupRect">0 0 1279 224</Property>
+      <Property Name="TitleBarHeight">0</Property>
+    <Children>
+      <CGuiObject Class="CGuiWindow" Name="Minimap" ObjectRect="1045 56 1250 261">
+      <Property Name="Background">(notexture)</Property>
+        <Property Name="FrameSize">0</Property>
+        <Property Name="ClientRect">0 2 238 196</Property>
+        <Property Name="AlwaysOnTop">yes</Property>
+        <Property Name="PickupRect">2 2 237 22</Property>
+        <Property Name="TitleBarHeight">0</Property>
+        <Property Name="Caption">Minimap</Property>
+        <Property Name="ViewPort">2 2 207 207</Property>
+      </CGuiObject>
+  
+    <CGuiObject Class="CGuiButton" Name="MinimapMode" ObjectRect="1046 19 +41 +21">
+      <Property Name="ToolTip">Show/Hide Terrain</Property>
+      <Property Name="Background">sub: Gui\Hud\MinimapButtons.gtex 0 0 41 21</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 41 21</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\MinimapButtons.gtex 0 21 41 42</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\MinimapButtons.gtex 0 42 41 63</Property>
+    </CGuiObject>
+  
+    <CGuiObject Class="CGuiButton" Name="MinimapMode2" ObjectRect="1087 19 +41 +21">
+      <Property Name="ToolTip">Minimap Mode</Property>
+      <Property Name="Background">sub: Gui\Hud\MinimapButtons.gtex 41 0 82 21</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 41 21</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\MinimapButtons.gtex 41 21 82 42</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\MinimapButtons.gtex 41 42 82 63</Property>
+    </CGuiObject>
+  
+    <CGuiObject Class="CGuiButton" Name="AlliedColors" ObjectRect="1128 19 +41 +21">
+      
+      <Property Name="Background">sub: Gui\Hud\MinimapButtons.gtex 82 0 123 21</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 41 21</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\MinimapButtons.gtex 82 21 123 42</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\MinimapButtons.gtex 82 42 123 63</Property>
+    </CGuiObject>
+  
+    <CGuiObject Class="CGuiButton" Name="PutSignal" ObjectRect="1169 19 +41 +21">
+      <Property Name="ToolTip">Put Signal</Property>
+      <Property Name="Background">sub: Gui\Hud\MinimapButtons.gtex 123 0 164 21</Property>
+      <Property Name="FrameSize">0</Property><Property Name="ClientRect">0 0 41 21</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\MinimapButtons.gtex 123 21 164 42</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\MinimapButtons.gtex 123 42 164 63</Property>
+    </CGuiObject>
+  
+    <CGuiObject Class="CGuiButton" Name="SetFormation" ObjectRect="1210 19 +41 +21">
+      <Property Name="Background">sub: Gui\Hud\MinimapButtons.gtex 164 0 205 21</Property>
+      <Property Name="FrameSize">0</Property><Property Name="ClientRect">0 0 41 21</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\MinimapButtons.gtex 164 21 205 42</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\MinimapButtons.gtex 164 42 205 63</Property>
+    </CGuiObject>
+
+    <CGuiObject Class="CGuiButton" Name="CameraWheel" ObjectRect="610 14 667 113">
+  <Property Name="Background">Gui\Hud\VIewStone_000.gtex</Property>
+  <Property Name="FocusMode">Tab,Click,Wheel</Property>
+  <Property Name="FixedSize">yes</Property>
+  <Property Name="FixedPos">yes</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="FrameSize">0</Property>
+  <Property Name="ClientRect">0 0 18 99</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="HighlightBackground">Gui\Hud\VIewStone_001.gtex</Property>
+  <Property Name="PressedBackground">Gui\Hud\VIewStone_001.gtex</Property>
+</CGuiObject>
+
+    <CGuiObject Class="CGuiButton" Name="DropTo" ObjectRect="547 146 602 201">
+      <Property Name="ToolTip">Ungarrison units to the specified target</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Drop_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Attack" ObjectRect="547 146 602 201">
+      <Property Name="ToolTip">Attack Move</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Attack_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Stop" ObjectRect="612 146 667 201">
+      <Property Name="ToolTip">Stop current action</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Stop_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="HoldPos" ObjectRect="677 146 732 201">
+      <Property Name="ToolTip">Hold position</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Holdground_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Rally" ObjectRect="677 146 732 201">
+      <Property Name="ToolTip">Set target for ungarrisoned units</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Rally_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="UnGarrison" ObjectRect="547 212 602 267">
+      <Property Name="ToolTip">Ungarrison all units</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\exit_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Cancel" ObjectRect="612 212 667 267">
+      <Property Name="ToolTip">Cancel last production</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Stop_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Garrison" ObjectRect="677 212 732 267">
+      <Property Name="ToolTip">Invite unit to enter a building</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\enter_000.tga</Property>
+      <Property Name="IconBorder">0</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="PAT" ObjectRect="612 212 667 267">
+      <Property Name="ToolTip">Patrol: Move unit there and back</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Patrol_000.tga</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="B2W" ObjectRect="547 212 602 267">
+      <Property Name="ToolTip">Back to work: continue harvesting&#10;from the last harvested resource</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\gather_000.tga</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="GAR" ObjectRect="677 212 732 267">
+      <Property Name="ToolTip">Enter a building</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\enter_000.tga</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="REP" ObjectRect="612 212 667 267">
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="Text"> </Property>
+      <Property Name="Icon">gui\BasicCmd\Repair_000.tga</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="ATG" ObjectRect="547 212 602 267">
+      <Property Name="ToolTip">Force attack to ground</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+      <Property Name="Icon">gui\BasicCmd\attackground_000.tga</Property>
+    </CGuiObject>
+
+    <CGuiObject Class="CGuiButton" Name="Spec11" ObjectRect="890 211 945 266">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="ToggleButton">yes</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec10" ObjectRect="826 211 881 266">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec9" ObjectRect="762 211 817 266">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec8" ObjectRect="954 145 1009 200">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec7" ObjectRect="890 145 945 200">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec6" ObjectRect="826 145 881 200">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec5" ObjectRect="762 145 817 200">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec4" ObjectRect="954 79 1009 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec3" ObjectRect="890 79 945 134">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec2" ObjectRect="826 79 881 134">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec1" ObjectRect="762 79 817 134">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Icon"></Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Spec12" ObjectRect="954 211 1009 266">
+      <Property Name="ToolTip">Switch between panels</Property>
+      <Property Name="Background"></Property>
+      <Property Name="BackgroundColor">3e3b3b</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameColor">0</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 55 55</Property>
+      <Property Name="AlwaysOnTop">yes</Property>
+      <Property Name="Text">More</Property>
+      <Property Name="Icon">gui\BasicCmd\more_000.tga</Property>
+      <Property Name="Align">TopLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+
+    </Children>
+  </CGuiObject>
+
+  <CGuiObject Class="CGuiWindow" Name="Mapview" ObjectRect="0 32 1280 799">
+    <Property Name="BackgroundColor">ff000000</Property>
+    <Property Name="ClientRect">3 23 1277 764</Property>
+    <Property Name="PickupRect">0 0 1280 767</Property>
+    <Property Name="TitleBarHeight">0</Property>
+    <Property Name="Caption">Mapview</Property>
+  </CGuiObject>
+
+  <CGuiObject Class="CGuiWindow" Name="ChatOutput" ObjectRect="10 50 500 650">
+    <Property Name="Background">(notexture)</Property>
+    <Property Name="FocusMode">8</Property>
+    <Property Name="FrameSize">0</Property>
+    <Property Name="AlwaysOnTop">yes</Property>
+    <Property Name="PickupRect">2 2 486 22</Property>
+    <Property Name="TitleBarHeight">0</Property>
+    <Property Name="Caption">ChatlogWindow</Property>
+  </CGuiObject>
+
+<CGuiObject Class="CGuiWindow" Name="SuperWeaponWindow" ObjectRect="9 49 0 133">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="FrameSize">0</Property>
+  <Property Name="ClientRect">0 0 978 84</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 978 75</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">SuperWeaponWindow</Property>
+</CGuiObject>
+
+<CGuiObject Class="CGuiWindow" Name="TopBar" ObjectRect="0 1 1279 79">
+  <Property Name="Background">Gui\Hud\Hud_Top.gtex</Property>
+  <Property Name="BackgroundMode">OnlyOnce</Property>
+  <Property Name="FrameSize">0</Property>
+  <Property Name="ClientRect">0 0 1279 79</Property>
+  <Property Name="MinSize">0 0</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 1279 44</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">TopBar</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Wood" ObjectRect="519 5 637 37">
+      <Property Name="ClientRect">0 0 114 34</Property>
+      <Property Name="Text"></Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="AdditionalOffset">-5 0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Gem" ObjectRect="645 5 761 37">
+      <Property Name="ClientRect">0 0 114 33</Property>
+      <Property Name="Text"></Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="AdditionalOffset">-5 0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Gold" ObjectRect="391 5 508 37">
+      <Property Name="ClientRect">0 0 114 32</Property>
+      <Property Name="Text"></Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="AdditionalOffset">-5 0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Head" ObjectRect="774 5 892 37">
+      <Property Name="ClientRect">0 0 114 35</Property>
+      <Property Name="Text"></Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="AdditionalOffset">-5 0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Menu" ObjectRect="27 9 63 27">
+      <Property Name="ToolTip">Invoke in-game menu</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 0 0 36 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 0 18 36 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 0 36 36 54</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Quest" ObjectRect="95 9 131 27">
+      <Property Name="ToolTip">Display detailed quest description</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 36 0 72 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 36 18 72 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 36 36 72 54</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Swap" ObjectRect="163 9 199 27">
+      <Property Name="ToolTip">Toggle between Unit Portrait and Secondary Minimap</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 72 0 108 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 72 18 108 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 72 36 108 54</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="AllyWin" ObjectRect="1080 9 1116 27">
+      <Property Name="ToolTip">Show diplomacy</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 108 0 144 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 108 18 144 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 108 36 144 54</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="ChatInput" ObjectRect="1148 9 1184 27">
+      <Property Name="ToolTip">Chat with other players</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 144 0 180 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 144 18 180 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 144 36 180 54</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Restart" ObjectRect="1216 9 1252 27">
+      <Property Name="ToolTip">Restart current game</Property>
+      <Property Name="Background">sub: Gui\Hud\HudButtons.gtex 180 0 216 18</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 36 18</Property>
+      <Property Name="HighlightBackground">sub: Gui\Hud\HudButtons.gtex 180 18 216 36</Property>
+      <Property Name="PressedBackground">sub: Gui\Hud\HudButtons.gtex 180 36 216 54</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>
+
+  <CGuiObject Class="CGuiWoView" Name="UnitPortrait" ObjectRect="0 713 283 1027">
+    <Property Name="ClientRect">10 47 246 293</Property>
+    <Property Name="Background"></Property>
+    <Property Name="ImageOverObject">Gui\Hud\Hud_UnitP.gtex</Property>
+    <Property Name="Visible">yes</Property>
+    <Property Name="AlwaysOnTop">yes</Property>
+    <Property Name="PickupRect">0 0 235 242</Property>
+    <Property Name="MaskImage">gui\Hud\UPMask.tga</Property>
+  </CGuiObject>
+
+  <CGuiObject Class="CGuiWindow" Name="Minimap2" ObjectRect="0 713 274 1017">
+    <Property Name="Background">Gui\Hud\Hud_2ndMap.gtex</Property>
+    <Property Name="ViewPort">31 92 236 297</Property>
+    <Property Name="Visible">no</Property>
+    <Property Name="FrameSize">0</Property>
+    <Property Name="ClientRect">0 2 238 196</Property>
+    <Property Name="AlwaysOnTop">yes</Property>
+    <Property Name="PickupRect">2 2 179 22</Property>
+    <Property Name="TitleBarHeight">0</Property>
+    <Property Name="Caption">Minimap2</Property>
+  </CGuiObject>
+
+  <CGuiObject Class="CGuiWindow" Name="ClientMessages" ObjectRect="266 444 1006 741"><Property Name="Background">(notexture)</Property><Property Name="FocusMode">8</Property><Property Name="FrameSize">0</Property><Property Name="ClientRect">3 23 737 294</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">2 2 1075 22</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">ClientMessages</Property></CGuiObject>
+  <CGuiObject Class="CGuiWindow" Name="ToolTipWin" ObjectRect="1186 658 1270 735"><Property Name="Background">sub: Gui\Gui.tga 111 94 113 96</Property><Property Name="FocusMode">8</Property><Property Name="Visible">no</Property><Property Name="TextureFrame">Gui\Frame\win_main_000.gtex</Property><Property Name="ClientRect">0 0 185 90</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">0 0 185 90</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">ToolTipWin</Property></CGuiObject>
+  <CGuiObject Class="CGuiCustomWindow" Name="MapScrollLeft" ObjectRect="0 0 1 1023"><Property Name="TrackMouse">yes</Property><Property Name="Background">(notexture)</Property><Property Name="Frame">NoFrame</Property><Property Name="FrameSize">1</Property><Property Name="ClientRect">0 0 -98 1023</Property><Property Name="MinSize">0 0</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">0 0 1 1023</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">MapScrollLeft</Property></CGuiObject>
+  <CGuiObject Class="CGuiCustomWindow" Name="MapScrollRight" ObjectRect="1278 0 1279 1023"><Property Name="TrackMouse">yes</Property><Property Name="Background">(notexture)</Property><Property Name="Frame">NoFrame</Property><Property Name="FrameSize">1</Property><Property Name="ClientRect">0 0 -98 1023</Property><Property Name="MinSize">0 0</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">0 0 1 1023</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">MapScrollRight</Property></CGuiObject>
+  <CGuiObject Class="CGuiCustomWindow" Name="MapScrollUp" ObjectRect="0 0 1279 1"><Property Name="TrackMouse">yes</Property><Property Name="Background">(notexture)</Property><Property Name="Frame">NoFrame</Property><Property Name="FrameSize">1</Property><Property Name="ClientRect">0 0 1279 -25</Property><Property Name="MinSize">0 0</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">0 0 1279 1</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">MapScrollUp</Property></CGuiObject>
+  <CGuiObject Class="CGuiCustomWindow" Name="MapScrollDown" ObjectRect="0 1022 1279 1023"><Property Name="TrackMouse">yes</Property><Property Name="Background">(notexture)</Property><Property Name="Frame">NoFrame</Property><Property Name="FrameSize">1</Property><Property Name="ClientRect">0 0 1279 -25</Property><Property Name="MinSize">0 0</Property><Property Name="AlwaysOnTop">yes</Property><Property Name="PickupRect">0 0 1279 1</Property><Property Name="TitleBarHeight">0</Property><Property Name="Caption">MapScrollDown</Property></CGuiObject>
+
+
+</Children>
+</CGuiObject>

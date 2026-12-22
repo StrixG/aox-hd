@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="AlliedResourceWindow" ObjectRect="955 135 1268 997">
+  <Property Name="Background"></Property>
+  <Property Name="FocusMode">Transparent</Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 307 855</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 313 862</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">AlliedResourceWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="TitleLbl" ObjectRect="2 2 300 50">
+      <Property Name="Text">Your Allies's Resources</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

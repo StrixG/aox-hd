@@ -1,0 +1,94 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Sources of a home-made hi-res mod ("Armies of Exigo HD") for **Armies of Exigo** (Russian 1.4, StarForce-free
+`Exigo.exe`, SHA-1 `e79a7190b2a65b476b7680c211164cc151f38129`). All addresses are hard-wired to this exact exe.
+The live game install is a separate folder (`C:\Games\Armies of Exigo`, found via the registry or `AOX_GAME`);
+there the mod owns only `ExigoHD.exe`, `aoxhook.dll` and `xmlmod\layouts\` — don't modify anything else.
+
+- `src\` — aoxhook.dll; `tools\` — exe patcher, layout generator, disassembler; `tests\`; `installer\`
+- `layouts\orig` = original game GUI files, `layouts\v1` = an older third-party widescreen mod used as anchoring
+  reference (both are third-party content: don't publish without asking)
+- `build\` (ignored) — all outputs; `archive\` (ignored) — the pre-split sources (`_aox1440_src\`, incl. RE data) and
+  `dev_history.zip` (incl. `aoxhook.cpp.bak_precleanup`, the last version with diagnostics instrumentation)
+- `README.md` is in Russian for the user's friends
+
+## Commands
+
+```
+python aox.py build       # exe + dll + layouts + test -> build\  (each is also a separate command)
+python aox.py deploy      # copy build\ into the game folder; refuses while the game is running
+python aox.py installer   # build + Inno Setup 6 (per-user install) -> build\installer\
+```
+
+Verification:
+- `mkexe.py` asserts the original bytes of most patches; `make_layouts.py` asserts that every template reproduces all
+  sample builds and fits the original file size.
+- `aox.py test` compares the DLL's template evaluator with the Python one.
+- Smoke test = launch `ExigoHD.exe` from the game folder, wait ~25 s, check the process is alive, stop it by PID.
+  **Always check `tasklist | grep -i exigo` first** — if the game is running the user is playing: don't launch,
+  kill, or deploy; ask. Never run game tests in the background.
+- Visual results can't be checked reliably (screenshots capture the user's desktop) — ask the user to look.
+
+## Architecture
+
+**Exe patch (`mkexe.py`)**: the libxml2 import is renamed to `aoxhook.dll`, so the DLL loads in place of
+libxml2 and forwards its exports to the real `libxml2.dll` (`aoxhook.def` + `libxml_proxy.cpp`). Static patches:
+ui_Resolution validator and mode setup call the width→height helper `0x45fcc0`; "1280-class" checks become
+`>= 1280`; HUD cave at `0x78ab90` maps W>1280 to a virtual 1280x1024 HUD; GUI MaxSize 8192.
+
+**`src\`** — everything runtime. One module per feature with an `install*()` function, called in order from
+`dllmain.cpp`; patch helpers are in `hook.h`, engine globals shared by modules in `game.h`, other addresses stay next
+to the code that uses them. New `.cpp` files are picked up automatically. CRLF line endings; keep them consistent —
+mixed endings have broken scripted edits before. Modules:
+- *Resolution table* (`resolution`) `gRes`: `0x45fcc0` is jmp-patched to `ResHeight`. The game's code knows
+  only the width, but the `ui_Resolution` cvar holds the whole text (`"2560x1080"`), which tells modes of one width apart;
+  `gActW/gActH` = the mode really set. `initRes()` adds the desktop mode (≥1280x1024). The calls to mode setup `0x461150` go
+  through `HSetMode` (rolls back a refused mode); the "did the width change" checks go through `HCurrentWidth`. The Options list
+  shows only modes the D3D adapter enumerates (the game refuses others, `0x8148c0`). The match camera uses vertical FOV with the
+  viewport's aspect, so ultrawide simply shows more at the sides.
+- *Cvars / Options* (`cvars`): the call at `0x56427a` is redirected to `RegisterUiCvars`, which registers `ui_SkipIntro`,
+  `gfx_Interpolation`, `gfx_AntiAliasing`. Options controls bind by name through a fixed table
+  `0xa70b30..0xa70bbc`; unused slots were repointed to the new cvars. Still free: `cam_StopRotation`,
+  `gfx_FogShader`.
+- *VFS hook + layout templates* (`vfs`, `layout_template`): object `0xecb9ac`, vtable slot 2 (open) → `HookOpen`. For `.xml/.txt/.trig`
+  it evaluates `xmlmod\layouts\<path>` for the current W×H (width read from the VFS string `"gui\<W>\"` at
+  `*(char**)(0xecb9ac+0xc)`) and writes the result **into the game's own buffer** — it must not exceed the
+  original size, and swapping the buffer pointer crashes. Original contents are kept (`gOv`) so buffers can be
+  re-patched after a resolution change.
+- *Render interpolation* (30 Hz ticks → render rate; `interp_track`, `interp_mesh`, `interp_ground`, `frame`): hooks on Mesh::Update variants, `0x7976d0` (node matrix),
+  `0x7977a0` (selection ring), HP-bar patch at `0x799f6c`, bone eval `0x81b210` (model-space blend),
+  SetAnimA/B, frame hook `0x6da8b0` (per-frame phase + restoring pending blended poses). Never write
+  interpolated values into scene nodes in place — the render code updates node data itself.
+- *Mouse wheel* (`window`, `wheel`): a thread subclasses the `"eXigo Gui"` window; wheel scrolls GUI lists or zooms the camera.
+- *Alt+F4* (`window`, `close_confirm`): the window procedure sets a flag, the confirmation runs from the frame hook.
+- *Engine bug fixes* (`render_fixes`): fog-refresh alpha, shadow of unstarted buildings.
+- *Options window centring* (`options_window`): OptionsWindow vtable `0x9bab98` slot 17.
+- *MSAA* (`msaa`): IAT `Direct3DCreate9` wrapped; CreateDevice/Reset/CreateDepthStencilSurface/TestCooperativeLevel
+  hooks. dgVoodoo (`D3D9.dll`, `dgVoodoo.conf`) must keep `Antialiasing = appdriven`.
+
+`hookFn(va, expectedBytes, n, hook)` only patches when the prologue bytes match — new hooks need the exact
+first whole instructions (no relative branches).
+
+**Layout templates (`make_layouts.py`)**: builds the GUI files with the original transformations
+(`anchor_xml.py` = v1-derived anchoring, `center_xml.py` = centre 1280x1024 menus, `desktop()`,
+`loadscreen()`, `options()`) for 14 sample resolutions in a temp dir, then fits every number that varies as
+`c + kx*(W-1280)/2 + ky*(H-1024)/2` and writes it as `{expr}`. Template syntax (must stay in sync between
+`ev()/expand()` in Python and `evalTemplate()` in C): `W`, `H`, integers, `+ - * /` (`/` = floor division),
+unary `-`, `max`, `min`; `{f:...}` float with 6 decimals; `{RES}` = resolution list; a leading `{ALL}` means the
+template also applies at 1280x1024 (otherwise only W>1280). Non-linear values (load-screen cover rect,
+`Aspect`) are emitted as expressions directly in the transformation code. Layouts can't stretch textures;
+only `Background` with `BackgroundMode` (`Streched`) scales.
+
+Changing the resolution list = edit `gRes` (sorted; also `RES_SAMPLE` in `make_layouts.py`, the size check) and rebuild the DLL (no layout rebuild needed).
+
+## Other
+
+- Player config: `<Documents>\Armies of Exigo\Save\<profile>\Config.con`.
+- `tools\dx.py <va> [n]` disassembles from the game exe (pefile + capstone).
+- Installer (`installer\AoX_HD.iss`) finds the game via `HKLM32\...\Uninstall\Armies of Exigo_is1`, checks the exe
+  SHA-1, takes its payload from `build\`; its uninstaller removes only mod files. Bump `AppVer` when shipping changes.
+- The user communicates in Russian; player-facing texts (readme, Options labels) are Russian.

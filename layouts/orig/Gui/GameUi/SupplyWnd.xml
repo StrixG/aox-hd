@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="SupplyWnd" ObjectRect="757 0 905 79">
+  <Property Name="Background">GUi\Hud\Multiresource.gtex</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">3 23 143 74</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 146 77</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Sizer" ObjectRect="0 0 0 +16"/>
+    <CGuiObject Class="CGuiLabel" Name="Supply2Lbl" ObjectRect="38 0 124 20">
+      <Property Name="ClientRect">0 0 88 20</Property>
+      <Property Name="Text">Supply2Lbl</Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Supply3Lbl" ObjectRect="38 19 124 39">
+      <Property Name="ClientRect">0 0 88 20</Property>
+      <Property Name="Text">Supply2Lbl</Property>
+      <Property Name="Align">TopRight</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Supplyicon1" ObjectRect="11 0 37 25">
+      <Property Name="Background">Gui\ikonok\supply_human.gtex</Property>
+      <Property Name="Visible">no</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Supplyicon2" ObjectRect="11 0 37 25">
+      <Property Name="Background">Gui\ikonok\supply_fallen.gtex</Property>
+      <Property Name="ClientRect">0 0 26 26</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Supplyicon3" ObjectRect="11 18 37 44">
+      <Property Name="Background">Gui\ikonok\supply_beast.gtex</Property>
+      <Property Name="ClientRect">0 0 26 26</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

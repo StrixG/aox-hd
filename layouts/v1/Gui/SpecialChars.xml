@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FontResources>
+
+<FontChar FontName="GameFontNormal" XChar="0" Image="Gui\ikonok\Gold_Human.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="1" Image="Gui\ikonok\Gold_Beast.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="2" Image="Gui\ikonok\Gold_Fallen.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="3" Image="Gui\ikonok\Wood_Human.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="4" Image="Gui\ikonok\Wood_Beast.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="5" Image="Gui\ikonok\Wood_Fallen.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="6" Image="Gui\ikonok\Gem_Human.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="7" Image="Gui\ikonok\Gem_Beast.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="8" Image="Gui\ikonok\Gem_Fallen.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="9" Image="Gui\ikonok\Supply_Human.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="10" Image="Gui\ikonok\Supply_Beast.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="11" Image="Gui\ikonok\Supply_Fallen.gtex"/>
+
+<FontChar FontName="GameFontNormal" XChar="12" Image="Gui\ikonok\Icon_Time.gtex"/>
+<FontChar FontName="GameFontNormal" XChar="13" Image="Gui\ikonok\Icon_Mana.gtex"/>
+
+<FontChar FontName="GameFontNormal" XChar="14"  Image="Gui\ikonok\Icon_Bullet.gtex"/>
+<FontChar FontName="GameFontBig"    XChar="14"  Image="Gui\ikonok\Icon_Bullet.gtex"/>
+</FontResources>

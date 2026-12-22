@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="MultiplayerMenu1280" ObjectRect="0 0 1280 1024">
+  <Property Name="Background"></Property>
+  <Property Name="BackgroundColor">ffffffff</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1279 1023</Property>
+  <Property Name="MinSize">100 100</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Children>
+    <CGuiObject Class="CGuiWindow" Name="ConnectDlg" ObjectRect="384 368 944 656">
+      <Property Name="BackgroundColor">ff000000</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">Plain</Property>
+      <Property Name="ClientRect">3 3 557 285</Property>
+      <Property Name="PickupRect">0 0 560 288</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">Connecting </Property>
+      <Children>
+        <CGuiObject Class="CGuiLabel" Name="Title" ObjectRect="109 29 461 83">
+          <Property Name="Text">Connect to AoX Online</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="FontColor">ffffff</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="Operation" ObjectRect="29 109 525 157">
+          <Property Name="Text">Operation </Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="FontColor">ffffff</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiButton" Name="Cancel" ObjectRect="205 205 351 253">
+          <Property Name="Text">Cancel </Property>
+          <Property Name="FontColor">0</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="BackBtn" ObjectRect="1005 893 1267 955">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Back</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="InternetBtn" ObjectRect="1005 498 1267 560">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Internet</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="LanBtn" ObjectRect="1005 419 1267 481">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">Local Network</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -8</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\button\button_main_clicked_001.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ProfileNameLbl" ObjectRect="1005 261 1267 323">
+      <Property Name="Background">Gui\button\button_main_normal_001.gtex</Property>
+      <Property Name="BackgroundColor">ffffffff</Property>
+      <Property Name="Disabled">yes</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Text">fgm</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">fff875</Property>
+      <Property Name="AdditionalOffset">0 -8</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="TitlePanel" ObjectRect="1019 84 1270 210">
+      <Property Name="Background">Gui\Frame\exigologo.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="PickupRect">0 0 251 126</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">TitlePanel</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>
