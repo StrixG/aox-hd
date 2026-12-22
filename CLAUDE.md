@@ -38,7 +38,7 @@ Verification:
 **Exe patch (`mkexe.py`)**: the libxml2 import is renamed to `aoxhook.dll`, so the DLL loads in place of
 libxml2 and forwards its exports to the real `libxml2.dll` (`aoxhook.def` + `libxml_proxy.cpp`). Static patches:
 ui_Resolution validator and mode setup call the width→height helper `0x45fcc0`; "1280-class" checks become
-`>= 1280`; HUD cave at `0x78ab90` maps W>1280 to a virtual 1280x1024 HUD; GUI MaxSize 8192.
+`>= 1280`; HUD cave at `0x78ab90` maps W>1280 to a virtual 1280x1024 HUD; GUI MaxSize 8192; large address aware flag (4 GB).
 
 **`src\`** — everything runtime. One module per feature with an `install*()` function, called in order from
 `dllmain.cpp`; patch helpers are in `hook.h`, engine globals shared by modules in `game.h`, other addresses stay next
@@ -52,8 +52,7 @@ mixed endings have broken scripted edits before. Modules:
   viewport's aspect, so ultrawide simply shows more at the sides.
 - *Cvars / Options* (`cvars`): the call at `0x56427a` is redirected to `RegisterUiCvars`, which registers `ui_SkipIntro`,
   `gfx_Interpolation`, `gfx_AntiAliasing`. Options controls bind by name through a fixed table
-  `0xa70b30..0xa70bbc`; unused slots were repointed to the new cvars. Still free: `cam_StopRotation`,
-  `gfx_FogShader`.
+  `0xa70b30..0xa70bbc`; unused slots were repointed to the new cvars. Still free: `gfx_FogShader`.
 - *VFS hook + layout templates* (`vfs`, `layout_template`): object `0xecb9ac`, vtable slot 2 (open) → `HookOpen`. For `.xml/.txt/.trig`
   it evaluates `xmlmod\layouts\<path>` for the current W×H (width read from the VFS string `"gui\<W>\"` at
   `*(char**)(0xecb9ac+0xc)`) and writes the result **into the game's own buffer** — it must not exceed the
@@ -73,7 +72,12 @@ mixed endings have broken scripted edits before. Modules:
 - *Alt+F4* (`window`, `close_confirm`): the window procedure sets a flag, the confirmation runs from the frame hook.
 - *Engine bug fixes* (`render_fixes`): fog-refresh alpha, shadow of unstarted buildings.
 - *Options window centring* (`options_window`): OptionsWindow vtable `0x9bab98` slot 17.
-- *Version label* (`version_label`): the menus show "1.4 HD". Up to 1280 it is the game's label (`0x52b4f0`), above that a label in
+- *Crash dumps* (`crash_dump`): `<Documents>\Armies of Exigo\Crash\AoXHD_*.dmp`. The game catches hardware exceptions as C++
+  ones, and on current Windows the search for their handler can break off without calling any filter, so a vectored handler
+  dumps at the throw; `crashDumpsTick` deletes the dump if the game survived (AI errors) and draws another frame. Also hooked:
+  `0x7e5a70` (the game's fatal exceptions) and the unhandled exception filter (other threads).
+  The dump's comment holds the version, code, address and free memory; open it with the matching `build\aoxhook.pdb`.
+- *Version label* (`version_label`): the menus show "1.4.<MOD_VERSION> HD" (`MOD_VERSION` in `tools\paths.py`, also used by the installer and dumps). Up to 1280 it is the game's label (`0x52b4f0`), above that a label in
   `MainDesktop1280`/`LanDesktop1280` (`VERSION` in `make_layouts.py`), because menu windows clip their children. Keep both texts
   the same; never change the version object `0xf5857c` (saves, replays and network games compare it).
 - *MSAA* (`msaa`): IAT `Direct3DCreate9` wrapped; CreateDevice/Reset/CreateDepthStencilSurface/TestCooperativeLevel
@@ -100,5 +104,5 @@ Changing the resolution list = edit `gRes` (sorted; also `RES_SAMPLE` in `make_l
 - Player config: `<Documents>\Armies of Exigo\Save\<profile>\Config.con`.
 - `tools\dx.py <va> [n]` disassembles from the game exe (pefile + capstone).
 - Installer (`installer\AoX_HD.iss`) finds the game via `HKLM32\...\Uninstall\Armies of Exigo_is1`, checks the exe
-  SHA-1, takes its payload from `build\`; its uninstaller removes only mod files. Bump `AppVer` when shipping changes.
+  SHA-1, takes its payload from `build\`; its uninstaller removes only mod files. Bump `MOD_VERSION` (`tools\paths.py`) when shipping changes.
 - The user communicates in Russian; player-facing texts (readme, Options labels) are Russian.

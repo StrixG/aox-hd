@@ -33,4 +33,10 @@ def build(src, dst):
     patch(0x78ab90, bytes(d[0x78ab90-B:0x78ab90-B+len(cave)]), cave)
     rel = 0x78ab90 - (0x542357+5)
     patch(0x542357, b'\xe8'+struct.pack('<i', 0x45fcc0-(0x542357+5)), b'\xe8'+struct.pack('<i', rel))
+    # large address aware: 4 GB of address space instead of 2 on 64-bit Windows
+    pe = struct.unpack_from('<I', d, 0x3c)[0]
+    assert d[pe:pe+4] == b'PE\0\0'
+    flags = struct.unpack_from('<H', d, pe+22)[0]
+    assert flags == 0x10e, hex(flags)
+    struct.pack_into('<H', d, pe+22, flags | 0x20)
     open(dst, 'wb').write(d)

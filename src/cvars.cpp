@@ -51,4 +51,7 @@ void installCvars() {
     // second unused slot cam_DynamicCamera -> gfx_AntiAliasing (combo on the Video tab)
     const char* oldName2 = *(const char**)0xa70b34; const char* newName2 = kAA;
     if (oldName2 && !IsBadReadPtr(oldName2, 18) && strcmp(oldName2, "cam_DynamicCamera") == 0) patchBytes(0xa70b34, &oldName2, &newName2, 4);
+    // third unused slot cam_StopRotation -> gfx_Interpolation (checkbox on the Video tab)
+    const char* oldName3 = (const char*)0x9b6914; const char* newName3 = kInterp;
+    patchBytes(0xa70b38, &oldName3, &newName3, 4);
 }

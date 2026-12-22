@@ -7,7 +7,7 @@
 import os, re, shutil, tempfile
 from anchor_xml import anchor
 from center_xml import center
-from paths import ROOT
+from paths import ROOT, VERSION_LABEL
 ORIG, V1 = os.path.join(ROOT, 'layouts', 'orig'), os.path.join(ROOT, 'layouts', 'v1')
 
 # sample resolutions for fitting (even sizes; several aspect ratios so that nothing fits by coincidence)
@@ -34,13 +34,19 @@ ANTIALIAS = ('<CGuiObject Class="CGuiLabel" Name="AntiAliasingTag" ObjectRect="3
              '<Property Name="TextureFrame">Gui\\Frame\\Win_tex_000.gtex</Property><Property Name="ClientRect">7 7 171 29</Property>'
              '<Property Name="Items">Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x</Property><Property Name="FontColor">fefefe</Property>'
              '<Property Name="HighlightedFontColor">fffffff</Property><Property Name="Font">GameFontNormal</Property></CGuiObject>')
+# gfx_Interpolation checkbox (cvar registered by aoxhook.dll) in the free row under Draw Portraits on the Video tab
+INTERPOLATION = ('<CGuiObject Class="CGuiCheckBox" Name="gfx_Interpolation" ObjectRect="13 219 363 247">'
+                 '<Property Name="Text">Плавное движение</Property>'
+                 '<Property Name="Icon">Gui\\Controls\\check-right-on.gtex</Property>'
+                 '<Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e6c054</Property>'
+                 '<Property Name="Checked">yes</Property></CGuiObject>')
 # the Video tab grows by the same 40 px as the window so the extra row fits
 VIDEO_TALLER = ('VideoTab', '20 59 826 438', '20 59 826 478')
 VIDEO_TALLER_PROPS = [('VideoTab', 'ClientRect', '3 3 803 376', '3 3 803 416'), ('VideoTab', 'PickupRect', '0 0 806 379', '0 0 806 419')]
 
 # game version in the bottom left corner of the screen; the game's own label sits inside the centred menu window and
 # is emptied above 1280 (src\version_label.cpp, same text)
-VERSION = ('<CGuiObject Class="CGuiLabel" Name="HDVersion" ObjectRect="10 %d +300 +200"><Property Name="Text">1.4 HD</Property>'
+VERSION = ('<CGuiObject Class="CGuiLabel" Name="HDVersion" ObjectRect="10 %d +300 +200"><Property Name="Text">' + VERSION_LABEL + '</Property>'
            '<Property Name="Align">BottomLeft</Property><Property Name="Font">GameFontNormal</Property>'
            '<Property Name="FontColor">d0b040</Property></CGuiObject>')
 
@@ -165,7 +171,7 @@ def options(dst, W):
     t = t[:i] + SKIPINTRO + t[i:]
     i = t.find('Name="gfx_TextureDetail"'); assert i > 0
     i = t.find('</CGuiObject>', i) + len('</CGuiObject>')
-    t = t[:i] + ANTIALIAS + t[i:]
+    t = t[:i] + ANTIALIAS + INTERPOLATION + t[i:]
     # 40 px taller window so the Game tab (now one row longer) has room above the divider and the OK/Cancel row
     for name, old, new in TALLER + [VIDEO_TALLER]:
         t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (name, old), lambda m: m.group(1) + new + '"', t, count=1)

@@ -1,7 +1,9 @@
-# Repository and game locations.
+# Repository and game locations, mod version.
 import hashlib, os, sys, winreg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, 'build')
+MOD_VERSION = '1.1'                                              # bump when shipping: menu label, installer, crash dumps
+VERSION_LABEL = '1.4.%s HD' % MOD_VERSION                        # same text as in src\version.h; at most 23 characters
 GAME_SHA1 = 'e79a7190b2a65b476b7680c211164cc151f38129'          # Exigo.exe RU 1.4, StarForce-free: all addresses are for it
 
 def _registry():
