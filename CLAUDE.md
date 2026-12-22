@@ -73,6 +73,9 @@ mixed endings have broken scripted edits before. Modules:
 - *Alt+F4* (`window`, `close_confirm`): the window procedure sets a flag, the confirmation runs from the frame hook.
 - *Engine bug fixes* (`render_fixes`): fog-refresh alpha, shadow of unstarted buildings.
 - *Options window centring* (`options_window`): OptionsWindow vtable `0x9bab98` slot 17.
+- *Version label* (`version_label`): the menus show "1.4 HD". Up to 1280 it is the game's label (`0x52b4f0`), above that a label in
+  `MainDesktop1280`/`LanDesktop1280` (`VERSION` in `make_layouts.py`), because menu windows clip their children. Keep both texts
+  the same; never change the version object `0xf5857c` (saves, replays and network games compare it).
 - *MSAA* (`msaa`): IAT `Direct3DCreate9` wrapped; CreateDevice/Reset/CreateDepthStencilSurface/TestCooperativeLevel
   hooks. dgVoodoo (`D3D9.dll`, `dgVoodoo.conf`) must keep `Antialiasing = appdriven`.
 

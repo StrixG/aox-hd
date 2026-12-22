@@ -27,6 +27,7 @@ src\                   aoxhook.dll, модуль на каждую возмож�
   frame, window          хук кадра; оконная процедура
   wheel, close_confirm   колесо мыши; Alt+F4 с подтверждением
   options_window, msaa   окно Настроек по центру; сглаживание
+  version_label          версия «1.4 HD» в углу меню
   render_fixes           исправления ошибок движка
 tools\                 mkexe.py (патч exe), make_layouts.py + anchor_xml.py + center_xml.py, dx.py (дизассемблер)
 layouts\orig, v1       оригинальные GUI-файлы игры и файлы старого широкоэкранного мода v1 (вход make_layouts.py)
