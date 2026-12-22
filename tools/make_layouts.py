@@ -38,6 +38,12 @@ ANTIALIAS = ('<CGuiObject Class="CGuiLabel" Name="AntiAliasingTag" ObjectRect="3
 VIDEO_TALLER = ('VideoTab', '20 59 826 438', '20 59 826 478')
 VIDEO_TALLER_PROPS = [('VideoTab', 'ClientRect', '3 3 803 376', '3 3 803 416'), ('VideoTab', 'PickupRect', '0 0 806 379', '0 0 806 419')]
 
+# game version in the bottom left corner of the screen; the game's own label sits inside the centred menu window and
+# is emptied above 1280 (src\version_label.cpp, same text)
+VERSION = ('<CGuiObject Class="CGuiLabel" Name="HDVersion" ObjectRect="10 %d +300 +200"><Property Name="Text">1.4 HD</Property>'
+           '<Property Name="Align">BottomLeft</Property><Property Name="Font">GameFontNormal</Property>'
+           '<Property Name="FontColor">d0b040</Property></CGuiObject>')
+
 # ---- template expressions (same semantics as evalTemplate in src\layout_template.cpp) ----
 PH = re.compile(r'\{([^{}]*)\}')
 # the longest list (whole gRes of src\resolution.cpp + a desktop mode), only for size checks
@@ -80,12 +86,22 @@ def desktop(dst, rel, W, H):
             return m.group(1) + '2 2 %d %d' % (W, v[3]) + m.group(3)
         return m.group(0)
     t = re.sub(r'(ObjectRect=")([^"]*)(")', full, t)
-    t = t.replace('ObjectRect="0 824 +300 +200"', 'ObjectRect="0 %d +300 +200"' % (H - 200))  # AppVersion label
     t = re.sub(r'(Rect">)\s*([-0-9 ]+?)\s*(<)', full, t)
     t = re.sub(r'(MaxSize">)\s*2048 2048\s*(<)', r'\g<1>8192 8192\2', t)
     asp = '{f:W/H*0.84375}' if 'MainDesktop' in rel else '{f:W/H}'  # 0.84375 = v1 framing of the main-menu scene
     t = re.sub(r'(Aspect">)[^<]*(<)', lambda m: m.group(1) + asp + m.group(2), t)
+    if 'MainDesktop' in rel or 'LanDesktop' in rel: t = version(t, H)
     put(dst, rel, t)
+
+def version(t, H):
+    # the text must not grow, so properties without effect make room for the label
+    # AppVersion: the game looks it up and hides it, its text is always empty
+    t = re.sub(r'(Name="AppVersion" ObjectRect="[^"]*">).*?(</CGuiObject>)', r'\1\2', t)
+    root, sep, view = t.partition('<Children>')
+    root = re.sub(r'<Property Name="(Background|FrameSize|MinSize)">[^<]*</Property>', '', root)   # covered by the 3D view
+    view = re.sub(r'<Property Name="(Caption|MinSize|Sizeable|Moveable)">[^<]*</Property>', '', view)
+    i = view.rindex('</Children>')
+    return root + sep + view[:i] + VERSION % (H - 206) + view[i:]
 
 LOADSCREENS = ['Gui/Load/LoadScreen_campaign.xml', 'Gui/Load/LoadScreen_tutorial.xml',
                'Gui/Load/LoadScreen_multiplayer_beast.xml', 'Gui/Load/LoadScreen_multiplayer_fallen.xml',
