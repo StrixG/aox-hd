@@ -1,9 +1,11 @@
 ﻿; Armies of Exigo HD - installer for the hi-res mod (ExigoHD.exe + aoxhook.dll + xmlmod\layouts)
-; Build: python aox.py installer (passes GameDir, only game.ico is taken from there; the payload comes from build\)
+; Build: python aox.py installer (passes AppVer and GameDir, only game.ico is taken from there; the payload comes from build\)
 
 #define AppName "Armies of Exigo HD"
-#define AppVer  "1.0"
 #ifndef GameDir
+  #error Build with: python aox.py installer
+#endif
+#ifndef AppVer
   #error Build with: python aox.py installer
 #endif
 #define Payload "..\build"

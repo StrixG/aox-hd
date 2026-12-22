@@ -1,6 +1,7 @@
 // aoxhook.dll - Armies of Exigo HD. Loaded in place of libxml2.dll, patches the game in memory before it starts.
 // Each feature is a module with an install function; all patches check the original bytes first.
 #include <windows.h>
+#include "crash_dump.h"
 #include "cvars.h"
 #include "frame.h"
 #include "frame_rate.h"
@@ -18,6 +19,7 @@
 BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     if (reason != DLL_PROCESS_ATTACH) return TRUE;
     initLibxml();
+    installCrashDumps();
     installGameClock();
     installResolution();
     installCvars();

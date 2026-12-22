@@ -1,5 +1,6 @@
 #include "frame.h"
 #include "close_confirm.h"
+#include "crash_dump.h"
 #include "hook.h"
 #include "interp.h"
 
@@ -10,6 +11,7 @@ static void __cdecl HFrame() {           // 0x6da8b0 render + Present
     oFrame();
     interpFrameEnd();
     closeTick();
+    crashDumpsTick();
 }
 void installFrameHook() {
     static const unsigned char pFrm[] = { 0x8b, 0x0d, 0x94, 0xa4, 0xf9, 0x00 };                        // mov ecx,[0f9a494h]

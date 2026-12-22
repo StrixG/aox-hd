@@ -4,7 +4,7 @@
   python aox.py exe         Exigo.exe -> build/ExigoHD.exe
   python aox.py dll         src/*.cpp -> build/aoxhook.dll (MSVC x86)
   python aox.py layouts     layouts/  -> build/xmlmod/layouts/
-  python aox.py test        hook helpers; bone blending; camera smoothing; the DLL's template evaluator against the generator
+  python aox.py test        hook helpers; crash dumps; bone blending; camera smoothing; the DLL's template evaluator against the generator
   python aox.py build       all of the above
   python aox.py deploy      copy build/ into the game folder (refuses while the game is running)
   python aox.py installer   build + Inno Setup -> build/installer/
@@ -14,7 +14,7 @@ Several commands can be given at once. The game folder comes from the registry o
 import glob, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'tests')]
-from paths import BUILD, game_dir, game_exe
+from paths import BUILD, MOD_VERSION, game_dir, game_exe
 
 EXE, DLL = os.path.join(BUILD, 'ExigoHD.exe'), os.path.join(BUILD, 'aoxhook.dll')
 LAYOUTS = os.path.join(BUILD, 'xmlmod', 'layouts')
@@ -25,7 +25,7 @@ def msvc(args):
     bat = os.path.join(vs, 'VC', 'Auxiliary', 'Build', 'vcvars32.bat')
     if not vs or not os.path.isfile(bat): sys.exit('Visual Studio with C++ tools not found')
     obj = os.path.join(BUILD, 'obj'); os.makedirs(obj, exist_ok=True)
-    if subprocess.run('call "%s" >nul 2>nul && cl /nologo /W3 /D_CRT_SECURE_NO_WARNINGS %s' % (bat, args), shell=True, cwd=obj).returncode: sys.exit('build failed')
+    if subprocess.run('call "%s" >nul 2>nul && cl /nologo /W3 /D_CRT_SECURE_NO_WARNINGS /DMOD_VERSION=%s %s' % (bat, MOD_VERSION, args), shell=True, cwd=obj).returncode: sys.exit('build failed')
 
 def exe():
     import mkexe
@@ -35,8 +35,8 @@ def exe():
 def dll():
     src = os.path.join(ROOT, 'src')
     files = ' '.join('"%s"' % f for f in sorted(glob.glob(os.path.join(src, '*.cpp'))))
-    msvc('/O2 /GL /Gy /GS- /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib'
-         % (files, DLL, os.path.join(src, 'aoxhook.def')))
+    msvc('/O2 /GL /Gy /GS- /Zi /FS /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /DEBUG /PDB:"%s" /PDBALTPATH:aoxhook.pdb /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib shell32.lib'
+         % (files, DLL, DLL[:-3] + 'pdb', os.path.join(src, 'aoxhook.def')))
 
 def layouts():
     import make_layouts
@@ -47,6 +47,10 @@ def test():
     h = os.path.join(BUILD, 'obj', 'test_hook.exe')
     msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_hook.cpp'), os.path.join(ROOT, 'src', 'hook.cpp'), h))
     if subprocess.run([h]).returncode: sys.exit('hook test failed')
+    d = os.path.join(BUILD, 'obj', 'test_crash.exe')
+    msvc('/O2 /MT "%s" "%s" "%s" /Fe:"%s" /link user32.lib shell32.lib' % (os.path.join(ROOT, 'tests', 'test_crash.cpp'),
+         *(os.path.join(ROOT, 'src', f) for f in ('crash_dump.cpp', 'hook.cpp')), d))
+    if subprocess.run([d]).returncode: sys.exit('crash dump test failed')
     m = os.path.join(BUILD, 'obj', 'test_interp.exe')
     msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_interp.cpp'), os.path.join(ROOT, 'src', 'interp_math.cpp'), m))
     if subprocess.run([m]).returncode: sys.exit('interpolation test failed')
@@ -72,7 +76,7 @@ def deploy():
 def installer():
     build()
     iscc = os.path.join(os.environ['LOCALAPPDATA'], 'Programs', 'Inno Setup 6', 'ISCC.exe')
-    subprocess.run([iscc, '/Q', '/DGameDir=' + game_dir(), os.path.join(ROOT, 'installer', 'AoX_HD.iss')], check=True)
+    subprocess.run([iscc, '/Q', '/DGameDir=' + game_dir(), '/DAppVer=' + MOD_VERSION, os.path.join(ROOT, 'installer', 'AoX_HD.iss')], check=True)
     print('installer: ' + os.path.join(BUILD, 'installer'))
 
 COMMANDS = dict(exe=exe, dll=dll, layouts=layouts, test=test, build=build, deploy=deploy, installer=installer)
