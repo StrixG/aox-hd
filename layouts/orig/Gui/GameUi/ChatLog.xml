@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ChatLog" ObjectRect="333 47 961 753">
+  <Property Name="Background">Gui\spacer.gtex</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 622 699</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 628 706</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">QuestWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="TitleLbl" ObjectRect="2 2 610 42">
+      <Property Name="ClientRect">0 0 608 40</Property>
+      <Property Name="Text">Chat Log</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TOpline" ObjectRect="-2 32 616 70">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="FocusMode">Transparent</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="OK" ObjectRect="212 639 404 686">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 161 42</Property>
+      <Property Name="Text">Close</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffde6d</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="questwindiv" ObjectRect="-3 608 617 640">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="Disabled">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiTextBox" Name="ChatlogTxtBox" ObjectRect="7 68 609 607">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="BackgroundColor">aaffffff</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">14 19 586 523</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">00ffffff</Property>
+      <Property Name="ReadOnly">yes</Property>
+      <Property Name="HScrollBarMode">Auto</Property>
+      <Property Name="VScrollBarMode">Auto</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

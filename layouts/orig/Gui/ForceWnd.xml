@@ -1,0 +1,24 @@
+<CGuiObject Class="CGuiWindow" Name="ForceWnd" ObjectRect="1 0 751 24">
+  <Property Name="Background"></Property>
+  <Property Name="Visible">no</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 750 24</Property>
+  <Property Name="MinSize">0 0</Property>
+  <Property Name="PickupRect">0 0 750 24</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">ForceWnd0</Property>
+  <Children>
+    <CGuiObject Class="CGuiButton" Name="NameBtn" ObjectRect="0 0 434 22">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Text">DefaultForceButtonText</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+      <Property Name="HighlightedFontColor">ffffff</Property>
+      <Property Name="SinkSize">0</Property>
+      <Property Name="Sensitive">yes</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

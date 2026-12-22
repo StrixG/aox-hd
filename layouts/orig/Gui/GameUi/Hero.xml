@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiButton" Name="Hero" ObjectRect="0 0 +66 +84">
+  <Property Name="AdditionalOffset">3 3</Property>
+  <Property Name="Background">Gui\ikons\idlebutton.gtex</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">6 6 56 84</Property>
+<!--  <Property Name="Icon">Gui\ikons\inquisitor_000.gtex</Property> -->
+  <Property Name="SinkSize">2</Property>
+  <Property Name="Font">GameFontBig</Property>
+  <Property Name="FontColor">ffde6d</Property>
+</CGuiObject>

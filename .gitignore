@@ -1,0 +1,41 @@
+# Результаты сборки и старые версии
+/build/
+/archive/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Продукты компиляции, если собирать вне build/
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Файлы игры и данные реверса
+*.ork
+*.asm
+*.pkl
+
+# Резервные копии, логи, временные файлы
+*.bak
+*.bak_*
+*.orig
+*.log
+*.tmp
+*~
+
+# Редакторы, ОС, личные настройки
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
+CLAUDE.local.md
+.env

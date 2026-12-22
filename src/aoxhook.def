@@ -1,0 +1,26 @@
+LIBRARY aoxhook
+EXPORTS
+  xmlNewChild=T_xmlNewChild
+  xmlAddChild=T_xmlAddChild
+  xmlDocDumpFormatMemory=T_xmlDocDumpFormatMemory
+  xmlAllocOutputBuffer=T_xmlAllocOutputBuffer
+  xmlSaveFormatFileTo=T_xmlSaveFormatFileTo
+  xmlLineNumbersDefault=T_xmlLineNumbersDefault
+  xmlSetGenericErrorFunc=T_xmlSetGenericErrorFunc
+  xmlParseDocument=T_xmlParseDocument
+  xmlFreeParserCtxt=T_xmlFreeParserCtxt
+  xmlGetProp=T_xmlGetProp
+  xmlNodeGetContent=T_xmlNodeGetContent
+  xmlFree=g_xmlFree DATA
+  xmlDocGetRootElement=T_xmlDocGetRootElement
+  __xmlIndentTreeOutput=T___xmlIndentTreeOutput
+  xmlSaveFormatFileEnc=T_xmlSaveFormatFileEnc
+  xmlFreeDoc=T_xmlFreeDoc
+  xmlNewDoc=T_xmlNewDoc
+  xmlNewDocNode=T_xmlNewDocNode
+  xmlDocSetRootElement=T_xmlDocSetRootElement
+  xmlSetProp=T_xmlSetProp
+  xmlNewText=T_xmlNewText
+  xmlStrcmp=T_xmlStrcmp
+  xmlParseMemory
+  xmlCreateMemoryParserCtxt

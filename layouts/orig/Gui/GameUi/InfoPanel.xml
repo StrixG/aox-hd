@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="InfoPanel" ObjectRect="269 76 514 274">
+  <Property Name="Background"></Property>
+  <Property Name="Visible">no</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 242 196</Property>
+  <Property Name="PickupRect">0 0 245 199</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">InfoPanel</Property>
+  <Children>
+    <CGuiObject Class="CGuiProgressBar" Name="XPBar" ObjectRect="4 27 237 51">
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">20 0 215 24</Property>
+      <Property Name="Total">150</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\XPBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\XPBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="SummonBar" ObjectRect="4 27 237 51">
+      <Property Name="Visible">no</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">20 0 215 24</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\XPBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\XPBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="Prod1" ObjectRect="60 81 242 101">
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">11 0 174 20</Property>
+      <Property Name="Value">4</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\PBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\PBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="Prod2" ObjectRect="105 81 242 101">
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">11 0 128 20</Property>
+      <Property Name="Value">99</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\PBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\PBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiProgressBar" Name="Prod3" ObjectRect="105 101 242 121">
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">11 0 128 20</Property>
+      <Property Name="Value">61</Property>
+      <Property Name="ProgressImage">Gui\InfoPanel\XPBar\XPBar.gtex</Property>
+      <Property Name="ProgressEndImage">Gui\InfoPanel\XPBar\XPBar_End.gtex</Property>
+      <Property Name="LeftImage">Gui\InfoPanel\XPBar\PBar_Left.gtex</Property>
+      <Property Name="RightImage">Gui\InfoPanel\XPBar\PBar_Right.gtex</Property>
+      <Property Name="TiledBorder">Gui\InfoPanel\XPBar\XPBar_Border.gtex</Property>
+      <Property Name="Font">GameFontSmall</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon1" ObjectRect="6 28 53 81">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon2" ObjectRect="53 28 100 81">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon3" ObjectRect="100 28 147 81">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon4" ObjectRect="147 28 194 81">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon5" ObjectRect="194 28 241 81">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon6" ObjectRect="6 81 53 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon7" ObjectRect="53 81 100 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon8" ObjectRect="100 81 147 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon9" ObjectRect="147 81 194 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon10" ObjectRect="194 81 241 134">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon11" ObjectRect="6 134 53 187">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon12" ObjectRect="53 134 100 187">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon13" ObjectRect="100 134 147 187">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon14" ObjectRect="147 134 194 187">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Icon15" ObjectRect="194 134 241 187">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">5 3 43 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Name" ObjectRect="6 2 239 29">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 27</Property>
+      <Property Name="Text">Groupe 1</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line1" ObjectRect="4 51 237 74">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line2" ObjectRect="4 74 237 97">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line3" ObjectRect="4 97 237 120">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line4" ObjectRect="4 120 237 143">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line5" ObjectRect="4 143 237 166">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Line6" ObjectRect="4 166 237 192">
+      <Property Name="Visible">no</Property>
+      <Property Name="ClientRect">0 0 233 26</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue1" ObjectRect="93 52 195 75">
+      <Property Name="Visible">no</Property>
+      <Property Name="TrackMouse">yes</Property>
+      <Property Name="ClientRect">0 0 102 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue2" ObjectRect="93 75 195 98">
+      <Property Name="Visible">no</Property>
+      <Property Name="TrackMouse">yes</Property>
+      <Property Name="ClientRect">0 0 102 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue3" ObjectRect="93 98 195 121">
+      <Property Name="Visible">no</Property>
+      <Property Name="TrackMouse">yes</Property>
+      <Property Name="ClientRect">0 0 102 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue4" ObjectRect="93 121 195 144">
+      <Property Name="Visible">no</Property>
+      <Property Name="TrackMouse">yes</Property>
+      <Property Name="ClientRect">0 0 102 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue5" ObjectRect="93 144 195 167">
+      <Property Name="Visible">no</Property>
+      <Property Name="TrackMouse">yes</Property>
+      <Property Name="ClientRect">0 0 102 23</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LineValue6" ObjectRect="91 168 232 194">
+  <Property Name="Visible">no</Property>
+  <Property Name="TrackMouse">yes</Property>
+  <Property Name="ClientRect">0 -1 20 25</Property>
+  <Property Name="Align">MidLeft</Property>
+  <Property Name="Font">GameFontNormal</Property>
+</CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Switch" ObjectRect="205 3 243 26">
+      <Property Name="Background"></Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 48 23</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="StagingRoomMenu1280" ObjectRect="-4 3 1276 1027">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1280 1024</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">LanStagingRoomMenu1280</Property>
+  <Children>
+    <CGuiObject Class="CGuiWindow" Name="PreviewPanel" ObjectRect="3 11 1282 677">
+      <Property Name="Background"></Property>
+      <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+      <Property Name="ClientRect">7 6 1273 659</Property>
+      <Property Name="PickupRect">0 0 1279 666</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">PreviewPanel</Property>
+      <Children>
+        <CGuiObject Class="CGuiLabel" Name="Tabline" ObjectRect="493 40 1269 45">
+          <Property Name="Background">Gui\Frame\win_subdiv_tile.gtex</Property>
+          <Property Name="BackgroundMode">Streched</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="GameSettings" ObjectRect="0 3 493 651">
+          <Property Name="Background"></Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="ClientRect">0 0 493 648</Property>
+          <Property Name="PickupRect">0 0 493 648</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">GameSettings</Property>
+          <Children>
+            <CGuiObject Class="CGuiButton" Name="BasicOptionsBtn" ObjectRect="0 0 200 42">
+              <Property Name="Background"></Property>
+              <Property Name="FocusMode">0</Property>
+              <Property Name="TextureFrame">Gui\Button\tabu_off_000.tga</Property>
+              <Property Name="ClientRect">26 19 175 26</Property>
+              <Property Name="Text">Game Settings</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">fff4cb</Property>
+              <Property Name="PressedTextureFrame">Gui\Button\tabu_on_000.tga</Property>
+              <Property Name="ToggleButton">yes</Property>
+              <Property Name="SinkSize">-1</Property>
+              <Property Name="Sensitive">yes</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiButton" Name="AdvancedOptionsBtn" ObjectRect="199 0 399 42">
+              <Property Name="Background"></Property>
+              <Property Name="FocusMode">0</Property>
+              <Property Name="TextureFrame">Gui\Button\tabu_off_000.tga</Property>
+              <Property Name="ClientRect">26 19 175 26</Property>
+              <Property Name="Text">Advanced Settings</Property>
+              <Property Name="Font">GameFontBig</Property>
+              <Property Name="FontColor">fff4cb</Property>
+              <Property Name="PressedTextureFrame">Gui\Button\tabu_on_000.tga</Property>
+              <Property Name="ToggleButton">yes</Property>
+              <Property Name="SinkSize">-1</Property>
+              <Property Name="Sensitive">yes</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiLabel" Name="Tabline" ObjectRect="398 37 493 42">
+              <Property Name="Background">Gui\Frame\win_subdiv_tile.gtex</Property>
+              <Property Name="BackgroundMode">Streched</Property>
+            </CGuiObject>
+            <CGuiObject Class="CGuiWindow" Name="AdvancedWnd" ObjectRect="0 45 493 648">
+              <Property Name="Background"></Property>
+              <Property Name="BackgroundColor">ff000000</Property>
+              <Property Name="Frame">Plain</Property>
+              <Property Name="FrameSize">0</Property>
+              <Property Name="ClientRect">3 3 490 600</Property>
+              <Property Name="PickupRect">0 0 493 603</Property>
+              <Property Name="TitleBarHeight">0</Property>
+              <Property Name="Caption">GameSettings</Property>
+              <Children>
+                <CGuiObject Class="CGuiLabel" Name="GameDescTagLbl" ObjectRect="7 12 170 38">
+                  <Property Name="Text">Game Description:</Property>
+                  <Property Name="Align">MidLeft</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiTextBox" Name="GameDescTxt" ObjectRect="6 40 485 133">
+                  <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Frame">Plain</Property>
+                  <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">7 7 472 86</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="ObserversTagLbl" ObjectRect="7 152 180 189">
+                  <Property Name="Text">Observers:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiComboBox" Name="ObserversCmb" ObjectRect="173 145 423 181">
+                  <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">7 7 243 29</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="HighlightedFontColor">fff032</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 250 14">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="BackgroundColor">27222a</Property>
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Frame">Plain</Property>
+                      <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                      <Property Name="ClientRect">8 7 242 7</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                      <Property Name="HighlightedFontColor">fff032</Property>
+                      <Property Name="HScrollBarMode">Off</Property>
+                      <Property Name="VScrollBarMode">Off</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="VisibilityTagLbl" ObjectRect="7 192 167 232">
+                  <Property Name="Text">Visibility:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiComboBox" Name="VisibilityCmb" ObjectRect="173 185 423 221">
+                  <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">7 7 243 29</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="HighlightedFontColor">fff032</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 250 14">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="BackgroundColor">27222a</Property>
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Frame">Plain</Property>
+                      <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                      <Property Name="ClientRect">8 7 242 7</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                      <Property Name="HighlightedFontColor">fff032</Property>
+                      <Property Name="HScrollBarMode">Off</Property>
+                      <Property Name="VScrollBarMode">Off</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiCheckBox" Name="FullSharedUnitControlChk" ObjectRect="7 232 479 264">
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="Text">Full Shared Unit Control</Property>
+                  <Property Name="Icon">Gui\Controls\check-right-off.gtex</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiCheckBox" Name="LockTeamsChk" ObjectRect="7 272 479 304">
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="Text">Lock Teams</Property>
+                  <Property Name="Icon">Gui\Controls\check-right-on.gtex</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                  <Property Name="Checked">yes</Property>
+                </CGuiObject>
+              </Children>
+            </CGuiObject>
+            <CGuiObject Class="CGuiWindow" Name="BasicWnd" ObjectRect="0 45 493 648">
+              <Property Name="Background"></Property>
+              <Property Name="Frame">NoFrame</Property>
+              <Property Name="ClientRect">0 0 493 603</Property>
+              <Property Name="PickupRect">0 0 493 603</Property>
+              <Property Name="TitleBarHeight">0</Property>
+              <Property Name="Caption">GameSettings</Property>
+              <Children>
+                <CGuiObject Class="CGuiWindow" Name="GamePreview_Campaign" ObjectRect="0 1 493 423">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">ff000000</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="ClientRect">0 0 493 422</Property>
+                  <Property Name="PickupRect">0 0 493 422</Property>
+                  <Property Name="TitleBarHeight">0</Property>
+                  <Property Name="Caption">GamePreview_Campaign</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiLabel" Name="CampaignTitleLbl" ObjectRect="21 10 479 46">
+                      <Property Name="Text">dummytext</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontGiant</Property>
+                      <Property Name="FontColor">b0b0b0</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="CampaignSubtitleLbl" ObjectRect="21 50 479 76">
+                      <Property Name="Text">dummytext</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="AuthorTagLbl" ObjectRect="10 271 210 291">
+                      <Property Name="Text">Author:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="AuthorLbl" ObjectRect="170 271 383 297">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="DifficultyTagLbl" ObjectRect="10 311 170 337">
+                      <Property Name="Text">Difficulty:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="DifficultyLbl" ObjectRect="170 311 383 337">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="NumStagesTagLbl" ObjectRect="10 351 157 377">
+                      <Property Name="Text">Number of stages:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="NumStagesLbl" ObjectRect="170 351 383 377">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="CampaignDescTagLbl" ObjectRect="10 143 203 169">
+                      <Property Name="Text">Campaign Description:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="StageNumLbl" ObjectRect="22 83 252 109">
+                      <Property Name="Text">DummyText</Property>
+                      <Property Name="Align">MidRight</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="StageTitleLbl" ObjectRect="252 83 476 109">
+                      <Property Name="Text">DummyText</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">b0b0b0</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="StageSubtitleLbl" ObjectRect="20 109 477 141">
+                      <Property Name="Text">DummyText</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="GameCreatorTagLbl" ObjectRect="10 391 203 417">
+                      <Property Name="Text">Game Creator:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="GameCreatorLbl" ObjectRect="203 391 416 417">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiTextBox" Name="CampaignDescTxt" ObjectRect="10 170 470 223">
+                      <Property Name="Background"/>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="Font">GameFontNormal</Property>
+<Property Name="FontColor">ffffffff</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiWindow" Name="GamePreview_SavedGame" ObjectRect="0 1 493 407">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">ff000000</Property>
+                  <Property Name="Visible">no</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="ClientRect">0 0 493 416</Property>
+                  <Property Name="PickupRect">0 0 493 406</Property>
+                  <Property Name="TitleBarHeight">0</Property>
+                  <Property Name="Caption">GamePreview_SavedGame</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapLbl" ObjectRect="11 0 219 208">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+                      <Property Name="ClientRect">1 0 208 208</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersTagLbl" ObjectRect="229 56 479 81">
+      <Property Name="Text">Suggested Players</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersLbl" ObjectRect="229 81 479 106">
+      <Property Name="Text">Any</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="MapSizeTagLbl" ObjectRect="229 106 479 131">
+      <Property Name="Text">Map Size</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="MapSizeLbl" ObjectRect="229 131 479 156">
+      <Property Name="Text">192x256</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TilesetTagLbl" ObjectRect="229 156 479 181">
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TilesetLbl" ObjectRect="229 180 479 205">
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="GameModeTagLbl" ObjectRect="229 26 479 51">
+      <Property Name="ClientRect">0 0 250 25</Property>
+      <Property Name="Text">Replay</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">46d232</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ScenarioTitleLbl" ObjectRect="230 0 480 26">
+      <Property Name="Text"></Property>
+      <Property Name="Font">GameFontBig</Property>
+    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MapDescTagLbl" ObjectRect="13 218 263 244">
+                      <Property Name="Text">Map Description:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiTextBox" Name="ScenarioDescTxt" ObjectRect="11 244 483 318">
+                      <Property Name="Background"/>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="Font">GameFontNormal</Property>
+<Property Name="FontColor">ffffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapFrame" ObjectRect="17 6 212 201">
+                      <Property Name="Visible">no</Property>
+                      <Property Name="FrameColor">00010101</Property>
+                      <Property Name="FrameSize">0</Property>
+                    </CGuiObject>
+
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiWindow" Name="GamePreview_Replay" ObjectRect="0 1 493 407">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">ff000000</Property>
+                  <Property Name="Visible">no</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="ClientRect">0 0 493 416</Property>
+                  <Property Name="PickupRect">0 0 493 406</Property>
+                  <Property Name="TitleBarHeight">0</Property>
+                  <Property Name="Caption">GamePreview_Replay</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapLbl" ObjectRect="11 0 219 208">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+                      <Property Name="ClientRect">1 0 208 208</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersTagLbl" ObjectRect="229 56 479 81">
+      <Property Name="Text">Suggested Players</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersLbl" ObjectRect="229 81 479 106">
+      <Property Name="Text">Any</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="MapSizeTagLbl" ObjectRect="229 106 479 131">
+      <Property Name="Text">Map Size</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="MapSizeLbl" ObjectRect="229 131 479 156">
+      <Property Name="Text">192x256</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TilesetTagLbl" ObjectRect="229 156 479 181">
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TilesetLbl" ObjectRect="229 180 479 205">
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="GameModeTagLbl" ObjectRect="229 26 479 51">
+      <Property Name="ClientRect">0 0 250 25</Property>
+      <Property Name="Text">Replay</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">46d232</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ScenarioTitleLbl" ObjectRect="230 0 480 26">
+      <Property Name="Text"></Property>
+      <Property Name="Font">GameFontBig</Property>
+    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MapDescTagLbl" ObjectRect="13 218 263 244">
+                      <Property Name="Text">Map Description:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiTextBox" Name="ScenarioDescTxt" ObjectRect="11 244 483 318">
+                      <Property Name="Background"/>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="Font">GameFontNormal</Property>
+<Property Name="FontColor">ffffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapFrame" ObjectRect="17 6 212 201">
+                      <Property Name="Visible">no</Property>
+                      <Property Name="FrameColor">00010101</Property>
+                      <Property Name="FrameSize">0</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="NumPlayersTagLbl" ObjectRect="10 375 203 400">
+                      <Property Name="Text">Number of Players:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="NumPlayersLbl" ObjectRect="203 375 286 401">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiWindow" Name="GamePreview_Scenario" ObjectRect="0 1 493 407">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">ff000000</Property>
+                  <Property Name="Visible">no</Property>
+                  <Property Name="Frame">NoFrame</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">0 0 493 406</Property>
+                  <Property Name="PickupRect">0 0 493 406</Property>
+                  <Property Name="TitleBarHeight">0</Property>
+                  <Property Name="Caption">GamePreview</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiLabel" Name="ScenarioTitleLbl" ObjectRect="229 -3 486 34">
+                      <Property Name="Text">ScenarioTitle</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="ScenarioNameLbl" ObjectRect="229 -3 486 34">
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Text">MapName</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapLbl" ObjectRect="11 0 219 208">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+                      <Property Name="ClientRect">1 0 208 208</Property>
+                      <Property Name="Align">Middle</Property>
+                      <Property Name="Font">GameFontBig</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersTagLbl" ObjectRect="229 34 479 59">
+                      <Property Name="Text">Suggested Players:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="SuggestedPlayersLbl" ObjectRect="229 59 479 84">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MapSizeTagLbl" ObjectRect="229 84 479 109">
+                      <Property Name="Text">Map Size:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MapSizeLbl" ObjectRect="229 109 479 134">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="TilesetTagLbl" ObjectRect="229 134 479 159">
+                      <Property Name="Text">Tileset:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="TilesetLbl" ObjectRect="229 158 479 183">
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MapDescTagLbl" ObjectRect="13 218 263 244">
+                      <Property Name="Text">Map Description:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiTextBox" Name="ScenarioDescTxt" ObjectRect="11 244 483 318">
+                      <Property Name="Background"/>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="Font">GameFontNormal</Property>
+<Property Name="FontColor">ffffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="MinimapFrame" ObjectRect="17 6 212 201">
+                      <Property Name="Visible">no</Property>
+                      <Property Name="FrameColor">00010101</Property>
+                      <Property Name="FrameSize">0</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="AuthorTagLbl" ObjectRect="10 335 168 361">
+                      <Property Name="Text">Author:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="AuthorLbl" ObjectRect="178 335 391 361">
+                      <Property Name="Text">Black Hole</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="ScenarioDescTagLbl" ObjectRect="13 218 263 244">
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Text">Campaign Description:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiTextBox" Name="ScenarioDescTxt" ObjectRect="11 244 483 318">
+                      <Property Name="Background"/>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="Font">GameFontNormal</Property>
+<Property Name="FontColor">ffffffff</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="GameCreatorTagLbl" ObjectRect="10 375 483 401">
+                      <Property Name="Text">Game Creator:</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">e6c054</Property>
+                    </CGuiObject>
+                    <CGuiObject Class="CGuiLabel" Name="GameCreatorLbl" ObjectRect="178 375 483 401">
+                      <Property Name="Text">fgm</Property>
+                      <Property Name="Align">MidLeft</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="GameSpeedTagLbl" ObjectRect="10 572 108 598">
+                  <Property Name="Text">Game Speed:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiScrollBar" Name="GameSpeedScr" ObjectRect="176 570 426 591">
+                  <Property Name="MaxValue">4</Property>
+                  <Property Name="SliderSize">0.260</Property>
+                  <Property Name="SliderTexture">Gui\Controls\sliderbox-horizontal-full_000.gtex</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="GameSpeedTagLbl2" ObjectRect="107 572 168 598">
+                  <Property Name="Visible">No</Property>
+                  <Property Name="Text">Fastest</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="GameNameTagLbl" ObjectRect="10 416 126 442">
+                  <Property Name="Text">Game Name:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiTextBox" Name="GameNameTxt" ObjectRect="176 409 483 445">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Frame">Plain</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="Multiline">no</Property>
+                  <Property Name="LimitText">14</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="PasswordTagLbl" ObjectRect="10 452 126 478">
+                  <Property Name="Text">Password:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiTextBox" Name="PasswordTxt" ObjectRect="176 445 483 481">
+                  <Property Name="Background"></Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Frame">Plain</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="Multiline">no</Property>
+                  <Property Name="LimitText">14</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="NumTeamsTagLbl" ObjectRect="10 532 145 561">
+                  <Property Name="Text">Number of Teams:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiComboBox" Name="NumTeamsCmb" ObjectRect="176 525 426 561">
+                  <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">7 7 243 29</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="HighlightedFontColor">fff032</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 250 14">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="BackgroundColor">27222a</Property>
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Frame">noFrame</Property>
+                      <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                      <Property Name="ClientRect">8 7 242 7</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                      <Property Name="HighlightedFontColor">fff032</Property>
+                      <Property Name="HScrollBarMode">Off</Property>
+                      <Property Name="VScrollBarMode">Off</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+                <CGuiObject Class="CGuiLabel" Name="GameTypeTagLbl" ObjectRect="10 492 126 518">
+                  <Property Name="Text">Game Type:</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Property Name="FontColor">e6c054</Property>
+                </CGuiObject>
+                <CGuiObject Class="CGuiComboBox" Name="GameTypeCmb" ObjectRect="176 485 426 521">
+                  <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                  <Property Name="BackgroundColor">27222a</Property>
+                  <Property Name="Disabled">yes</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                  <Property Name="FrameSize">0</Property>
+                  <Property Name="ClientRect">7 7 243 29</Property>
+                  <Property Name="FrameColor">76705d</Property>
+                  <Property Name="FontColor">ffffff</Property>
+                  <Property Name="HighlightedFontColor">fff032</Property>
+                  <Property Name="Font">GameFontNormal</Property>
+                  <Children>
+                    <CGuiObject Class="CGuiItemView" Name="CComboBox::ItemView" ObjectRect="0 0 250 14">
+                      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+                      <Property Name="BackgroundColor">27222a</Property>
+                      <Property Name="Visible">no</Property>
+                      <Property Name="Frame">Plain</Property>
+                      <Property Name="TextureFrame">Gui\frame\win_tex_000.tga</Property>
+                      <Property Name="ClientRect">8 7 242 7</Property>
+                      <Property Name="Font">GameFontNormal</Property>
+                      <Property Name="FontColor">ffffff</Property>
+                      <Property Name="HighlightedFontColor">fff032</Property>
+                      <Property Name="HScrollBarMode">Off</Property>
+                      <Property Name="VScrollBarMode">Off</Property>
+                    </CGuiObject>
+                  </Children>
+                </CGuiObject>
+              </Children>
+            </CGuiObject>
+          </Children>
+        </CGuiObject>
+        <CGuiObject Class="CGuiWindow" Name="PlayersPanel" ObjectRect="492 51 1256 645">
+          <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+          <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+          <Property Name="ClientRect">7 7 757 587</Property>
+          <Property Name="PickupRect">0 0 764 594</Property>
+          <Property Name="TitleBarHeight">0</Property>
+          <Property Name="Caption">PlayersPanel</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="PlayerLbl" ObjectRect="621 5 705 39">
+          <Property Name="Text">Player</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+          <Property Name="FontColor">e9d09e</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="RaceLbl" ObjectRect="839 5 917 39">
+          <Property Name="Text">Race</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+          <Property Name="FontColor">e9d09e</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="TeamLbl" ObjectRect="964 5 1048 39">
+          <Property Name="Text">Team</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+          <Property Name="FontColor">e9d09e</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="ColorLbl" ObjectRect="1068 5 1150 39">
+          <Property Name="Text">Color</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+          <Property Name="FontColor">e9d09e</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HandicapLbl" ObjectRect="1138 5 1255 39">
+          <Property Name="Text">Handicap</Property>
+          <Property Name="Align">Middle</Property>
+          <Property Name="Font">GameFontBig</Property>
+          <Property Name="FontColor">e9d09e</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="ChatPanel" ObjectRect="4 680 799 1019">
+      <Property Name="Background"></Property>
+      <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+      <Property Name="ClientRect">7 6 789 332</Property>
+      <Property Name="PickupRect">0 0 795 339</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">ChatPanel</Property>
+      <Children>
+        <CGuiObject Class="CGuiTextBox" Name="ChatOutputTxt" ObjectRect="6 6 776 272">
+          <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+          <Property Name="BackgroundColor">0</Property>
+          <Property Name="FocusMode">0</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+          <Property Name="ClientRect">7 7 754 259</Property>
+          <Property Name="Font">GameFontNormal</Property>
+          <Property Name="FontColor">ffffff</Property>
+          <Property Name="ReadOnly">yes</Property>
+          <Property Name="HScrollBarMode">Off</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiTextBox" Name="ChatInputTxt" ObjectRect="5 277 635 321">
+          <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+          <Property Name="ClientRect">7 7 623 37</Property>
+          <Property Name="Font">GameFontNormal</Property>
+          <Property Name="FontColor">ffffff</Property>
+          <Property Name="Multiline">no</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiButton" Name="ChatSendBtn" ObjectRect="637 277 778 321">
+          <Property Name="Background">Gui\Button\button_mid_normal_001.gtex</Property>
+          <Property Name="FocusMode">0</Property>
+          <Property Name="Frame">NoFrame</Property>
+          <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+          <Property Name="ClientRect">7 7 134 37</Property>
+          <Property Name="Text">Send</Property>
+          <Property Name="Font">MenuFontSmall</Property>
+          <Property Name="FontColor">fff4cb</Property>
+          <Property Name="AdditionalOffset">0 -2</Property>
+          <Property Name="HighlightBackground">Gui\Button\button_mid_hl_001.gtex</Property>
+          <Property Name="PressedBackground">Gui\Button\button_mid_clicked_001.gtex</Property>
+          <Property Name="PressedTextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+          <Property Name="SinkSize">2</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="StartBtn" ObjectRect="1009 700 1271 765">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="FocusMode">0</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Text">Start</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_clicked_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="CancelBtn" ObjectRect="1009 890 1271 955">
+      <Property Name="Background">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="FocusMode">0</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Text">Cancel</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="AdditionalOffset">0 -9</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_main_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_main_normal_000.gtex</Property>
+      <Property Name="SinkSize">2</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

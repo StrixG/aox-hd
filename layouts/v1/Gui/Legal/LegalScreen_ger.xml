@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="LegalScreen" ObjectRect="0 -1 1280 1023">
+  <Property Name="Background"></Property>
+  <Property Name="FocusMode">Transparent</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1280 1024</Property>
+  <Property Name="PickupRect">0 0 1280 1024</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">LegalScreen</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="BlackholeLogo_Lbl" ObjectRect="35 955 225 992">
+      <Property Name="Background">Gui\Logos\BHlogo.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Cinergilogo_Lbl" ObjectRect="1114 918 1234 992">
+      <Property Name="Background">Gui\Logos\CIlogo.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LegalText1_Lbl" ObjectRect="0 483 1280 523">
+      <Property Name="Text">Developed by Black Hole Entertainment.</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">GameFontBiggest</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LegalText2_Lbl" ObjectRect="0 523 1280 563">
+      <Property Name="Text">&#169; Cinergi Interactive LLC. All rights reserved.</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">GameFontBiggest</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="LegalText3_Lbl" ObjectRect="0 564 1280 604">
+      <Property Name="Text">All trademarks are the property of their respective owners.</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">GameFontBiggest</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="USK" ObjectRect="546 677 720 850">
+      <Property Name="Background">Gui\Logos\USK.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+      <Property Name="ClientRect">0 0 174 173</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="ExigoLogo" ObjectRect="513 295 764 421">
+      <Property Name="Background">Gui\Frame\exigologo.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">0 0 492 230</Property>
+      <Property Name="PickupRect">0 0 251 126</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">TitlePanel</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ChatOutput" ObjectRect="10 50 500 650">
+  <Property Name="Background"></Property>
+  <Property Name="ClientRect">2 2 738 33</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="FrameSize">0</Property>
+  <Property Name="FocusMode">Transparent</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Font" ObjectRect="0 0 0 0">
+      <Property Name="Font">GameFontNormal</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

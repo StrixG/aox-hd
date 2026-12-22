@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiDesktop" Name="GameUi" ObjectRect="0 0 1920 1080">
+<Property Name="Background">(notexture)</Property>
+<Property Name="Frame">NoFrame</Property>
+<Property Name="ClientRect">0 0 1919 1079</Property>
+<Property Name="PickupRect">0 0 1920 1080</Property>
+<Property Name="TitleBarHeight">0</Property>
+<Property Name="Caption">Gui::Desktop</Property>
+<Children>
+
+  <CGuiObject Class="CGuiWindow" Name="Mapview" ObjectRect="0 62 1920 798"></CGuiObject>
+
+  <CGuiObject Class="CGuiWindow" Name="IngameAnim" ObjectRect="0 0 1920 1080">
+  <Property Name="Background">(notexture)</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1920 1080</Property>
+  <Property Name="PickupRect">0 0 1920 1080</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="AlwaysOnTop">no</Property>
+  <Property Name="Visible">yes</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Ingameanim_border down" ObjectRect="1 798 1919 813">
+    <Property Name="Background">Gui\Frame\win_subdiv_bg.gtex</Property>
+    <Property Name="TextureFrame">Gui\Frame\win_subdiv_brd_000.gtex</Property>
+    <Property Name="ClientRect">0 0 1280 12</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Ingameanim_border_up2" ObjectRect="1 48 1920 63">
+    <Property Name="Background">Gui\Frame\win_subdiv_bg.gtex</Property>
+    <Property Name="TextureFrame">Gui\Frame\win_subdiv_brd_000.gtex</Property>
+    <Property Name="ClientRect">0 0 1280 12</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Ingameanim_border_up" ObjectRect="0 0 1920 0">
+    <Property Name="Background">Gui\Frame\win_subdiv.gtex</Property>
+    <Property Name="ClientRect">0 0 1280 6</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Ingameanim_border_down2" ObjectRect="0 1016 1920 0">
+    <Property Name="Background">Gui\Frame\win_subdiv.gtex</Property>
+    <Property Name="ClientRect">0 0 1280 8</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="placeholder" ObjectRect="26 714 279 986">
+    <Property Name="Background">Gui\Frame\win_inganim_mirror.gtex</Property>
+    <Property Name="Visible">no</Property>
+    <Property Name="ClientRect">0 0 253 272</Property>
+    <Property Name="Text">placeholder</Property>
+    </CGuiObject>
+  </Children>
+  </CGuiObject>
+
+</Children>
+</CGuiObject>

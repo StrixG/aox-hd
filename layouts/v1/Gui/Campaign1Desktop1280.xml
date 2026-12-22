@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiDesktop" Name="Campaign1Desktop1280" ObjectRect="0 0 1920 1080">
+<Property Name="Background"> sub: Gui\Gui.tga 128 86 130 88 </Property>
+<Property Name="BackgroundColor"> ffffff </Property>
+<Property Name="Disabled"> no </Property>
+<Property Name="FocusMode"> 0 </Property>
+<Property Name="Visible"> yes </Property>
+<Property Name="ClipChildren"> yes </Property>
+<Property Name="TrackMouse"> yes </Property>
+<Property Name="Cursor"> normal </Property>
+<Property Name="FixedSize"> no </Property>
+<Property Name="FixedPos"> no </Property>
+<Property Name="Frame"> NoFrame </Property>
+<Property Name="FrameSize"> 2 </Property>
+<Property Name="ClientRect"> 0 0 1919 1079 </Property>
+<Property Name="Transparency"> 255 </Property>
+<Property Name="AlwaysOnTop"> no </Property>
+<Property Name="Sizeable"> no </Property>
+<Property Name="Moveable"> no </Property>
+<Property Name="PickupRect"> 2 2 1920 22 </Property>
+<Property Name="MinSize"> 100 100 </Property>
+<Property Name="MaxSize"> 2048 2048 </Property>
+<Property Name="TitleBarHeight"> 20 </Property>
+<Property Name="Caption"> DefaultDesktop </Property>
+<Children>
+  <CGuiObject Class="CGuiWoViewMM" Name="Background" ObjectRect="0 0 1918 1078">
+  <Property Name="Background"> sub: Gui\Gui.tga 128 86 130 88 </Property>
+  <Property Name="BackgroundColor"> ff000000 </Property>
+  <Property Name="Disabled"> no </Property>
+  <Property Name="FocusMode"> 0 </Property>
+  <Property Name="Visible"> yes </Property>
+  <Property Name="ClipChildren"> yes </Property>
+  <Property Name="TrackMouse"> no </Property>
+  <Property Name="Cursor"> normal </Property>
+  <Property Name="FixedSize"> no </Property>
+  <Property Name="FixedPos"> no </Property>
+  <Property Name="Frame"> NoFrame </Property>
+  <Property Name="FrameSize"> 2 </Property>
+  <Property Name="ClientRect"> 0 0 1919 1079 </Property>
+  <Property Name="Transparency"> 255 </Property>
+  <Property Name="AlwaysOnTop"> no </Property>
+  <Property Name="Sizeable"> no </Property>
+  <Property Name="Moveable"> no </Property>
+  <Property Name="PickupRect"> 0 0 1919 1079 </Property>
+  <Property Name="MinSize"> 100 100 </Property>
+  <Property Name="MaxSize"> 2048 2048 </Property>
+  <Property Name="TitleBarHeight"> 0 </Property>
+  <Property Name="Caption"> MenuBackground </Property>
+  <Property Name="Animated"> yes </Property>
+  <Property Name="NearCP"> 0.005000 </Property>
+  <Property Name="FarCP"> 1000.000000 </Property>
+  <Property Name="Fov"> 0.785398 </Property>
+  <Property Name="Aspect"> 1.200000 </Property>
+    <Property Name="WoName">Gui\Campaign.gobj</Property>
+    <Property Name="WoCameraName"> cameraShape1 </Property>
+  </CGuiObject>
+</Children>
+</CGuiObject>

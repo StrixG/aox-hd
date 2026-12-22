@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ReplayPlayerRow" ObjectRect="9 79 386 113">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 374 31</Property>
+  <Property Name="PickupRect">0 0 377 34</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">ReplayPlayerRow</Property>
+  <Children>
+    
+    <CGuiObject Class="CGuiLabel" Name="PlayerNameLbl" ObjectRect="35 -3 223 27">
+      <Property Name="Text"></Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="HighlightedFontColor">ffffffff</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="PlayerColorLbl" ObjectRect="6 2 26 22">
+      <Property Name="Background">Gui\white.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="PlayerSelectVision" ObjectRect="224 2 262 24">
+      <Property Name="ClientRect">0 0 38 22</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="PlayerSelectObserve" ObjectRect="317 2 355 24">
+      <Property Name="ClientRect">0 0 38 22</Property>
+    </CGuiObject>
+    
+  </Children>
+</CGuiObject>

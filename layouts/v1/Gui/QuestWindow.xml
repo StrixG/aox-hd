@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="QuestWindow" ObjectRect="326 85 954 699">
+  <Property Name="Background">Gui\spacer.gtex</Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 622 607</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 628 614</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">QuestWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiWindow" Name="DescriptionPanel" ObjectRect="6 313 608 515">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="BackgroundColor">aaffffff</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">6 6 598 198</Property>
+      <Property Name="PickupRect">0 0 602 202</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">QuestPanel</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TOpline" ObjectRect="-2 32 616 70">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="QuestPanel" ObjectRect="6 81 608 283">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="BackgroundColor">aaffffff</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">0 0 602 202</Property>
+      <Property Name="PickupRect">0 0 602 202</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">QuestPanel</Property>
+      <Children>
+        <CGuiObject Class="CGuiLabel" Name="MainQuestIco" ObjectRect="11 11 43 35">
+          <Property Name="Background">Gui\Ikonok\Mainquest.gtex</Property>
+          <Property Name="BackgroundColor">ffffffff</Property>
+          <Property Name="Visible">no</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="SideQuest" ObjectRect="306 15 338 39">
+          <Property Name="Background">Gui\Ikonok\Sidequest.gtex</Property>
+          <Property Name="Visible">no</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HiddenMainQuestIco" ObjectRect="11 42 43 66">
+          <Property Name="Background">Gui\Ikonok\Hiddenquest.gtex</Property>
+          <Property Name="BackgroundColor">ffffffff</Property>
+          <Property Name="Visible">no</Property>
+        </CGuiObject>
+        <CGuiObject Class="CGuiLabel" Name="HiddenMainQuestIco_2" ObjectRect="11 71 43 95">
+          <Property Name="Background">GUi\ikonok\finishedquest.gtex</Property>
+          <Property Name="BackgroundColor">ffffffff</Property>
+          <Property Name="Visible">no</Property>
+        </CGuiObject>
+      </Children>
+    </CGuiObject>
+    <CGuiObject Class="CGuiWindow" Name="IconPanel" ObjectRect="7 543 609 623">
+      <Property Name="Background">Gui\Frame\win_main_008.gtex</Property>
+      <Property Name="BackgroundColor">aaffffff</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">0 0 1194 406</Property>
+      <Property Name="PickupRect">0 0 602 80</Property>
+      <Property Name="TitleBarHeight">0</Property>
+      <Property Name="Caption">QuestPanel</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="NewUnits" ObjectRect="14 549 204 619">
+      <Property Name="FocusMode">Click</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">Sunken</Property>
+      <Property Name="FrameSize">1</Property>
+      <Property Name="Text">New Units</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="FontColor">0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="NewBuildings" ObjectRect="213 549 403 619">
+      <Property Name="FocusMode">Click</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">Sunken</Property>
+      <Property Name="FrameSize">1</Property>
+      <Property Name="Text">New Buildings</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="FontColor">0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="NewResearches" ObjectRect="412 549 602 619">
+      <Property Name="FocusMode">Click</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">Sunken</Property>
+      <Property Name="FrameSize">1</Property>
+      <Property Name="Text">New Researches</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="FontColor">0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Quest Window Label" ObjectRect="6 6 613 40">
+      <Property Name="Text">Quest Window</Property>
+      <Property Name="Align">Top</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Label1" ObjectRect="14 55 604 78">
+      <Property Name="Text">Quests:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Label3" ObjectRect="13 183 605 206">
+      <Property Name="Visible">no</Property>
+      <Property Name="Text">Optional Quests:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="questwindiv" ObjectRect="-2 520 618 552">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="Disabled">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiItemView" Name="Finished Quests:" ObjectRect="13 204 605 294">
+      <Property Name="Background"></Property>
+      <Property Name="BackgroundColor">0</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">1 0 591 90</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffde6d</Property>
+      <Property Name="FocusedFontColor">ffe7b7</Property>
+      <Property Name="ColumnSeparator">490</Property>
+      <Property Name="CaretColor">4e2905</Property>
+      <Property Name="HighlightedCaretColor">61370e</Property>
+      <Property Name="HScrollBarMode">Off</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiItemView" Name="Quests" ObjectRect="19 92 599 269">
+      <Property Name="Background"></Property>
+      <Property Name="BackgroundColor">0</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">1 0 579 177</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffde6d</Property>
+      <Property Name="FocusedFontColor">ffe7b7</Property>
+      <Property Name="ColumnSeparator">420</Property>
+      <Property Name="HScrollBarMode">Off</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiTextBox" Name="Description" ObjectRect="7 314 609 515">
+      <Property Name="Background"></Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">7 7 595 194</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff</Property>
+      <Property Name="SelectionColor">ffde6d</Property>
+      <Property Name="ReadOnly">yes</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="UnitsTag" ObjectRect="9 522 209 542">
+      <Property Name="Visible">no</Property>
+      <Property Name="Text">New Units:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="BuildingsTag" ObjectRect="209 522 409 542">
+      <Property Name="Visible">no</Property>
+      <Property Name="Text">New Buildings:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ResearchTag" ObjectRect="409 522 609 542">
+      <Property Name="Visible">no</Property>
+      <Property Name="Text">New Researches:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="OK" ObjectRect="212 548 404 595">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 161 42</Property>
+      <Property Name="Text">Close</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Label2" ObjectRect="14 287 604 312">
+      <Property Name="Text">Description:</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">ffde6d</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="PlayerRow11" ObjectRect="9 85 1081 140">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">0 0 1069 50</Property>
+  <Property Name="PickupRect">0 0 1072 50</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">PlayerRow</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="Name" ObjectRect="85 10 360 42">
+      <Property Name="ClientRect">0 0 275 32</Property>
+      <Property Name="Text">Player 2 [Easy AI]</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="TabSize">0</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="Ally" ObjectRect="368 14 402 46">
+      <Property Name="Disabled">yes</Property>
+      <Property Name="ClientRect">0 0 34 32</Property>
+      <Property Name="FontColor">ff000000</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="Vision" ObjectRect="478 14 510 46">
+      <Property Name="Disabled">yes</Property>
+      <Property Name="FontColor">ff000000</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="Unit" ObjectRect="583 14 615 46">
+      <Property Name="Disabled">yes</Property>
+      <Property Name="FontColor">ff000000</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Gold" ObjectRect="685 -1 805 41">
+      <Property Name="Background">Gui\Button\button_mid_normal_001.gtex</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">0 0 120 42</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="TabSize">0</Property>
+      <Property Name="AdditionalOffset">10 0</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_001.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Wood" ObjectRect="815 -1 935 41">
+      <Property Name="Background">Gui\Button\button_mid_normal_001.gtex</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">0 0 120 42</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="AdditionalOffset">10 0</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_001.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Gem" ObjectRect="945 -1 1065 41">
+      <Property Name="Background">Gui\Button\button_mid_normal_001.gtex</Property>
+      <Property Name="FocusMode">NoFocus</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">0 0 120 42</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="AdditionalOffset">10 0</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_001.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_001.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="PlayerColorLbl" ObjectRect="56 13 80 37">
+      <Property Name="Background">Gui\white.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="ClientRect">0 0 24 24</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="HumanRaceLbl" ObjectRect="0 0 49 49">
+      <Property Name="Background">Gui\ikons\Swordsman_000.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">7 7 42 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="BeastRaceLbl" ObjectRect="0 0 49 49">
+      <Property Name="Background">Gui\Ikons\BeastChampion_000.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">7 7 42 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="FallenRaceLbl" ObjectRect="0 0 49 49">
+      <Property Name="Background">Gui\ikons\Summoner_000.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">7 7 42 42</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="CustomRaceLbl" ObjectRect="0 0 49 49">
+    <Property Name="Background">Gui\ikons\noface_000.gtex</Property>
+      <Property Name="BackgroundMode">OnlyOnce</Property>
+      <Property Name="FocusMode">Transparent</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Frame\Win_tex_000.gtex</Property>
+      <Property Name="ClientRect">7 7 42 42</Property>
+      <Property Name="Text"></Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

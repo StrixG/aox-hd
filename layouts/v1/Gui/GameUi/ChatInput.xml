@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ChatInput" ObjectRect="250 700 1030 735">
+  <Property Name="Background"></Property>
+  <Property Name="Frame">NoFrame</Property>
+  <Property Name="ClientRect">2 2 778 33</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 780 35</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">ChatWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiTextBox" Name="InputField" ObjectRect="0 0 736 31">
+      <Property Name="Background"></Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="Transparency">128</Property>
+      <Property Name="Font">GameFontBig</Property>
+      <Property Name="FontColor">00ffffff</Property>
+      <Property Name="Multiline">no</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ChatPrompt" ObjectRect="0 0 0 35">
+      <Property Name="Transparency">128</Property>
+      <Property Name="Align">MidRight</Property>
+      <Property Name="Font">GameFontBig</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

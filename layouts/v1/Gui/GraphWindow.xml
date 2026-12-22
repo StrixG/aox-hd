@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="GraphWindow" ObjectRect="10 500 1270 1000">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 1254 493</Property>
+  <Property Name="Transparency">255</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="Sizeable">yes</Property>
+  <Property Name="Moveable">yes</Property>
+  <Property Name="PickupRect">0 0 1260 500</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">AllyWindow</Property>
+  <Children>
+    <CGuiObject Class="CGuiButton" Name="OkBtn" ObjectRect="481 434 687 481">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 175 42</Property>
+      <Property Name="Text">Ok</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffde6d</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="ClearAllBtn" ObjectRect="3 434 209 481">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="FrameSize">0</Property>
+      <Property Name="ClientRect">31 5 175 42</Property>
+      <Property Name="Text">Clear All</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffde6d</Property>
+      <Property Name="AdditionalOffset">0 -2</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiScrollBar" Name="HorisontalScr" ObjectRect="470 400 693 421">
+      <Property Name="FocusMode">4</Property>
+      <Property Name="ClientRect">0 0 100 60</Property>
+      <Property Name="MaxValue">64</Property>
+      <Property Name="Value">64</Property>
+      <Property Name="SliderSize">0.300</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="MaximizeCheckBox" ObjectRect="2 11 107 53">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Text">Maximize</Property>
+      <Property Name="Icon">Gui\Controls\check-right-on.gtex</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+      <Property Name="Checked">no</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiCheckBox" Name="LineCheckBox" ObjectRect="2 41 107 83">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="Text">Line</Property>
+      <Property Name="Icon">Gui\Controls\check-right-on.gtex</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">e6c054</Property>
+      <Property Name="Checked">no</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

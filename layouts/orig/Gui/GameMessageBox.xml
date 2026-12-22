@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="GameMessageBox" ObjectRect="374 366 922 533">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">0 0 548 167</Property>
+  <Property Name="AlwaysOnTop">yes</Property>
+  <Property Name="PickupRect">0 0 548 167</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">MessageboxWnd</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="BottomLine" ObjectRect="4 80 544 113">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+      <Property Name="FocusMode">Transparent</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="Message" ObjectRect="12 12 537 91">
+      <Property Name="Frame">NoFrame</Property>
+      <Property Name="ClientRect">0 0 525 79</Property>
+      <Property Name="Text">Are you sure you want to delete file?</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Button0" ObjectRect="21 106 183 154">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 162 48</Property>
+      <Property Name="Text">yeah</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+      <Property Name="HighlightedFontColor">ffffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Button1" ObjectRect="195 106 357 154">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="Visible">no</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 162 48</Property>
+      <Property Name="Text">Ok</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+      <Property Name="HighlightedFontColor">ffffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="Button2" ObjectRect="369 106 531 154">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="ClientRect">0 0 162 48</Property>
+      <Property Name="Text">no</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">ffe9d09e</Property>
+      <Property Name="HighlightedFontColor">ffffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>

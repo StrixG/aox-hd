@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CGuiObject Class="CGuiWindow" Name="ReplayShowPlayerDlg" ObjectRect="434 146 842 791">
+  <Property Name="Background"></Property>
+  <Property Name="TextureFrame">Gui\frame\win_main_000.gtex</Property>
+  <Property Name="ClientRect">7 6 402 638</Property>
+  <Property Name="PickupRect">0 0 408 645</Property>
+  <Property Name="TitleBarHeight">0</Property>
+  <Property Name="Caption">ReplayShowPlayerDlg</Property>
+  <Children>
+    <CGuiObject Class="CGuiLabel" Name="TitleLbl" ObjectRect="13 8 381 48">
+      <Property Name="Text">Visibility Options</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">MenuFontBig</Property>
+      <Property Name="FontColor">e9d09e</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="VisionLbl" ObjectRect="198 54 300 76">
+      <Property Name="Text">Vision</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiButton" Name="CloseBtn" ObjectRect="97 576 307 624">
+      <Property Name="Background">Gui\Button\button_mid_normal_000.gtex</Property>
+      <Property Name="TextureFrame">Gui\Button\button_mid_brd_000.gtex</Property>
+      <Property Name="Text">Ok</Property>
+      <Property Name="Font">MenuFontSmall</Property>
+      <Property Name="FontColor">e9d09e</Property>
+      <Property Name="HighlightedFontColor">ffe7b7</Property>
+      <Property Name="HighlightBackground">Gui\Button\button_mid_hl_000.gtex</Property>
+      <Property Name="PressedBackground">Gui\Button\button_mid_clicked_000.gtex</Property>
+      <Property Name="PressedTextureFrame">Gui\Button\button_mid_brd_hl_000.gtex</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="TOpline_2_2" ObjectRect="0 544 397 582">
+      <Property Name="Background">Gui\Frame\win_subdiv_000.gtex</Property>
+      <Property Name="BackgroundMode">Streched</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="sizerLbl" ObjectRect="6 74 14 495">
+      <Property Name="Visible">no</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="ObserveLbl" ObjectRect="291 54 396 76">
+      <Property Name="Text">Observe</Property>
+      <Property Name="Align">Middle</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff6d</Property>
+    </CGuiObject>
+    <CGuiObject Class="CGuiLabel" Name="PlayerLbl" ObjectRect="9 54 111 76">
+      <Property Name="Text">Player</Property>
+      <Property Name="Align">MidLeft</Property>
+      <Property Name="Font">GameFontNormal</Property>
+      <Property Name="FontColor">ffffff6d</Property>
+    </CGuiObject>
+  </Children>
+</CGuiObject>
