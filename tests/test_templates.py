@@ -10,10 +10,11 @@ def run(exe, layouts):
         r = subprocess.run([exe, layouts, tmp] + ['%dx%d' % s for s in SIZES], input='\n'.join(rels), text=True, capture_output=True)
         assert r.returncode == 0, r.stdout + r.stderr
         res = open(os.path.join(tmp, 'res.txt'), encoding='utf-8').read()
+        scales = open(os.path.join(tmp, 'scales.txt'), encoding='utf-8').read()
         for k, rel in enumerate(rels):
             t = open(os.path.join(layouts, rel), encoding='utf-8', newline='').read()
             for W, H in SIZES:
-                want = make_layouts.expand(t.replace('{RES}', res), W, H).encode('utf-8')
+                want = make_layouts.expand(t.replace('{RES}', res).replace('{SCALES}', scales), W, H).encode('utf-8')
                 got = open(os.path.join(tmp, '%dx%d' % (W, H), '%d.txt' % k), 'rb').read()
                 assert got == want, (rel, W, H)
     print('test: %d templates x %d sizes OK' % (len(rels), len(SIZES)))

@@ -1,4 +1,5 @@
 #include "frame_rate.h"
+#include "camera_flight.h"
 #include "camera_math.h"
 #include "cvars.h"
 #include "game_clock.h"
@@ -23,10 +24,8 @@ struct Camera {
     float pendX, pendZ;                               // +2e0 not yet covered by the smoothing
     float pendAngle[2];                               // +2e8
     float pendDist;                                   // +2f0
-    char pad2f4[0x2fc - 0x2f4];
-    int flyFrom;                                      // +2fc scripted flight: game time of its last step, 0 = none
 };
-static_assert(sizeof(Camera) == 0x300, "camera layout");
+static_assert(sizeof(Camera) == 0x2f4, "camera layout");
 enum { RotateXNeg = 0xac3a40, RotateXPos = 0xac3a38, RotateZPos = 0xac3a28, RotateZNeg = 0xac3a30, ZoomNeg = 0xac3a48, ZoomPos = 0xac3a50,
        CamIdleMove = 0xac4424, CamFreeRotation = 0xac4420, CamDynamic = 0xac4428, CamRotateToCenter = 0xac442c, CamLimitsEnable = 0xac4430 };
 typedef int (__fastcall *PFNROTATE)(Camera*, void*, float dx, float dz);
@@ -69,9 +68,7 @@ static void __fastcall HCameraUpdate(Camera* c, void*) {
     cameraKeys(c, (float)n);
     bool smooth = cvarOn(CamDynamic);                 // off: the original functions jump to the target
     if (smooth) cameraAngles(c, n); else callVoid(0x4b2b80, c);
-    // The flight goes by game ticks and divides the time passed by the time left. On a second frame of the tick that
-    // finished it both are 0: NaN in the camera position. No time passed = nothing to do.
-    if (c->flyFrom && c->flyFrom != *(int*)(*(char**)0xf9b5e8 + 0x4ec)) callVoid(0x4b4a30, c);
+    cameraFlight(c);
     if (smooth) { cameraPosition(c, n); cameraDistance(c, n); }
     else { callVoid(0x4b2dc0, c); callVoid(0x4b2f50, c); }
     ((void (__fastcall*)(Camera*, void*))c->vt[0xac / 4])(c, 0);
@@ -101,4 +98,5 @@ void installFrameRateFixes() {
     patchCall(0x443927, pCam, sizeof pCam, (void*)HCameraUpdate);
     static const unsigned char pScore[] = { 0x56, 0x8b, 0xf1, 0xd9, 0x86, 0xd8, 0x03, 0x00, 0x00 };      // push esi; mov esi,ecx; fld [esi+3d8h]
     patchJump(0x4a8d70, pScore, sizeof pScore, (void*)HScoreDraw);
+    installCameraFlights();
 }

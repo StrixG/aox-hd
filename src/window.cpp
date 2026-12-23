@@ -1,5 +1,6 @@
 #include "window.h"
 #include "close_confirm.h"
+#include "display.h"
 #include "wheel.h"
 #include <windows.h>
 #include <string.h>
@@ -11,6 +12,8 @@ static LRESULT CALLBACK GameWndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
         if (m == WM_CLOSE || !(l & (1 << 30))) requestClose();                      // not on auto-repeat
         return 0;
     }
+    if (m == WM_ACTIVATE) displayFocus(LOWORD(w) != WA_INACTIVE);
+    if (m >= WM_MOUSEMOVE && m <= WM_MBUTTONDBLCLK) l = mouseToGame(h, l);
     if (m == WM_MOUSEWHEEL && onMouseWheel(w)) return 0;
     return orig ? CallWindowProcA(orig, h, m, w, l) : DefWindowProcA(h, m, w, l);
 }

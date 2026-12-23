@@ -3,6 +3,8 @@
 #include <windows.h>
 #include "crash_dump.h"
 #include "cvars.h"
+#include "display.h"
+#include "font_hires.h"
 #include "frame.h"
 #include "frame_rate.h"
 #include "game_clock.h"
@@ -22,6 +24,8 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     installCrashDumps();
     installGameClock();
     installResolution();
+    installDisplay();
+    installHiresFonts();
     installCvars();
     installInterpolation();
     installFrameHook();
