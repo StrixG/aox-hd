@@ -2,9 +2,10 @@
 #include "hook.h"
 #include <string.h>
 
-CvarHandle gInterp, gAA;
+CvarHandle gInterp, gAA, gBorderless, gScale;
 static CvarHandle gSkipIntro;                          // ui_SkipIntro: startup logos / intro movies on and off
-static const char kSkipIntro[] = "ui_SkipIntro", kInterp[] = "gfx_Interpolation", kAA[] = "gfx_AntiAliasing";
+static const char kSkipIntro[] = "ui_SkipIntro", kInterp[] = "gfx_Interpolation", kAA[] = "gfx_AntiAliasing",
+                  kBorderless[] = "gfx_Borderless", kScaleName[] = "ui_Scale";
 static volatile bool gReady;
 struct StrRef { const char* p; int n; };
 typedef void (__fastcall *PFNCTOR)(void* self, void* edx);                                   // 0x43f540 thiscall
@@ -26,6 +27,8 @@ static void __cdecl RegisterUiCvars() {
     regBool(&gSkipIntro, kSkipIntro, true);
     regBool(&gInterp, kInterp, true);
     regInt(&gAA, kAA, 0);
+    regBool(&gBorderless, kBorderless, false);
+    regInt(&gScale, kScaleName, 0);
     gReady = true;
 }
 bool cvarsReady() { return gReady; }
@@ -54,4 +57,9 @@ void installCvars() {
     // third unused slot cam_StopRotation -> gfx_Interpolation (checkbox on the Video tab)
     const char* oldName3 = (const char*)0x9b6914; const char* newName3 = kInterp;
     patchBytes(0xa70b38, &oldName3, &newName3, 4);
+    // ui_FullScreen (the game ignores it) -> gfx_Borderless (checkbox), gfx_FogShader -> ui_Scale (combo), Video tab
+    const char* oldName4 = (const char*)0x9b6c54; const char* newName4 = kBorderless;
+    patchBytes(0xa70b48, &oldName4, &newName4, 4);
+    const char* oldName5 = (const char*)0x9b3b9c; const char* newName5 = kScaleName;
+    patchBytes(0xa70b80, &oldName5, &newName5, 4);
 }

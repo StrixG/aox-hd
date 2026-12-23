@@ -4,7 +4,7 @@
   python aox.py exe         Exigo.exe -> build/ExigoHD.exe
   python aox.py dll         src/*.cpp -> build/aoxhook.dll (MSVC x86)
   python aox.py layouts     layouts/  -> build/xmlmod/layouts/
-  python aox.py test        hook helpers; crash dumps; bone blending; camera smoothing; the DLL's template evaluator against the generator
+  python aox.py test        hook helpers; crash dumps; interface scale; glyph cells; bone blending; camera smoothing; the DLL's template evaluator against the generator
   python aox.py build       all of the above
   python aox.py deploy      copy build/ into the game folder (refuses while the game is running)
   python aox.py installer   build + Inno Setup -> build/installer/
@@ -35,7 +35,7 @@ def exe():
 def dll():
     src = os.path.join(ROOT, 'src')
     files = ' '.join('"%s"' % f for f in sorted(glob.glob(os.path.join(src, '*.cpp'))))
-    msvc('/O2 /GL /Gy /GS- /Zi /FS /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /DEBUG /PDB:"%s" /PDBALTPATH:aoxhook.pdb /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib shell32.lib'
+    msvc('/O2 /EHsc /GL /Gy /GS- /Zi /FS /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /DEBUG /PDB:"%s" /PDBALTPATH:aoxhook.pdb /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib shell32.lib'
          % (files, DLL, DLL[:-3] + 'pdb', os.path.join(src, 'aoxhook.def')))
 
 def layouts():
@@ -51,6 +51,17 @@ def test():
     msvc('/O2 /MT "%s" "%s" "%s" /Fe:"%s" /link user32.lib shell32.lib' % (os.path.join(ROOT, 'tests', 'test_crash.cpp'),
          *(os.path.join(ROOT, 'src', f) for f in ('crash_dump.cpp', 'hook.cpp')), d))
     if subprocess.run([d]).returncode: sys.exit('crash dump test failed')
+    s = os.path.join(BUILD, 'obj', 'test_scale.exe')
+    msvc('/O2 /MT "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'test_scale.cpp'),
+         *(os.path.join(ROOT, 'src', f) for f in ('resolution.cpp', 'cvars.cpp', 'hook.cpp')), s))
+    if subprocess.run([s]).returncode: sys.exit('scale test failed')
+    g = os.path.join(BUILD, 'obj', 'test_gui_scale.exe')
+    msvc('/O2 /EHsc /MT "%s" "%s" "%s" "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'test_gui_scale.cpp'),
+         *(os.path.join(ROOT, 'src', f) for f in ('gui_scale.cpp', 'font_hires.cpp', 'glyph_cell.cpp', 'resolution.cpp', 'cvars.cpp', 'hook.cpp')), g))
+    if subprocess.run([g]).returncode: sys.exit('gui scale test failed')
+    y = os.path.join(BUILD, 'obj', 'test_glyph.exe')
+    msvc('/O2 /EHsc /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_glyph.cpp'), os.path.join(ROOT, 'src', 'glyph_cell.cpp'), y))
+    if subprocess.run([y]).returncode: sys.exit('glyph test failed')
     m = os.path.join(BUILD, 'obj', 'test_interp.exe')
     msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_interp.cpp'), os.path.join(ROOT, 'src', 'interp_math.cpp'), m))
     if subprocess.run([m]).returncode: sys.exit('interpolation test failed')
@@ -58,8 +69,8 @@ def test():
     msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_camera.cpp'), os.path.join(ROOT, 'src', 'camera_math.cpp'), c))
     if subprocess.run([c]).returncode: sys.exit('camera test failed')
     t = os.path.join(BUILD, 'obj', 'eval_templates.exe')
-    msvc('/O2 /MT "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'eval_templates.cpp'),
-         *(os.path.join(ROOT, 'src', f) for f in ('layout_template.cpp', 'resolution.cpp', 'hook.cpp')), t))
+    msvc('/O2 /MT "%s" "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'eval_templates.cpp'),
+         *(os.path.join(ROOT, 'src', f) for f in ('layout_template.cpp', 'resolution.cpp', 'cvars.cpp', 'hook.cpp')), t))
     test_templates.run(t, LAYOUTS)
 
 def build(): exe(); dll(); layouts(); test()

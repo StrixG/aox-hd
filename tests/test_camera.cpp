@@ -22,7 +22,27 @@ static float run(int fps, bool home, float key, float start) {
     }
     return worst;
 }
+// recorded camera: a turn of 1 degree per key stays a turn, the vectors stay unit and square, cuts are not blended
+static CameraKey keyAt(float deg, float x) {
+    float a = deg * 0.01745329252f;
+    CameraKey k = { { x, 2, 3 }, { cosf(a), 0, sinf(a) }, { 0, 1, 0 }, 1, 0.1f, 100 };
+    return k;
+}
+static bool recorded() {
+    CameraKey k[4], r;
+    for (int i = 0; i < 4; i++) k[i] = keyAt((float)i, (float)i);
+    if (!blendKeys(&r, k, 0.25f)) return false;
+    CameraKey want = keyAt(1.25f, 1.25f);
+    for (int i = 0; i < 10; i++) if (fabsf(r.pos[i] - want.pos[i]) > 1e-4f) return false;
+    k[2] = keyAt(2, 80); k[3] = keyAt(3, 81);
+    if (blendKeys(&r, k, 0.5f)) return false;                               // jumps to another place
+    k[2] = keyAt(90, 2); k[3] = keyAt(91, 3);
+    if (blendKeys(&r, k, 0.5f)) return false;                               // looks another way
+    for (int i = 0; i < 4; i++) k[i] = keyAt(5, 5);
+    return blendKeys(&r, k, 0.5f) && r.pos[0] == 5;                          // stands still
+}
 int main() {
+    if (!recorded()) { printf("test_camera: recorded camera FAILED\n"); return 1; }
     bool ok = true;
     for (int home = 0; home < 2; home++) {
         float same = run(30, home != 0, 5, 3), turn = 0, impulse = 0;

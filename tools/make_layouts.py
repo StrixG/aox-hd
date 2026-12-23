@@ -1,6 +1,6 @@
 # Build resolution-independent GUI layout templates (build\xmlmod\layouts\, installed as xmlmod\layouts\).
 # Every coordinate that depends on the screen size is written as an expression in {...} (W, H = screen size,
-# + - * / (integer floor division), max, min; {f:...} = float with 6 decimals; {RES} = resolution list,
+# + - * / (integer floor division), max, min; {f:...} = float with 6 decimals; {RES}, {SCALES} = lists for Options,
 # {ALL} = the template also applies at 1280x1024). aoxhook.dll evaluates them when the game opens the file.
 # How: the layouts are built for many sample resolutions with the transformations below, then every number
 # that differs between the samples is fitted as c + kx*(W-1280)/2 + ky*(H-1024)/2 and checked on all samples.
@@ -40,6 +40,17 @@ INTERPOLATION = ('<CGuiObject Class="CGuiCheckBox" Name="gfx_Interpolation" Obje
                  '<Property Name="Icon">Gui\\Controls\\check-right-on.gtex</Property>'
                  '<Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e6c054</Property>'
                  '<Property Name="Checked">yes</Property></CGuiObject>')
+# gfx_Borderless checkbox under it
+BORDERLESS = INTERPOLATION.replace('gfx_Interpolation', 'gfx_Borderless').replace('13 219 363 247', '13 259 363 287') \
+    .replace('Плавное движение', 'Окно без рамки').replace('<Property Name="Checked">yes</Property>', '')
+# ui_Scale combo; {SCALES} = the steps possible at the current resolution (scaleList in src\resolution.cpp)
+SCALE = ANTIALIAS.replace('AntiAliasingTag', 'ScaleTag').replace('gfx_AntiAliasing', 'ui_Scale').replace('Сглаживание:', 'Масштаб интерфейса:') \
+    .replace('Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x', '{SCALES}').replace(' 362 ', ' 259 ').replace(' 398"', ' 295"')
+# right column of the Video tab: a row every 50 px instead of 60, so that the scale fits between resolution and textures
+VIDEO_ROWS = [('gfx_AnimationQuality', '610 59 786 95', 59), ('Animation_Quality', '354 60 598 96', 60), ('gfx_ShadowLevel', '610 119 786 155', 109),
+              ('Label4', '354 120 598 156', 110), ('gfx_FogShaderDetail', '610 179 786 215', 159), ('Label3', '354 180 598 216', 160),
+              ('ui_Resolution', '610 239 788 275', 209), ('Resolution:', '354 240 598 276', 210), ('TextureDetailTag', '354 302 598 338', 310),
+              ('gfx_TextureDetail', '610 302 788 338', 309), ('AntiAliasingTag', '354 362 598 398', 360), ('gfx_AntiAliasing', '610 362 788 398', 359)]
 # the Video tab grows by the same 40 px as the window so the extra row fits
 VIDEO_TALLER = ('VideoTab', '20 59 826 438', '20 59 826 478')
 VIDEO_TALLER_PROPS = [('VideoTab', 'ClientRect', '3 3 803 376', '3 3 803 416'), ('VideoTab', 'PickupRect', '0 0 806 379', '0 0 806 419')]
@@ -55,11 +66,12 @@ PH = re.compile(r'\{([^{}]*)\}')
 # the longest list (whole gRes of src\resolution.cpp + a desktop mode), only for size checks
 RES_SAMPLE = '&#10;'.join('''1280x1024 1600x1200 1680x1050 1920x1080 1920x1200 1920x1440 2048x1152 2560x1080 2560x1440 2560x1600 2880x1800
 3200x1800 3440x1440 3840x1080 3840x1600 3840x2160 5120x1440 5120x2160 5120x2880 7680x2160 7680x4320 8192x4608'''.split())
+SCALE_SAMPLE = '&#10;'.join('%d%%' % p for p in (100, 125, 150, 175, 200, 250, 300))      # the longest list
 def ev(e, W, H):
     if e.startswith('f:'): return '%.6f' % eval(e[2:], {'__builtins__': {}}, {'W': float(W), 'H': float(H), 'max': max, 'min': min})
     return str(eval(e.replace('/', '//'), {'__builtins__': {}}, {'W': W, 'H': H, 'max': max, 'min': min}))
 def expand(t, W, H):
-    return PH.sub(lambda m: '' if m.group(1) == 'ALL' else RES_SAMPLE if m.group(1) == 'RES' else ev(m.group(1), W, H), t)
+    return PH.sub(lambda m: '' if m.group(1) == 'ALL' else RES_SAMPLE if m.group(1) == 'RES' else SCALE_SAMPLE if m.group(1) == 'SCALES' else ev(m.group(1), W, H), t)
 
 CENTER = '''Gui/MainMenu1280.xml Gui/SinglePlayerMenu1280.xml Gui/CampaignMenu1280.xml
 Gui/Campaign1StageMenu.xml Gui/Campaign2StageMenu.xml Gui/Campaign3StageMenu.xml Gui/CreditsMenu1280.xml
@@ -171,7 +183,11 @@ def options(dst, W):
     t = t[:i] + SKIPINTRO + t[i:]
     i = t.find('Name="gfx_TextureDetail"'); assert i > 0
     i = t.find('</CGuiObject>', i) + len('</CGuiObject>')
-    t = t[:i] + ANTIALIAS + INTERPOLATION + t[i:]
+    t = t[:i] + ANTIALIAS + SCALE + INTERPOLATION + BORDERLESS + t[i:]
+    for name, old, y in VIDEO_ROWS:
+        x1, y1, x2, y2 = map(int, old.split())
+        t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (re.escape(name), old), lambda m: m.group(1) + '%d %d %d %d"' % (x1, y, x2, y + y2 - y1), t)
+        assert n == 1, name
     # 40 px taller window so the Game tab (now one row longer) has room above the divider and the OK/Cancel row
     for name, old, new in TALLER + [VIDEO_TALLER]:
         t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (name, old), lambda m: m.group(1) + new + '"', t, count=1)

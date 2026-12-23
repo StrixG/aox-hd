@@ -27,7 +27,7 @@ python aox.py installer   # build + Inno Setup 6 (per-user install) -> build\ins
 Verification:
 - `mkexe.py` asserts the original bytes of most patches; `make_layouts.py` asserts that every template reproduces all
   sample builds and fits the original file size.
-- `aox.py test` checks the hook helpers, bone blending, camera smoothing at different FPS and compares the DLL's template evaluator with the Python one.
+- `aox.py test` checks the hook helpers, crash dumps, interface scale (on a real D3D device), bone blending, camera smoothing at different FPS and compares the DLL's template evaluator with the Python one.
 - Smoke test = launch `ExigoHD.exe` from the game folder, wait ~25 s, check the process is alive, stop it by PID.
   **Always check `tasklist | grep -i exigo` first** — if the game is running the user is playing: don't launch,
   kill, or deploy; ask. Never run game tests in the background.
@@ -46,13 +46,13 @@ to the code that uses them. New `.cpp` files are picked up automatically. CRLF l
 mixed endings have broken scripted edits before. Modules:
 - *Resolution table* (`resolution`) `gRes`: `0x45fcc0` is jmp-patched to `ResHeight`. The game's code knows
   only the width, but the `ui_Resolution` cvar holds the whole text (`"2560x1080"`), which tells modes of one width apart;
-  `gActW/gActH` = the mode really set. `initRes()` adds the desktop mode (≥1280x1024). The calls to mode setup `0x461150` go
+  `gAct` = the mode really set. `initRes()` adds the desktop mode (≥1280x1024). The calls to mode setup `0x461150` go
   through `HSetMode` (rolls back a refused mode); the "did the width change" checks go through `HCurrentWidth`. The Options list
   shows only modes the D3D adapter enumerates (the game refuses others, `0x8148c0`). The match camera uses vertical FOV with the
   viewport's aspect, so ultrawide simply shows more at the sides.
 - *Cvars / Options* (`cvars`): the call at `0x56427a` is redirected to `RegisterUiCvars`, which registers `ui_SkipIntro`,
-  `gfx_Interpolation`, `gfx_AntiAliasing`. Options controls bind by name through a fixed table
-  `0xa70b30..0xa70bbc`; unused slots were repointed to the new cvars. Still free: `gfx_FogShader`.
+  `gfx_Interpolation`, `gfx_AntiAliasing`, `gfx_Borderless`, `ui_Scale`. Options controls bind by name through a fixed table
+  `0xa70b30..0xa70bbc`; unused slots were repointed to the new cvars. No free slots left.
 - *VFS hook + layout templates* (`vfs`, `layout_template`): object `0xecb9ac`, vtable slot 2 (open) → `HookOpen`. For `.xml/.txt/.trig`
   it evaluates `xmlmod\layouts\<path>` for the current W×H (width read from the VFS string `"gui\<W>\"` at
   `*(char**)(0xecb9ac+0xc)`) and writes the result **into the game's own buffer** — it must not exceed the
@@ -67,7 +67,6 @@ mixed endings have broken scripted edits before. Modules:
   centre) is reimplemented and called from `0x443927`; `0x4a8d70` (score screen count-up) is replaced. IAT `GetTickCount`
   (`0x9b1178`) → a 1 ms clock (the system one steps by 15.6 ms). Checked and already time- or tick-driven: GUI animators, fades,
   water, sound, briefing text, movies (drawn once per video frame), particles/physics/weather (run in the tick `0x707350`).
-  Still in 30 Hz steps at any FPS: scripted camera flights (`0x43f230`, `0x4b4a30`, `0x795090` use game time `+0x4ec`).
 - *Mouse wheel* (`window`, `wheel`): a thread subclasses the `"eXigo Gui"` window; wheel scrolls GUI lists or zooms the camera.
 - *Alt+F4* (`window`, `close_confirm`): the window procedure sets a flag, the confirmation runs from the frame hook.
 - *Engine bug fixes* (`render_fixes`): fog-refresh alpha, shadow of unstarted buildings.
@@ -80,6 +79,17 @@ mixed endings have broken scripted edits before. Modules:
 - *Version label* (`version_label`): the menus show "1.4.<MOD_VERSION> HD" (`MOD_VERSION` in `tools\paths.py`, also used by the installer and dumps). Up to 1280 it is the game's label (`0x52b4f0`), above that a label in
   `MainDesktop1280`/`LanDesktop1280` (`VERSION` in `make_layouts.py`), because menu windows clip their children. Keep both texts
   the same; never change the version object `0xf5857c` (saves, replays and network games compare it).
+- *Interface scale* (`resolution`, `gui_scale`, `display`): the game runs in a smaller logical mode (`gMode.lw/lh`, at least 1280x1024;
+  GUI size, layouts `W`/`H`, `curWidth()`, mouse), the back buffer has the real one (`gMode.w/h`). Viewports and `Clear` rects are scaled
+  in device hooks; `XYZRHW` draws go through a small vertex shader (hand-written vs_2_0 tokens: one constant per instruction, constants
+  c250+). Do not hook `SetFVF`/`SetVertexShader`: the runtime exchanges those vtable entries. Never write into the game's
+  D3DPRESENT_PARAMETERS, it takes its GUI size from there. The scale changes with a mode change, i.e. in the menus.
+- *Fonts under the scale* (`font_hires`, `glyph_cell`): the GUI fonts use the FreeType inside the exe (`0x9252e0` FT_Load_Char, `0x923eb0`
+  FT_Set_Char_Size) and 128x128 atlases. Each new glyph (`0x6f5f78`) is rasterized again 4x larger into a second texture with mips, attached
+  to the game's one as private data; `begin2D` exchanges them. Metrics stay the game's. Other 2D textures get linear filtering.
+- *Borderless window* (`display`, `msaa`): the game keeps believing in exclusive mode; `HReset`/`HCreateDev` make the device windowed.
+  All client coordinates of the game window are converted (IAT hooks, `mouseToGame`).
+- *Camera flights* (`camera_flight`): `0x4b4a30`, `0x43f230` replaced, `0x795090` blends the recorded keys; time = game time + tick phase.
 - *MSAA* (`msaa`): IAT `Direct3DCreate9` wrapped; CreateDevice/Reset/CreateDepthStencilSurface/TestCooperativeLevel
   hooks. dgVoodoo (`D3D9.dll`, `dgVoodoo.conf`) must keep `Antialiasing = appdriven`.
 

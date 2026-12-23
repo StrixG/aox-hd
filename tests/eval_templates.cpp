@@ -1,5 +1,5 @@
 // eval_templates <layouts folder> <out folder> <WxH>...   reads template paths from stdin, writes <out>\<WxH>\<n>.txt
-// and <out>\res.txt (the {RES} list). Driven by test_templates.py.
+// and <out>\res.txt, scales.txt (the {RES} and {SCALES} lists). Driven by test_templates.py.
 #include "../src/layout_template.h"
 #include "../src/resolution.h"
 #include <stdio.h>
@@ -16,6 +16,8 @@ int main(int argc, char** argv) {
     ResHeight(0);                                   // adds the desktop mode to the table
     sprintf(p, "%s\\res.txt", argv[2]);
     if (!save(p, buf, resList(buf, sizeof buf))) return 2;
+    sprintf(p, "%s\\scales.txt", argv[2]);
+    if (!save(p, buf, scaleList(buf, sizeof buf))) return 2;
     for (int k = 0; fgets(rel, sizeof rel, stdin); k++) {
         rel[strcspn(rel, "\r\n")] = 0;
         Tpl* t = getTemplate(rel);

@@ -1,6 +1,7 @@
 #include "frame.h"
 #include "close_confirm.h"
 #include "crash_dump.h"
+#include "display.h"
 #include "hook.h"
 #include "interp.h"
 
@@ -11,6 +12,7 @@ static void __cdecl HFrame() {           // 0x6da8b0 render + Present
     oFrame();
     interpFrameEnd();
     closeTick();
+    displayTick();
     crashDumpsTick();
 }
 void installFrameHook() {

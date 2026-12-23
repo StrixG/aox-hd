@@ -48,3 +48,27 @@ void smoothAngles(float x[2], float p[2], const float* home, double n) {
     }
     if (done) for (int i = 0; i < 2; i++) { x[i] = home[i]; p[i] = 0; }
 }
+
+// ---- recorded camera ----
+static double dist(const float* a, const float* b) { double x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return sqrt(x * x + y * y + z * z); }
+static double turn(const CameraKey& a, const CameraKey& b) { double x = dist(a.u, b.u), y = dist(a.v, b.v); return x > y ? x : y; }
+static double dot(const float* a, const float* b) { return (double)a[0] * b[0] + (double)a[1] * b[1] + (double)a[2] * b[2]; }
+static bool isCut(double before, double step, double after, double least) {      // far beyond both neighbouring steps
+    double m = before > after ? before : after;
+    return step > least && step > 4 * m;
+}
+bool blendKeys(CameraKey* r, const CameraKey k[4], float part) {
+    if (isCut(dist(k[0].pos, k[1].pos), dist(k[1].pos, k[2].pos), dist(k[2].pos, k[3].pos), 0.5)) return false;
+    if (isCut(turn(k[0], k[1]), turn(k[1], k[2]), turn(k[2], k[3]), 0.05)) return false;
+    const float* a = k[1].pos; const float* b = k[2].pos; float* o = r->pos;      // pos, u, v, fov, zn, zf
+    for (int i = 0; i < 12; i++) o[i] = a[i] + (b[i] - a[i]) * part;
+    double n = sqrt(dot(r->u, r->u));
+    if (n < 0.1) return false;
+    for (int i = 0; i < 3; i++) r->u[i] = (float)(r->u[i] / n);
+    double d = dot(r->u, r->v);
+    for (int i = 0; i < 3; i++) r->v[i] = (float)(r->v[i] - d * r->u[i]);
+    n = sqrt(dot(r->v, r->v));
+    if (n < 0.1) return false;
+    for (int i = 0; i < 3; i++) r->v[i] = (float)(r->v[i] / n);
+    return true;
+}
