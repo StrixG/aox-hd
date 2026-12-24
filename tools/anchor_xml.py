@@ -31,10 +31,11 @@ def reanchor(rel, o, v, W, H):
     return re.sub(r'<Property Name="MaxSize">\s*2048 2048\s*<', '<Property Name="MaxSize">8192 8192<', t)
 
 SHRINK = [r'<\?xml[^>]*\?>', r'<Property Name="Caption">[^<]*</Property>', r'<Property Name="[A-Za-z]+"></Property>']
-def anchor(orig, v1, dst, W, H):
+def anchor(orig, v1, dst, W, H, skip):                          # skip: files built in another way
     for root, _, files in os.walk(v1):
         for f in files:
             p = os.path.join(root, f); rel = os.path.relpath(p, v1)
+            if rel.replace(os.sep, '/') in skip: continue
             a = open(p, 'rb').read(); b = open(os.path.join(orig, rel), 'rb').read()
             t = a.decode('utf-8', 'replace')
             if a == b and 'MaxSize">' not in t: continue

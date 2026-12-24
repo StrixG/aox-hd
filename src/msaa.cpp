@@ -115,7 +115,7 @@ static IDirect3D9* WINAPI HD3DC9(UINT sdk) {
     return d;
 }
 void installMsaa() {
-    void** iat = (void**)0x9b17b4;
+    void** iat = (void**)at(0x9b17b4);
     if (IsBadReadPtr(iat, 4) || !*iat || *iat == (void*)HD3DC9) return;
     oD3DC9 = (PFND3DC9)*iat; void* nv = (void*)HD3DC9;
     patchBytes((unsigned)iat, 0, &nv, 4);

@@ -50,9 +50,9 @@ static int defaultHeight(int w) {
     return best;
 }
 // ui_Resolution: handle 0xac3a98, manager 0x10f4b88 (slot 0xb8 = get string, thiscall; slot 0xcc = set, cdecl)
-static void* cvarMgr() { return gInstalled ? *(void**)0x10f4b88 : 0; }
+static void* cvarMgr() { return gInstalled ? *(void**)at(0x10f4b88) : 0; }
 static bool cvarMode(int* w, int* h) {
-    void* mgr = cvarMgr(); int id = mgr ? *(int*)0xac3a98 : 0;
+    void* mgr = cvarMgr(); int id = mgr ? *(int*)at(0xac3a98) : 0;
     if (!id) return false;
     typedef const char* (__fastcall *PFNGETS)(void*, void*, int);
     const char* s = ((PFNGETS)(*(void***)mgr)[0xb8 / 4])(mgr, 0, id);
@@ -62,11 +62,11 @@ static void setCvar(int id, const char* b) {
     void* mgr = cvarMgr();
     if (!mgr || !id) return;
     void* str;                                          // the engine's refcounted string: 0x4543e0 = from char*, 0x43f980 = release
-    ((void (__fastcall*)(void*, void*, const char*))0x4543e0)(&str, 0, b);
+    ((void (__fastcall*)(void*, void*, const char*))at(0x4543e0))(&str, 0, b);
     ((void (__cdecl*)(void*, int, void*))(*(void***)mgr)[0xcc / 4])(mgr, id, str);
-    ((void (__fastcall*)(void*, void*))0x43f980)(&str, 0);
+    ((void (__fastcall*)(void*, void*))at(0x43f980))(&str, 0);
 }
-static void setCvarMode(int w, int h) { char b[32]; sprintf(b, "%dx%d", w, h); setCvar(cvarMgr() ? *(int*)0xac3a98 : 0, b); }
+static void setCvarMode(int w, int h) { char b[32]; sprintf(b, "%dx%d", w, h); setCvar(cvarMgr() ? *(int*)at(0xac3a98) : 0, b); }
 // ---- interface scale ----
 static const int kScale[] = { 100, 125, 150, 175, 200, 250, 300 };
 static const int kScales = sizeof kScale / sizeof *kScale;
@@ -129,7 +129,7 @@ static __declspec(naked) void ResHeightStub() {
 // is put back (cvar, GUI folder of the VFS, device), otherwise the next start would fall back to 1024x768.
 static bool setMode(int w) {
     gSetting = true;
-    bool ok = ((bool (__cdecl*)(int))0x461150)(w);
+    bool ok = ((bool (__cdecl*)(int))at(0x461150))(w);
     gSetting = false;
     if (ok) gAct = gNext = gMode;
     return ok;
@@ -138,24 +138,24 @@ static bool setMode(int w) {
 static void __fastcall HSetGuiWidth(void* vfs, void*, int w) {
     int cw, ch;
     if (cvarMode(&cw, &ch) && cw == w) { gNext = logicalMode(cw, ch, scaleStep()); w = gNext.lw; }
-    ((void (__fastcall*)(void*, void*, int))0x4eb800)(vfs, 0, w);
+    ((void (__fastcall*)(void*, void*, int))at(0x4eb800))(vfs, 0, w);
 }
 // 0x6dae50(width, height, fullscreen...) = GUI size, window and device; called by 0x461150 with the real mode
 static int __cdecl HSetVideoMode(int w, int h, int full, int a, int b, int c, int d) {
     gMode = logicalMode(w, h, scaleStep());
-    return ((int (__cdecl*)(int, int, int, int, int, int, int))0x6dae50)(gMode.lw, gMode.lh, full, a, b, c, d);
+    return ((int (__cdecl*)(int, int, int, int, int, int, int))at(0x6dae50))(gMode.lw, gMode.lh, full, a, b, c, d);
 }
 static bool __cdecl HSetMode(int w) {
     if (setMode(w)) return true;
     if (!gAct.w) return false;                          // at start-up the game has its own fallback
     setCvarMode(gAct.w, gAct.h);
-    HSetGuiWidth((void*)0xecb9ac, 0, gAct.w);
+    HSetGuiWidth((void*)at(0xecb9ac), 0, gAct.w);
     return setMode(w);
 }
 // The game re-creates the mode when the cvar's width differs from the current one (0x460810): report a mismatch
 // for another height or scale, too.
 static int __cdecl HCurrentWidth() {
-    int w = ((int (__cdecl*)())0x460810)(), cw, ch;
+    int w = ((int (__cdecl*)())at(0x460810))(), cw, ch;
     if (!cvarMode(&cw, &ch)) return w;
     limitScale(cw, ch);
     Mode m = logicalMode(cw, ch, scaleStep());
@@ -163,16 +163,16 @@ static int __cdecl HCurrentWidth() {
 }
 void installResolution() {
     static const unsigned char orig[] = { 0x8b, 0x4c, 0x24, 0x04, 0x33, 0xc0 };                         // mov ecx,[esp+4]; xor eax,eax
-    if (!patchJump(0x45fcc0, orig, sizeof orig, (void*)ResHeightStub)) return;
-    redirectCall(0x5645ae, 0x461150, (void*)HSetMode);  // start-up
-    redirectCall(0x564723, 0x461150, (void*)HSetMode);  // main loop, mode changed
-    redirectCall(0x564f3f, 0x461150, (void*)HSetMode);
-    redirectCall(0x461255, 0x6dae50, (void*)HSetVideoMode);
-    redirectCall(0x5645a2, 0x4eb800, (void*)HSetGuiWidth);
-    redirectCall(0x564717, 0x4eb800, (void*)HSetGuiWidth);
-    redirectCall(0x564f33, 0x4eb800, (void*)HSetGuiWidth);
-    redirectCall(0x49385b, 0x460810, (void*)HCurrentWidth);   // Options applied
-    redirectCall(0x43a304, 0x460810, (void*)HCurrentWidth);   // profile's Config.con loaded
+    if (!patchJump(at(0x45fcc0), orig, sizeof orig, (void*)ResHeightStub)) return;
+    redirectCall(at(0x5645ae), at(0x461150), (void*)HSetMode);  // start-up
+    redirectCall(at(0x564723), at(0x461150), (void*)HSetMode);  // main loop, mode changed
+    redirectCall(at(0x564f3f), at(0x461150), (void*)HSetMode);
+    redirectCall(at(0x461255), at(0x6dae50), (void*)HSetVideoMode);
+    redirectCall(at(0x5645a2), at(0x4eb800), (void*)HSetGuiWidth);
+    redirectCall(at(0x564717), at(0x4eb800), (void*)HSetGuiWidth);
+    redirectCall(at(0x564f33), at(0x4eb800), (void*)HSetGuiWidth);
+    redirectCall(at(0x49385b), at(0x460810), (void*)HCurrentWidth);   // Options applied
+    redirectCall(at(0x43a304), at(0x460810), (void*)HCurrentWidth);   // profile's Config.con loaded
     gInstalled = true;
 }
 // "1280x1024&#10;1920x1080..." for the Options resolution combo: modes from 1280 up that the adapter can set

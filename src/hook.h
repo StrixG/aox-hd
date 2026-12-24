@@ -4,6 +4,12 @@
 #pragma once
 #include <windows.h>
 
+// The sources use the addresses of the Russian Exigo.exe. at() gives the address in the exe that is running: the same one or,
+// for another build, its pair from the generated table addresses_<id>.inc. Every address must go through it.
+unsigned at(unsigned va);
+// id of the running build as in tools\paths.py: "ru14", "en14"
+const char* gameId();
+
 // add a line to aoxhook.log
 void logLine(const char* fmt, ...);
 // overwrite n bytes; with expect != 0 only if the current bytes match
@@ -13,6 +19,8 @@ bool patchCall(unsigned va, const unsigned char* expect, int n, void* fn);
 bool patchJump(unsigned va, const unsigned char* expect, int n, void* fn);
 // redirect "call target" at va
 bool redirectCall(unsigned va, unsigned target, void* fn);
+// replace "call [iat]" at va, iat = the import's slot
+bool redirectImport(unsigned va, unsigned iat, void* fn);
 // jmp-hook at va; the first n bytes (whole instructions, no relative branches) move to a trampoline, which is returned
 // (n = 5..27: the bytes plus a 5-byte jmp back must fit in the 32-byte trampoline); 0 = not hooked
 void* hookFn(unsigned va, const unsigned char* expect, int n, void* hook);

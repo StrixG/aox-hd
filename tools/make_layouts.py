@@ -9,6 +9,7 @@ from anchor_xml import anchor
 from center_xml import center
 from paths import ROOT, VERSION_LABEL
 ORIG, V1 = os.path.join(ROOT, 'layouts', 'orig'), os.path.join(ROOT, 'layouts', 'v1')
+ORIG_EN = os.path.join(ROOT, 'layouts', 'orig_en')              # files of the English game that differ from orig
 
 # sample resolutions for fitting (even sizes; several aspect ratios so that nothing fits by coincidence)
 SAMPLES = [(1920, 1080), (2560, 1440), (3440, 1440), (3840, 2160), (1600, 1200), (2560, 1600), (1680, 1050),
@@ -204,7 +205,7 @@ def build(dst, W, H):
     if os.path.isdir(dst): shutil.rmtree(dst)
     os.makedirs(dst)
     if (W, H) != (1280, 1024):
-        anchor(ORIG, V1, dst, W, H)
+        anchor(ORIG, V1, dst, W, H, CENTER + DESKTOPS + LOADSCREENS)
         center(ORIG, dst, W, H, CENTER)
         for rel in DESKTOPS: desktop(dst, rel, W, H)
         for rel in LOADSCREENS: loadscreen(dst, rel, W, H)
@@ -271,3 +272,28 @@ def make(OUT):
         print('%d templates, %d expressions' % (len(rels), nvar))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+# the game's own texts are English in every edition (translated through its dictionary), only the labels added here are not
+ENGLISH = [('Пропускать вступительные ролики', 'Skip Intro Movies'), ('Сглаживание:', 'Anti-Aliasing:'), ('Выкл', 'Off'), ('Масштаб интерфейса:', 'Interface Scale:'),
+           ('Плавное движение', 'Smooth Motion'), ('Окно без рамки', 'Borderless Window')]
+def make_english(layouts, OUT):
+    # the templates that differ in the English game: Options.xml (labels) and those made from layouts/orig_en (its own files)
+    global ORIG
+    ru = ORIG; tmp = tempfile.mkdtemp(prefix='aoxlayouts_en_')
+    try:
+        ORIG = os.path.join(tmp, 'orig'); shutil.copytree(ru, ORIG); shutil.copytree(ORIG_EN, ORIG, dirs_exist_ok=True)
+        full = os.path.join(tmp, 'out'); make(full)
+        p = os.path.join(full, 'Gui', 'Options.xml'); t = open(p, encoding='utf-8', newline='').read()
+        for a, b in ENGLISH:
+            assert t.count(a) == 1 and len(b) <= len(a.encode('utf-8')), a         # not longer, so it still fits
+            t = t.replace(a, b)
+        assert t.isascii()
+        open(p, 'w', encoding='utf-8', newline='').write(t)
+        if os.path.isdir(OUT): shutil.rmtree(OUT)
+        for d, _, fs in os.walk(full):
+            for f in fs:
+                rel = os.path.relpath(os.path.join(d, f), full)
+                if open(os.path.join(d, f), 'rb').read() == open(os.path.join(layouts, rel), 'rb').read(): continue
+                os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True); shutil.copyfile(os.path.join(d, f), os.path.join(OUT, rel))
+    finally:
+        ORIG = ru; shutil.rmtree(tmp, ignore_errors=True)

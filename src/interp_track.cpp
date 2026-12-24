@@ -1,4 +1,5 @@
 #include "interp_track.h"
+#include "hook.h"
 #include "interp_math.h"
 #include "interp.h"
 #include "cvars.h"
@@ -34,12 +35,12 @@ static bool interpOn() {
 // current tick and the position between it and the next one; false = nothing to interpolate (menus, paused, off)
 static bool interpTimeNow(ITime* t) {
     if (!interpOn()) return false;
-    char* gs = *(char**)0xf9b5e8;
+    char* gs = *(char**)at(0xf9b5e8);
     if (!gs) return false;
     long long period = *(long long*)(gs + 0x4d0), last = *(long long*)(gs + 0x4d8);
     if (period <= 0 || period > 1000000 || !last) return false;
     t->tick = *(int*)(gs + 0x4f0);
-    long long now = ((long long (__cdecl*)())0x7ee120)();
+    long long now = ((long long (__cdecl*)())at(0x7ee120))();
     t->a = (float)(now - last) / (float)period;
     if (t->a < 0) t->a = 0;
     return true;

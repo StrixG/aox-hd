@@ -26,8 +26,8 @@ struct Camera {
     float pendDist;                                   // +2f0
 };
 static_assert(sizeof(Camera) == 0x2f4, "camera layout");
-enum { RotateXNeg = 0xac3a40, RotateXPos = 0xac3a38, RotateZPos = 0xac3a28, RotateZNeg = 0xac3a30, ZoomNeg = 0xac3a48, ZoomPos = 0xac3a50,
-       CamIdleMove = 0xac4424, CamFreeRotation = 0xac4420, CamDynamic = 0xac4428, CamRotateToCenter = 0xac442c, CamLimitsEnable = 0xac4430 };
+static const unsigned RotateXNeg = at(0xac3a40), RotateXPos = at(0xac3a38), RotateZPos = at(0xac3a28), RotateZNeg = at(0xac3a30), ZoomNeg = at(0xac3a48), ZoomPos = at(0xac3a50),
+       CamIdleMove = at(0xac4424), CamFreeRotation = at(0xac4420), CamDynamic = at(0xac4428), CamRotateToCenter = at(0xac442c), CamLimitsEnable = at(0xac4430);
 typedef int (__fastcall *PFNROTATE)(Camera*, void*, float dx, float dz);
 typedef int (__fastcall *PFNZOOM)(Camera*, void*, float d);
 
@@ -64,13 +64,13 @@ static void cameraDistance(Camera* c, double n) {     // 0x4b2f50: only moving a
 static void __fastcall HCameraUpdate(Camera* c, void*) {
     static FrameClock clock;
     double n = clock.advance();
-    if (cvarOn(CamIdleMove)) callVoid(0x4b2b00, c);   // a function of the time
+    if (cvarOn(CamIdleMove)) callVoid(at(0x4b2b00), c);   // a function of the time
     cameraKeys(c, (float)n);
     bool smooth = cvarOn(CamDynamic);                 // off: the original functions jump to the target
-    if (smooth) cameraAngles(c, n); else callVoid(0x4b2b80, c);
+    if (smooth) cameraAngles(c, n); else callVoid(at(0x4b2b80), c);
     cameraFlight(c);
     if (smooth) { cameraPosition(c, n); cameraDistance(c, n); }
-    else { callVoid(0x4b2dc0, c); callVoid(0x4b2f50, c); }
+    else { callVoid(at(0x4b2dc0), c); callVoid(at(0x4b2f50), c); }
     ((void (__fastcall*)(Camera*, void*))c->vt[0xac / 4])(c, 0);
 }
 // ---- score screen ----
@@ -89,14 +89,13 @@ static int __fastcall HScoreDraw(char* w, void*) {
             if (part >= 1) { part = 0; if (*step > 0.02f) *step -= 0.007f; }
         }
         if (*share > 1) *share = 1;
-        callVoid(0x4a8790, w);
+        callVoid(at(0x4a8790), w);
     }
-    return ((int (__fastcall*)(void*, void*))0x6e1980)(w, 0);
+    return ((int (__fastcall*)(void*, void*))at(0x6e1980))(w, 0);
 }
 void installFrameRateFixes() {
-    static const unsigned char pCam[] = { 0xe8, 0xb4, 0x14, 0x07, 0x00 };                               // call 0x4b4de0
-    patchCall(0x443927, pCam, sizeof pCam, (void*)HCameraUpdate);
+    redirectCall(at(0x443927), at(0x4b4de0), (void*)HCameraUpdate);
     static const unsigned char pScore[] = { 0x56, 0x8b, 0xf1, 0xd9, 0x86, 0xd8, 0x03, 0x00, 0x00 };      // push esi; mov esi,ecx; fld [esi+3d8h]
-    patchJump(0x4a8d70, pScore, sizeof pScore, (void*)HScoreDraw);
+    patchJump(at(0x4a8d70), pScore, sizeof pScore, (void*)HScoreDraw);
     installCameraFlights();
 }

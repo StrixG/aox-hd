@@ -1,42 +1,90 @@
 # Exigo.exe -> ExigoHD.exe: static patches (every patch asserts the original bytes where they are known).
-import re, struct
+# The same patches go into the installer as a list of changed bytes (installer_patches), it applies them to the player's own exe.
+import hashlib, os, re, struct
+from paths import GAMES, ROOT, game_exe
 B = 0x400000
 
-def build(src, dst):
-    d = bytearray(open(src, 'rb').read())
+def addresses(game):
+    # Russian address -> address in this game, None for the Russian one itself
+    if game is GAMES[0]: return None
+    text = open(os.path.join(ROOT, 'src', 'addresses_%s.inc' % game['id'])).read()
+    return {int(a, 16): int(b, 16) for a, b in re.findall(r'\{ (0x[0-9a-f]+), (0x[0-9a-f]+) \}', text)}
+
+def apply_patches(d, table):
+    def at(va): return table[va] if table else va
     def patch(va, old, new):
         o=va-B
         assert d[o:o+len(old)]==bytes(old), (hex(va), d[o:o+len(old)].hex(), bytes(old).hex())
         d[o:o+len(new)]=new
+    def rel(va, tgt): return struct.pack('<i', tgt-(va+5))                  # operand of a call / jmp at va
+    height = at(0x45fcc0)
     # Resolutions: width->height comes from aoxhook.dll (it hooks the helper at 0x45fcc0, src\resolution.cpp).
-    def call(at, tgt): return b'\xe8'+struct.pack('<i', tgt-(at+5))
     # import redirect
     for m in re.finditer(rb'libxml2\.dll',d): d[m.start():m.start()+11]=b'aoxhook.dll'
     # cvar ui_Resolution validator (45fd10): return helper(atoi(value))
-    blk = b'\x50'+call(0x45fd22,0x45fcc0)+b'\x83\xc4\x04\xc3'
-    patch(0x45fd21, bytes(d[0x45fd21-B:0x45fd21-B+len(blk)]), blk)
+    va = at(0x45fd21)
+    patch(va, b'\x33\xc9\x3d\x20\x03\0\0\x75\x08\xb9', b'\x50\xe8'+rel(va+1, height)+b'\x83\xc4\x04\xc3')
     # display mode setup (461150): ebx = helper(width)
-    blk = b'\x55'+call(0x46117a,0x45fcc0)+b'\x83\xc4\x04\x8b\xd8\xeb'+bytes([0x4611a6-(0x461179+13)])
-    patch(0x461179, bytes(d[0x461179-B:0x461179-B+len(blk)]), blk)
+    va = at(0x461179)
+    patch(va, b'\x33\xdb\x81\xfd\x20\x03\0\0\x75\x07\xbb\x58\x02', b'\x55\xe8'+rel(va+1, height)+b'\x83\xc4\x04\x8b\xd8\xeb'+bytes([at(0x4611a6)-(va+13)]))
     # 1280-class checks -> any width >= 1280
-    patch(0x52b38f, b'\x3d\x00\x05\x00\x00\x75', b'\x3d\x00\x05\x00\x00\x7c')   # per-resolution UI constants
-    patch(0x529569, b'\x3d\x00\x05\x00\x00\x75', b'\x3d\x00\x05\x00\x00\x7c')   # window sizes
-    patch(0x5645cb, b'\x3d\x00\x05\x00\x00\x74', b'\x3d\x00\x05\x00\x00\x7d')   # mode-set failure fallback
+    patch(at(0x52b38f), b'\x3d\x00\x05\x00\x00\x75', b'\x3d\x00\x05\x00\x00\x7c')   # per-resolution UI constants
+    patch(at(0x529569), b'\x3d\x00\x05\x00\x00\x75', b'\x3d\x00\x05\x00\x00\x7c')   # window sizes
+    patch(at(0x5645cb), b'\x3d\x00\x05\x00\x00\x74', b'\x3d\x00\x05\x00\x00\x7d')   # mode-set failure fallback
     # camera tweaks from v1 (32.0 -> 42.0)
-    for va in (0x43f198, 0x44280f, 0x44282d):
+    for va in (at(0x43f198), at(0x44280f), at(0x44282d)):
         patch(va, b'\x00\x00\x00\x42', b'\x00\x00\x28\x42')
     # startup logos / intro movies: no hard patch any more, aoxhook.dll ties the check to the ui_SkipIntro cvar (Options > Game)
     # GUI default MaxSize 2048 -> 8192
-    patch(0x6e209d, b'\xb9\x00\x08\x00\x00', b'\xb9\x00\x20\x00\x00')
+    patch(at(0x6e209d), b'\xb9\x00\x08\x00\x00', b'\xb9\x00\x20\x00\x00')
     # HUD calc at 542357: call cave that maps W -> virtual 1280x1024 (v1 approach); cave in dead code at 78ab90
-    cave = bytes.fromhex('8b4c2404') + b'\x81\xf9\x00\x05\x00\x00' + bytes.fromhex('7e0bb800040000bf00050000c3') + bytes.fromhex('e9') + struct.pack('<i', 0x45fcc0 - (0x78ab90+4+6+13+5))
-    patch(0x78ab90, bytes(d[0x78ab90-B:0x78ab90-B+len(cave)]), cave)
-    rel = 0x78ab90 - (0x542357+5)
-    patch(0x542357, b'\xe8'+struct.pack('<i', 0x45fcc0-(0x542357+5)), b'\xe8'+struct.pack('<i', rel))
+    cave = at(0x78ab90)
+    code = bytes.fromhex('8b4c2404') + b'\x81\xf9\x00\x05\x00\x00' + bytes.fromhex('7e0bb800040000bf00050000c3') + b'\xe9' + rel(cave+4+6+13, height)
+    patch(cave, bytes.fromhex('568bf18b4e0485c957740d8b016a01ff10c74604000000008b7e0c85ff7419'), code)
+    va = at(0x542357)
+    patch(va, b'\xe8'+rel(va, height), b'\xe8'+rel(va, cave))
     # large address aware: 4 GB of address space instead of 2 on 64-bit Windows
     pe = struct.unpack_from('<I', d, 0x3c)[0]
     assert d[pe:pe+4] == b'PE\0\0'
     flags = struct.unpack_from('<H', d, pe+22)[0]
-    assert flags == 0x10e, hex(flags)
+    assert flags in (0x10e, 0x10f), hex(flags)                  # executable, 32-bit, no LAA yet
     struct.pack_into('<H', d, pe+22, flags | 0x20)
-    open(dst, 'wb').write(d)
+
+def patched(game):
+    old = open(game_exe(game), 'rb').read(); d = bytearray(old)
+    apply_patches(d, addresses(game))
+    assert len(d) == len(old)
+    return old, bytes(d)
+
+def build(game, dst):
+    open(dst, 'wb').write(patched(game)[1])
+
+def changed_runs(old, new):
+    # [(offset, length)] of the bytes that differ
+    runs = []
+    for o in (i for p in range(0, len(old), 4096) if old[p:p+4096] != new[p:p+4096] for i in range(p, min(p+4096, len(old))) if old[i] != new[i]):
+        if runs and sum(runs[-1]) == o: runs[-1] = (runs[-1][0], runs[-1][1]+1)
+        else: runs.append((o, 1))
+    return runs
+
+def installer_patches(folder):
+    # exe_patches.bin: the new bytes of all versions one after another; exe_patches.iss: where they go, included by installer\patch_exe.iss
+    data = bytearray(); msgs = []; ids = []; sums = []; apply = []
+    for g in GAMES:
+        old, new = patched(g); runs = changed_runs(old, new)
+        msgs += ['%s.Game_%s=%s' % (lang, g['id'], g[lang]) for lang in ('ru', 'en')]
+        ids.append("  if Sha1 = '%s' then Result := '%s';" % (g['sha1'], g['id']))
+        sums.append("  if Id = '%s' then Result := '%s';" % (g['id'], hashlib.sha1(new).hexdigest()))
+        apply += ["  if Id = '%s' then begin" % g['id'], '    Data.Seek(%d, 0);' % len(data)]
+        for o, n in runs:
+            apply.append('    PatchBlock(Exe, Data, $%x, %d);' % (o, n)); data += new[o:o+n]
+        apply.append('  end;')
+    names = " + ', ' + ".join("CustomMessage('Game_%s')" % g['id'] for g in GAMES)
+    text = ['{ generated by tools\\mkexe.py }', '[CustomMessages]', *msgs, '', '[Code]',
+            'function SupportedGames: String;', 'begin', '  Result := %s;' % names, 'end;', '',
+            '{ SHA-1 of Exigo.exe -> game id, empty if not supported }', 'function GameIdBySha1(Sha1: String): String;', 'begin', "  Result := '';", *ids, 'end;', '',
+            '{ SHA-1 the patched exe must have }', 'function PatchedSha1(Id: String): String;', 'begin', "  Result := '';", *sums, 'end;', '',
+            'procedure ApplyPatches(Id: String; Exe, Data: TStream);', 'begin', *apply, 'end;', '']
+    os.makedirs(folder, exist_ok=True)
+    open(os.path.join(folder, 'exe_patches.bin'), 'wb').write(data)
+    open(os.path.join(folder, 'exe_patches.iss'), 'w', encoding='utf-8-sig', newline='\r\n').write('\n'.join(text))
