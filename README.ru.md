@@ -1,6 +1,6 @@
 # Armies of Exigo HD
 
-[English](README.en.md) | Русский
+[English](README.md) | Русский
 
 Мод высоких разрешений для Armies of Exigo 1.4: русская версия (`Exigo.exe` без StarForce, SHA-1 `e79a7190b2a65b476b7680c211164cc151f38129`)
 и английская (SHA-1 `7fda0c2d812bf02e4ae6d21a5d94fc94b309b093`). Адреса в коде — от русского exe, для английского они переводятся
