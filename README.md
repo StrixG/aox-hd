@@ -1,6 +1,6 @@
 # Armies of Exigo HD
 
-English | [Русский](README.md)
+English | [Русский](README.ru.md)
 
 A high-resolution mod for Armies of Exigo 1.4. It supports the English version (`Exigo.exe` SHA-1 `7fda0c2d812bf02e4ae6d21a5d94fc94b309b093`)
 and the Russian one (StarForce-free `Exigo.exe`, SHA-1 `e79a7190b2a65b476b7680c211164cc151f38129`). Addresses in the code are those of
