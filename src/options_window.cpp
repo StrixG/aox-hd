@@ -24,6 +24,7 @@ static void centerOnParent(unsigned char* o) {
     int nr[4] = { (pw - w) / 2, (ph - h) / 2, 0, 0 }; nr[2] = nr[0] + w; nr[3] = nr[1] + h;
     if (nr[0] == r[0] && nr[1] == r[1]) return;
     int idx = *(int*)(o + 0xec);
+    unsigned setProp = at(0x6ddee0);
     __asm { sub esp, 16
             mov eax, esp
             mov ecx, nr[0]
@@ -36,8 +37,7 @@ static void centerOnParent(unsigned char* o) {
             mov [eax + 12], ecx
             push idx
             push o
-            mov eax, 0x6ddee0
-            call eax
+            call setProp
             add esp, 0x18 }
 }
 static void __fastcall HOptShow(void* self, void* edx, int show) {
@@ -45,8 +45,8 @@ static void __fastcall HOptShow(void* self, void* edx, int show) {
     oOptShow(self, edx, show);
 }
 void installOptionsCentering() {
-    void** slot = (void**)(0x9bab98 + 17 * 4);
-    if (*slot != (void*)0x491f10) return;
+    void** slot = (void**)(at(0x9bab98) + 17 * 4);
+    if (*slot != (void*)at(0x491f10)) return;
     oOptShow = (PFNSHOWW)*slot; void* nv = (void*)HOptShow;
     patchBytes((unsigned)slot, 0, &nv, 4);
 }

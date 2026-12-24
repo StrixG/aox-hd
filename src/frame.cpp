@@ -16,6 +16,6 @@ static void __cdecl HFrame() {           // 0x6da8b0 render + Present
     crashDumpsTick();
 }
 void installFrameHook() {
-    static const unsigned char pFrm[] = { 0x8b, 0x0d, 0x94, 0xa4, 0xf9, 0x00 };                        // mov ecx,[0f9a494h]
-    oFrame = (PFNVOID0)hookFn(0x6da8b0, pFrm, sizeof pFrm, (void*)HFrame);
+    unsigned char pFrm[6] = { 0x8b, 0x0d }; *(unsigned*)(pFrm + 2) = at(0xf9a494);                          // mov ecx,[0f9a494h]
+    oFrame = (PFNVOID0)hookFn(at(0x6da8b0), pFrm, sizeof pFrm, (void*)HFrame);
 }

@@ -1,4 +1,5 @@
 #include "close_confirm.h"
+#include "hook.h"
 #include "game.h"
 #include <string.h>
 
@@ -15,13 +16,13 @@ static void* gCloseVt[1 + 64];                                // its vtable (wit
 typedef void* (__fastcall *PFNDTOR)(void* self, void* edx, int del);
 static void* __fastcall HCloseBoxDtor(void* self, void* edx, int del) {   // the engine may destroy the box with its parent
     if (self == gCloseBox) gCloseBox = 0;
-    return ((PFNDTOR)0x52f2c0)(self, edx, del);
+    return ((PFNDTOR)at(0x52f2c0))(self, edx, del);
 }
 static void openCloseBox() {
     char* text = 0;                                           // engine string: refcount at -4, block starts at -0xc
-    ((void* (__cdecl*)(char**, const char*, const char*))0x402d40)(&text, (const char*)0x9bfc4c, (const char*)0x9b87ac);   // Menu.Main.ConfirmQuit
-    unsigned char* box = ((unsigned char* (__cdecl*)(const char*, const char*, int, int))0x416950)(text, "", 3, 4) - 0x2f0;
-    if (--*(int*)(text - 4) == 0) ((void (__cdecl*)(void*, int))0x7e61d0)(text - 0xc, 1);
+    ((void* (__cdecl*)(char**, const char*, const char*))at(0x402d40))(&text, (const char*)at(0x9bfc4c), (const char*)at(0x9b87ac));   // Menu.Main.ConfirmQuit
+    unsigned char* box = ((unsigned char* (__cdecl*)(const char*, const char*, int, int))at(0x416950))(text, "", 3, 4) - 0x2f0;
+    if (--*(int*)(text - 4) == 0) ((void (__cdecl*)(void*, int))at(0x7e61d0))(text - 0xc, 1);
     *(int*)(box + 0x398) = 0;
     memcpy(gCloseVt, *(void***)box - 1, sizeof gCloseVt);
     gCloseVt[1 + 13] = (void*)HCloseBoxDtor;
@@ -38,14 +39,14 @@ void closeTick() {
         if (!res) return;
         HCloseBoxDtor(gCloseBox, 0, 1);
         if (res != 3) return;
-        if (match) ((void (__fastcall*)(void*, void*, int, int))0x44d3a0)(match, 0, 6, 0);
+        if (match) ((void (__fastcall*)(void*, void*, int, int))at(0x44d3a0))(match, 0, 6, 0);
         else gui[0x175] = 1;
         return;
     }
     if (!gCloseReq) return;
     gCloseReq = false;
     // the match loop ignores the request in these states (same test as at 0x453dd7), use our box then
-    bool ignored = match && (*(int*)(match + 0x2f8) || *(int*)(match + 0x368) || (*(unsigned*)0xaa5c50 >> 12 & 1));
+    bool ignored = match && (*(int*)(match + 0x2f8) || *(int*)(match + 0x368) || (*(unsigned*)at(0xaa5c50) >> 12 & 1));
     if (match && !ignored) gui[0x175] = 1;
     else openCloseBox();
 }

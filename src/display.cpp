@@ -66,7 +66,7 @@ static HWND WINAPI HForeground() { return wantBorderless() ? gameWindow() : GetF
 static bool __fastcall HModeExists(void* self, void*, int w, int h, int fmt) {
     if (wantBorderless()) return true;
     if (w == gMode.lw && h == gMode.lh) { w = gMode.w; h = gMode.h; }
-    return ((bool (__fastcall*)(void*, void*, int, int, int))0x8148c0)(self, 0, w, h, fmt);
+    return ((bool (__fastcall*)(void*, void*, int, int, int))at(0x8148c0))(self, 0, w, h, fmt);
 }
 
 static bool gClipped;
@@ -91,17 +91,14 @@ static void hookImport(unsigned iat, const char* name, void* fn) {
     patchBytes(iat, &real, &fn, 4);
 }
 void installDisplay() {
-    hookImport(0x9b1608, "ScreenToClient", (void*)HScreenToClient);
-    hookImport(0x9b15d4, "ClientToScreen", (void*)HClientToScreen);
-    hookImport(0x9b15dc, "GetClientRect", (void*)HGetClientRect);
-    hookImport(0x9b1594, "SetWindowPos", (void*)HSetWindowPos);
-    static const unsigned char metrics[6] = { 0xff, 0x15, 0x04, 0x15, 0x9b, 0x00 }, setPos[6] = { 0xff, 0x15, 0xd0, 0x15, 0x9b, 0x00 },
-                               front[6] = { 0xff, 0x15, 0x40, 0x16, 0x9b, 0x00 };
-    patchCall(0x6d7c1f, metrics, 6, (void*)HWrapMetrics);
-    patchCall(0x6d7c2a, metrics, 6, (void*)HWrapMetrics);
-    patchCall(0x6d7cb4, setPos, 6, (void*)HWrapCursor);
-    patchCall(0x6da427, front, 6, (void*)HForeground);
-    static const unsigned char mode1[5] = { 0xe8, 0x6d, 0xa7, 0x13, 0x00 }, mode2[5] = { 0xe8, 0x04, 0x71, 0x00, 0x00 };   // call 0x8148c0
-    patchCall(0x6da14e, mode1, 5, (void*)HModeExists);
-    patchCall(0x80d7b7, mode2, 5, (void*)HModeExists);
+    hookImport(at(0x9b1608), "ScreenToClient", (void*)HScreenToClient);
+    hookImport(at(0x9b15d4), "ClientToScreen", (void*)HClientToScreen);
+    hookImport(at(0x9b15dc), "GetClientRect", (void*)HGetClientRect);
+    hookImport(at(0x9b1594), "SetWindowPos", (void*)HSetWindowPos);
+    redirectImport(at(0x6d7c1f), at(0x9b1504), (void*)HWrapMetrics);     // GetSystemMetrics
+    redirectImport(at(0x6d7c2a), at(0x9b1504), (void*)HWrapMetrics);
+    redirectImport(at(0x6d7cb4), at(0x9b15d0), (void*)HWrapCursor);      // SetCursorPos
+    redirectImport(at(0x6da427), at(0x9b1640), (void*)HForeground);      // GetForegroundWindow
+    redirectCall(at(0x6da14e), at(0x8148c0), (void*)HModeExists);
+    redirectCall(at(0x80d7b7), at(0x8148c0), (void*)HModeExists);
 }

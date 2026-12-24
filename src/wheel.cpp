@@ -1,4 +1,5 @@
 #include "wheel.h"
+#include "hook.h"
 #include "game.h"
 
 // ---- mouse wheel scrolls GUI lists (Options hotkey lists, combo box drop-downs, text boxes...) ----
@@ -10,7 +11,7 @@
 static int gWheelAcc;
 static bool isScrollable(unsigned char* o) {
     void* vt = *(void**)o;
-    return vt == (void*)0x9db760 || vt == (void*)0x9db130 || vt == (void*)0x9dc068;
+    return vt == (void*)at(0x9db760) || vt == (void*)at(0x9db130) || vt == (void*)at(0x9dc068);
 }
 static unsigned char* scrollableUnderCursor() {
     unsigned char* desk = guiManager();
@@ -36,9 +37,9 @@ static void wheelScroll(unsigned char* o, int notches) {
     __asm { push y
             mov ecx, sa
             call setY }
+    unsigned update = at(0x6eaf40);
     __asm { mov ecx, sa
-            mov eax, 0x6eaf40
-            call eax }
+            call update }
 }
 // ---- mouse wheel zooms the camera (outside GUI lists) ----
 // Camera commands handler 0x460a40(a1, a2, cmd) (cdecl; cmd 5 = ui_CameraZoomIn, 6 = ui_CameraZoomOut) copies the live
@@ -49,7 +50,7 @@ static const float kZoomMin = 16.0f, kZoomMax = 40.0f;           // engine "high
 static const int kZoomCallsPerNotch = 2;                          // each call = 1.0 distance unit
 static int gZoomAcc;
 static void wheelZoom(int notches) {
-    unsigned char* mgr = *(unsigned char**)0xac3ac8;
+    unsigned char* mgr = *(unsigned char**)at(0xac3ac8);
     if (!currentMatch() || !mgr || IsBadReadPtr(mgr + 0x23d0, 4)) return;
     unsigned char* cam = *(unsigned char**)(mgr + 0x23d0);
     if (!cam || IsBadWritePtr(cam + 0x150, 8) || *(int*)(cam + 0x12c)) return;
@@ -58,7 +59,7 @@ static void wheelZoom(int notches) {
     if (lim[1] < kZoomMax) lim[1] = kZoomMax;
     typedef int (__cdecl *PFNCAMCMD)(int, int, int);
     int cmd = notches > 0 ? 5 : 6, n = (notches > 0 ? notches : -notches) * kZoomCallsPerNotch;
-    for (int i = 0; i < n; i++) ((PFNCAMCMD)0x460a40)(0, 0, cmd);
+    for (int i = 0; i < n; i++) ((PFNCAMCMD)at(0x460a40))(0, 0, cmd);
 }
 bool onMouseWheel(WPARAM w) {
     if (unsigned char* o = scrollableUnderCursor()) {             // over a list: scroll it, don't zoom the camera

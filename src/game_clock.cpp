@@ -17,7 +17,7 @@ double FrameClock::advance() {
 static long long gStartQpc; static DWORD gStartMs;
 static DWORD WINAPI HGetTickCount() { return gStartMs + (DWORD)((qpc() - gStartQpc) * 1000 / qpcFreq()); }
 void installGameClock() {
-    void** iat = (void**)0x9b1178;
+    void** iat = (void**)at(0x9b1178);
     if (!*iat || *iat == (void*)HGetTickCount) return;
     gStartMs = GetTickCount(); gStartQpc = qpc(); qpcFreq();
     void* fn = (void*)HGetTickCount;

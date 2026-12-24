@@ -42,7 +42,7 @@ static __declspec(naked) void HpPosStub() {
 }
 void installGroundInterpolation() {
     static const unsigned char pRing[] = { 0x8b, 0x44, 0x24, 0x14, 0x85, 0xc0 };                       // mov eax,[esp+14h]; test eax,eax
-    oRing = (PFNRING)hookFn(0x7977a0, pRing, sizeof pRing, (void*)HRing);
+    oRing = (PFNRING)hookFn(at(0x7977a0), pRing, sizeof pRing, (void*)HRing);
     static const unsigned char pHp[13] = { 0x8b, 0x94, 0x24, 0x1c, 0x01, 0x00, 0x00, 0x81, 0xc2, 0xc8, 0x00, 0x00, 0x00 };
-    patchCall(0x799f6c, pHp, sizeof pHp, (void*)HpPosStub);
+    patchCall(at(0x799f6c), pHp, sizeof pHp, (void*)HpPosStub);
 }

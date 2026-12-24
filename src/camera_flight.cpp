@@ -8,7 +8,7 @@
 // phase of the tick, at most to the next one, so it never runs backwards and stops together with a paused game.
 static double flightTime() {
     static double last; static int lastTick;
-    int now = *(int*)(*(char**)0xf9b5e8 + 0x4ec);
+    int now = *(int*)(*(char**)at(0xf9b5e8) + 0x4ec);
     ITime t;
     double v = now;
     if (interpTime(&t)) v += (t.a < 1 ? t.a : 1) * (1000.0 / 30);
@@ -56,14 +56,14 @@ static void __fastcall HBlendCameras(char* view, void*, FlyingCamera* c) {
     double passed = flightTime() - *(int*)(view + 0x2b98), length = *(unsigned*)(view + 0x2b9c);
     if (passed < 0) passed = 0;
     if (passed > length) {
-        ((void (__fastcall*)(void*, void*, void*))0x43dad0)(c, 0, view + 0x285c);
+        ((void (__fastcall*)(void*, void*, void*))at(0x43dad0))(c, 0, view + 0x285c);
         view[0x251d] = 0;
         return;
     }
     if (view[0x2ba0] && view[0x2464]) { view[0x251d] = 0; return; }
-    void* mgr = *(void**)0x10f4b88;
-    ((void (__cdecl*)(void*, int, const void*))(*(void***)mgr)[0xcc / 4])(mgr, *(int*)0xac4430, (const void*)0x9b2c78);   // cam_LimitsEnable off
-    ((void (__fastcall*)(void*, void*, void*, void*, float))0x806df0)(c, 0, view + 0x2520, view + 0x285c, length > 0 ? (float)(passed / length) : 1);
+    void* mgr = *(void**)at(0x10f4b88);
+    ((void (__cdecl*)(void*, int, const void*))(*(void***)mgr)[0xcc / 4])(mgr, *(int*)at(0xac4430), (const void*)at(0x9b2c78));   // cam_LimitsEnable off
+    ((void (__fastcall*)(void*, void*, void*, void*, float))at(0x806df0))(c, 0, view + 0x2520, view + 0x285c, length > 0 ? (float)(passed / length) : 1);
     c->locked = 1;
 }
 
@@ -71,7 +71,7 @@ static void __fastcall HBlendCameras(char* view, void*, FlyingCamera* c) {
 typedef bool (__fastcall *PFNKEY)(void* self, void*, void* anim, int track, int frame, float* pos, float* u, float* v, float* fov, float* zn, float* zf);
 static float gPart;                                   // 0..1 between the key asked for and the next one
 static bool __fastcall HCameraKey(void* self, void*, void* anim, int track, int frame, float* pos, float* u, float* v, float* fov, float* zn, float* zf) {
-    PFNKEY key = (PFNKEY)0x802540;
+    PFNKEY key = (PFNKEY)at(0x802540);
     if (!key(self, 0, anim, track, frame, pos, u, v, fov, zn, zf)) return false;
     if (gPart <= 0) return true;
     CameraKey k[4];                                   // the keys around: before, this, next, after
@@ -84,15 +84,15 @@ static bool __fastcall HCameraKey(void* self, void*, void* anim, int track, int 
 }
 static void* __fastcall HAnimatedCamera(int* anim, void*, void* camera) {      // anim[1] = time from its start
     int ms = anim[1];
-    double t = (unsigned)ms + (flightTime() - *(int*)(*(char**)0xf9b5e8 + 0x4ec));
+    double t = (unsigned)ms + (flightTime() - *(int*)(*(char**)at(0xf9b5e8) + 0x4ec));
     int frame = (int)(t / 33);
     anim[1] = frame * 33; gPart = (float)(t / 33 - frame);
-    void* r = ((void* (__fastcall*)(void*, void*, void*))0x795090)(anim, 0, camera);
+    void* r = ((void* (__fastcall*)(void*, void*, void*))at(0x795090))(anim, 0, camera);
     anim[1] = ms; gPart = 0;
     return r;
 }
 void installCameraFlights() {
-    redirectCall(0x44391c, 0x43f230, (void*)HBlendCameras);
-    redirectCall(0x4438f6, 0x795090, (void*)HAnimatedCamera);
-    redirectCall(0x7950c4, 0x802540, (void*)HCameraKey);
+    redirectCall(at(0x44391c), at(0x43f230), (void*)HBlendCameras);
+    redirectCall(at(0x4438f6), at(0x795090), (void*)HAnimatedCamera);
+    redirectCall(at(0x7950c4), at(0x802540), (void*)HCameraKey);
 }

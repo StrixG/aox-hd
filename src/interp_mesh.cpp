@@ -144,7 +144,7 @@ static const float* interpBegin(void* mesh, int variant, const float* w, ISave* 
                     char* slot = slots + k * 0x20;
                     char* def = *(char**)(slot + 0x18);
                     if (def && *(int*)(def + 0x68) > 0 && *(char**)(slot + 0x14))
-                        ((void (__fastcall*)(void*, void*, void*, int))0x7f84d0)(mesh, 0, slot, e->cF);
+                        ((void (__fastcall*)(void*, void*, void*, int))at(0x7f84d0))(mesh, 0, slot, e->cF);
                 }
         }
     }
@@ -244,18 +244,18 @@ void installMeshInterpolation() {
     static const unsigned char p970[] = { 0x83, 0xec, 0x40, 0x53, 0x8b, 0xd9 };                         // sub esp,40h; push ebx; mov ebx,ecx
     static const unsigned char pC40[] = { 0x53, 0x56, 0x8b, 0xf1, 0x8a, 0x86, 0x7d, 0x04, 0x00, 0x00 };  // push ebx; push esi; mov esi,ecx; mov al,[esi+47dh]
     static const unsigned char p8F0[] = { 0x83, 0xec, 0x4c, 0x53, 0x56, 0x8b, 0xf1 };                   // sub esp,4ch; push ebx; push esi; mov esi,ecx
-    oUpd970 = (PFNUPD4)hookFn(0x803970, p970, sizeof p970, (void*)HUpd970);
-    oUpdC40 = (PFNUPD2)hookFn(0x803c40, pC40, sizeof pC40, (void*)HUpdC40);
-    oUpdAD0 = (PFNUPD3)hookFn(0x802ad0, pC40, sizeof pC40, (void*)HUpdAD0);
-    oUpd8F0 = (PFNUPD2)hookFn(0x8028f0, p8F0, sizeof p8F0, (void*)HUpd8F0);
+    oUpd970 = (PFNUPD4)hookFn(at(0x803970), p970, sizeof p970, (void*)HUpd970);
+    oUpdC40 = (PFNUPD2)hookFn(at(0x803c40), pC40, sizeof pC40, (void*)HUpdC40);
+    oUpdAD0 = (PFNUPD3)hookFn(at(0x802ad0), pC40, sizeof pC40, (void*)HUpdAD0);
+    oUpd8F0 = (PFNUPD2)hookFn(at(0x8028f0), p8F0, sizeof p8F0, (void*)HUpd8F0);
     static const unsigned char pMul[] = { 0x8b, 0x44, 0x24, 0x08, 0x83, 0xec, 0x40 };                   // mov eax,[esp+8]; sub esp,40h
-    oNodeMul = (PFNNODEMUL)hookFn(0x7976d0, pMul, sizeof pMul, (void*)HNodeMul);
+    oNodeMul = (PFNNODEMUL)hookFn(at(0x7976d0), pMul, sizeof pMul, (void*)HNodeMul);
     static const unsigned char pTemp[] = { 0x8a, 0x54, 0x24, 0x24, 0x83, 0xec, 0x0c };                   // mov dl,[esp+24h]; sub esp,0ch
-    oTempInit = hookFn(0x59b110, pTemp, sizeof pTemp, (void*)TempInitStub);
+    oTempInit = hookFn(at(0x59b110), pTemp, sizeof pTemp, (void*)TempInitStub);
     static const unsigned char pBone[] = { 0x81, 0xec, 0x80, 0x00, 0x00, 0x00, 0x53 };              // sub esp,80h; push ebx
-    oBone = (PFNBONE)hookFn(0x81b210, pBone, sizeof pBone, (void*)HBone);
+    oBone = (PFNBONE)hookFn(at(0x81b210), pBone, sizeof pBone, (void*)HBone);
     static const unsigned char pSetA[] = { 0x56, 0x8b, 0xf1, 0x8a, 0x86, 0x7d, 0x04, 0x00, 0x00 };       // push esi; mov esi,ecx; mov al,[esi+47dh]
-    oSetA = (PFNSETA)hookFn(0x803840, pSetA, sizeof pSetA, (void*)HSetA);
+    oSetA = (PFNSETA)hookFn(at(0x803840), pSetA, sizeof pSetA, (void*)HSetA);
     static const unsigned char pSetB[] = { 0x56, 0x57, 0x8b, 0x7c, 0x24, 0x0c };                       // push esi; push edi; mov edi,[esp+0ch]
-    oSetB = (PFNSETB)hookFn(0x8036a0, pSetB, sizeof pSetB, (void*)HSetB);
+    oSetB = (PFNSETB)hookFn(at(0x8036a0), pSetB, sizeof pSetB, (void*)HSetB);
 }

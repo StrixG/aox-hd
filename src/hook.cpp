@@ -5,6 +5,33 @@
 
 enum { TRAMPOLINE = 32, JMP = 5 };
 
+// ---- addresses of the running build ----
+struct Pair { unsigned ru, here; };                      // sorted by ru
+static const Pair kEn14[] = {
+#include "addresses_en14.inc"
+};
+static bool isEnglish() {
+    static int en = -1;
+    if (en < 0) {
+        const char* b = (const char*)GetModuleHandleA(NULL);
+        const IMAGE_NT_HEADERS* h = (const IMAGE_NT_HEADERS*)(b + ((const IMAGE_DOS_HEADER*)b)->e_lfanew);
+        en = h->FileHeader.TimeDateStamp == EN14_STAMP && h->OptionalHeader.AddressOfEntryPoint == EN14_ENTRY;
+    }
+    return en != 0;
+}
+const char* gameId() { return isEnglish() ? "en14" : "ru14"; }
+unsigned at(unsigned va) {
+    if (!isEnglish()) return va;
+    int lo = 0, hi = sizeof kEn14 / sizeof *kEn14 - 1;
+    while (lo <= hi) {
+        int m = (lo + hi) / 2;
+        if (kEn14[m].ru == va) return kEn14[m].here;
+        if (kEn14[m].ru < va) lo = m + 1; else hi = m - 1;
+    }
+    logLine("no address for 0x%06x in %s", va, gameId());        // aox.py test checks that this cannot happen
+    return 0;
+}
+
 static int hexBytes(char* out, const unsigned char* p, int n) {
     int k = 0;
     for (int i = 0; i < n && i < 32; i++) k += sprintf(out + k, " %02x", p[i]);
@@ -65,6 +92,10 @@ bool patchJump(unsigned va, const unsigned char* expect, int n, void* fn) { retu
 bool redirectCall(unsigned va, unsigned target, void* fn) {
     unsigned char orig[5] = { 0xe8 }; *(int*)(orig + 1) = (int)(target - (va + 5));
     return patchCall(va, orig, 5, fn);
+}
+bool redirectImport(unsigned va, unsigned iat, void* fn) {
+    unsigned char orig[6] = { 0xff, 0x15 }; *(unsigned*)(orig + 2) = iat;
+    return patchCall(va, orig, 6, fn);
 }
 void* hookFn(unsigned va, const unsigned char* expect, int n, void* hook) {
     unsigned char* at = (unsigned char*)va;

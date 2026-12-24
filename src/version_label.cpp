@@ -15,6 +15,5 @@ static char* __fastcall VersionText(void*, void*, char* buf, int) {     // buf: 
     return buf;
 }
 void installVersionLabel() {
-    static const unsigned char orig[5] = { 0xe8, 0xa2, 0x92, 0x2b, 0x00 };                              // call 0x7e4870
-    patchCall(0x52b5c9, orig, sizeof orig, (void*)VersionText);
+    redirectCall(at(0x52b5c9), at(0x7e4870), (void*)VersionText);
 }

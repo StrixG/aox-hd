@@ -1,36 +1,38 @@
 #!/usr/bin/env python3
 """Armies of Exigo HD: build and deploy.
 
-  python aox.py exe         Exigo.exe -> build/ExigoHD.exe
+  python aox.py exe         Exigo.exe -> build/<game id>/ExigoHD.exe for every supported game version
   python aox.py dll         src/*.cpp -> build/aoxhook.dll (MSVC x86)
-  python aox.py layouts     layouts/  -> build/xmlmod/layouts/
-  python aox.py test        hook helpers; crash dumps; interface scale; glyph cells; bone blending; camera smoothing; the DLL's template evaluator against the generator
+  python aox.py layouts     layouts/  -> build/xmlmod/layouts/ and, for the English game, build/layouts_en/
+  python aox.py test        game addresses; hook helpers; crash dumps; interface scale; glyph cells; bone blending; camera smoothing; the DLL's template evaluator against the generator
   python aox.py build       all of the above
-  python aox.py deploy      copy build/ into the game folder (refuses while the game is running)
-  python aox.py installer   build + Inno Setup -> build/installer/
+  python aox.py deploy      copy build/ into the game folder, for the version found there (refuses while the game is running)
+  python aox.py installer   build + Inno Setup -> build/installer/ (patches the player's Exigo.exe, carries no exe) + check of the patching
 
 Several commands can be given at once. The game folder comes from the registry or from AOX_GAME.
 """
-import glob, os, shutil, subprocess, sys
+import concurrent.futures, glob, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'tests')]
-from paths import BUILD, MOD_VERSION, game_dir, game_exe
+from paths import BUILD, MOD_VERSION, GAMES, game_dir, installed_game
 
-EXE, DLL = os.path.join(BUILD, 'ExigoHD.exe'), os.path.join(BUILD, 'aoxhook.dll')
-LAYOUTS = os.path.join(BUILD, 'xmlmod', 'layouts')
+DLL = os.path.join(BUILD, 'aoxhook.dll')
+LAYOUTS, LAYOUTS_EN = os.path.join(BUILD, 'xmlmod', 'layouts'), os.path.join(BUILD, 'layouts_en')
+def exe_of(game): return os.path.join(BUILD, game['id'], 'ExigoHD.exe')
 
-def msvc(args):
+def msvc(args, sub=''):
     vswhere = os.path.join(os.environ['ProgramFiles(x86)'], 'Microsoft Visual Studio', 'Installer', 'vswhere.exe')
     vs = subprocess.run([vswhere, '-latest', '-products', '*', '-property', 'installationPath'], capture_output=True, text=True).stdout.strip()
     bat = os.path.join(vs, 'VC', 'Auxiliary', 'Build', 'vcvars32.bat')
     if not vs or not os.path.isfile(bat): sys.exit('Visual Studio with C++ tools not found')
-    obj = os.path.join(BUILD, 'obj'); os.makedirs(obj, exist_ok=True)
+    obj = os.path.join(BUILD, 'obj', sub); os.makedirs(obj, exist_ok=True)
     if subprocess.run('call "%s" >nul 2>nul && cl /nologo /W3 /D_CRT_SECURE_NO_WARNINGS /DMOD_VERSION=%s %s' % (bat, MOD_VERSION, args), shell=True, cwd=obj).returncode: sys.exit('build failed')
 
 def exe():
     import mkexe
-    os.makedirs(BUILD, exist_ok=True)
-    mkexe.build(game_exe(), EXE); print('exe: ' + EXE)
+    for g in GAMES:
+        os.makedirs(os.path.dirname(exe_of(g)), exist_ok=True)
+        mkexe.build(g, exe_of(g)); print('exe: ' + exe_of(g))
 
 def dll():
     src = os.path.join(ROOT, 'src')
@@ -40,54 +42,81 @@ def dll():
 
 def layouts():
     import make_layouts
-    make_layouts.make(LAYOUTS)
+    make_layouts.make(LAYOUTS); make_layouts.make_english(LAYOUTS, LAYOUTS_EN)
+
+# test program: compiler flags, sources in src/, linker options
+TESTS = dict(hook=('/O2 /MT', 'hook', ''), crash=('/O2 /MT', 'crash_dump hook', 'user32.lib shell32.lib'), scale=('/O2 /MT', 'resolution cvars hook', 'user32.lib'),
+             gui_scale=('/O2 /EHsc /MT', 'gui_scale font_hires glyph_cell resolution cvars hook', 'user32.lib'), glyph=('/O2 /EHsc /MT', 'glyph_cell', ''),
+             interp=('/O2 /MT', 'interp_math', ''), camera=('/O2 /MT', 'camera_math', ''))
 
 def test():
-    import test_templates
-    h = os.path.join(BUILD, 'obj', 'test_hook.exe')
-    msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_hook.cpp'), os.path.join(ROOT, 'src', 'hook.cpp'), h))
-    if subprocess.run([h]).returncode: sys.exit('hook test failed')
-    d = os.path.join(BUILD, 'obj', 'test_crash.exe')
-    msvc('/O2 /MT "%s" "%s" "%s" /Fe:"%s" /link user32.lib shell32.lib' % (os.path.join(ROOT, 'tests', 'test_crash.cpp'),
-         *(os.path.join(ROOT, 'src', f) for f in ('crash_dump.cpp', 'hook.cpp')), d))
-    if subprocess.run([d]).returncode: sys.exit('crash dump test failed')
-    s = os.path.join(BUILD, 'obj', 'test_scale.exe')
-    msvc('/O2 /MT "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'test_scale.cpp'),
-         *(os.path.join(ROOT, 'src', f) for f in ('resolution.cpp', 'cvars.cpp', 'hook.cpp')), s))
-    if subprocess.run([s]).returncode: sys.exit('scale test failed')
-    g = os.path.join(BUILD, 'obj', 'test_gui_scale.exe')
-    msvc('/O2 /EHsc /MT "%s" "%s" "%s" "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'test_gui_scale.cpp'),
-         *(os.path.join(ROOT, 'src', f) for f in ('gui_scale.cpp', 'font_hires.cpp', 'glyph_cell.cpp', 'resolution.cpp', 'cvars.cpp', 'hook.cpp')), g))
-    if subprocess.run([g]).returncode: sys.exit('gui scale test failed')
-    y = os.path.join(BUILD, 'obj', 'test_glyph.exe')
-    msvc('/O2 /EHsc /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_glyph.cpp'), os.path.join(ROOT, 'src', 'glyph_cell.cpp'), y))
-    if subprocess.run([y]).returncode: sys.exit('glyph test failed')
-    m = os.path.join(BUILD, 'obj', 'test_interp.exe')
-    msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_interp.cpp'), os.path.join(ROOT, 'src', 'interp_math.cpp'), m))
-    if subprocess.run([m]).returncode: sys.exit('interpolation test failed')
-    c = os.path.join(BUILD, 'obj', 'test_camera.exe')
-    msvc('/O2 /MT "%s" "%s" /Fe:"%s"' % (os.path.join(ROOT, 'tests', 'test_camera.cpp'), os.path.join(ROOT, 'src', 'camera_math.cpp'), c))
-    if subprocess.run([c]).returncode: sys.exit('camera test failed')
-    t = os.path.join(BUILD, 'obj', 'eval_templates.exe')
-    msvc('/O2 /MT "%s" "%s" "%s" "%s" "%s" /Fe:"%s" /link user32.lib' % (os.path.join(ROOT, 'tests', 'eval_templates.cpp'),
-         *(os.path.join(ROOT, 'src', f) for f in ('layout_template.cpp', 'resolution.cpp', 'cvars.cpp', 'hook.cpp')), t))
-    test_templates.run(t, LAYOUTS)
+    import test_addresses, test_templates
+    test_addresses.run()
+    def compile(name, source, flags, src, link):                # each in its own folder: the object files have the same names
+        out = os.path.join(BUILD, 'obj', name, name + '.exe')
+        files = ' '.join('"%s"' % f for f in [os.path.join(ROOT, 'tests', source)] + [os.path.join(ROOT, 'src', f + '.cpp') for f in src.split()])
+        msvc('%s %s /Fe:"%s"%s' % (flags, files, out, link and ' /link ' + link), name)
+        return out
+    def one(name):
+        p = compile('test_' + name, 'test_%s.cpp' % name, *TESTS[name])
+        r = subprocess.run([p], capture_output=True, text=True, errors='replace')
+        return name, r.returncode, r.stdout + r.stderr
+    def templates():
+        t = compile('eval_templates', 'eval_templates.cpp', '/O2 /MT', 'layout_template resolution cvars hook', 'user32.lib')
+        test_templates.run(t, LAYOUTS); test_templates.run(t, LAYOUTS_EN)
+        return 'templates', 0, ''
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        jobs = [pool.submit(templates)] + [pool.submit(one, n) for n in TESTS]
+        failed = []
+        for j in jobs:
+            name, code, out = j.result(); print(out, end='')
+            if code: failed.append(name)
+    if failed: sys.exit('failed: ' + ', '.join(failed))
 
 def build(): exe(); dll(); layouts(); test()
 
 def deploy():
-    for p in (EXE, DLL, LAYOUTS):
+    version = installed_game(); EXE = exe_of(version)
+    for p in (EXE, DLL, LAYOUTS, LAYOUTS_EN):
         if not os.path.exists(p): sys.exit('not built: ' + p)
     if 'exigo' in subprocess.run(['tasklist'], capture_output=True, text=True, errors='replace').stdout.lower(): sys.exit('the game is running, not deployed')
     game = game_dir(); dst = os.path.join(game, 'xmlmod', 'layouts')
     shutil.copy2(EXE, game); shutil.copy2(DLL, game)
     if os.path.isdir(dst): shutil.rmtree(dst)
-    shutil.copytree(LAYOUTS, dst); print('deployed to ' + game)
+    shutil.copytree(LAYOUTS, dst)
+    if version['id'] == 'en14': shutil.copytree(LAYOUTS_EN, dst, dirs_exist_ok=True)
+    print('deployed %s to %s' % (version['id'], game))
+
+def iscc(*args):
+    subprocess.run([os.path.join(os.environ['LOCALAPPDATA'], 'Programs', 'Inno Setup 6', 'ISCC.exe'), '/Q', *args], check=True)
+
+def test_installer(patches):
+    # the installer's own code must give the same exe as mkexe.py and refuse an unknown one
+    import mkexe
+    obj = os.path.join(BUILD, 'obj'); src, dst, res = (os.path.join(obj, 'installer_' + n) for n in ('src.exe', 'dst.exe', 'result.txt'))
+    iscc('/DPatches=' + patches, '/O' + obj, os.path.join(ROOT, 'tests', 'test_installer.iss'))
+    def run(data):
+        for p in (dst, res):
+            if os.path.exists(p): os.remove(p)
+        open(src, 'wb').write(data)
+        subprocess.run([os.path.join(obj, 'test_installer.exe'), '/VERYSILENT', '/SUPPRESSMSGBOXES', '/src=' + src, '/dst=' + dst, '/result=' + res])
+        if not os.path.exists(res): sys.exit('installer test did not run')
+        return open(res, 'rb').read()
+    for g in GAMES:
+        old, new = mkexe.patched(g)
+        err = run(old)
+        if err or open(dst, 'rb').read() != new: sys.exit('installer test failed: %s %s' % (g['id'], err.decode('mbcs')))
+    if not run(old[:-1] + bytes([old[-1] ^ 1])) or os.path.exists(dst): sys.exit('installer test failed: an unknown exe was accepted')
+    for p in (src, dst, res):
+        if os.path.exists(p): os.remove(p)
+    print('installer test: ok')
 
 def installer():
     build()
-    iscc = os.path.join(os.environ['LOCALAPPDATA'], 'Programs', 'Inno Setup 6', 'ISCC.exe')
-    subprocess.run([iscc, '/Q', '/DGameDir=' + game_dir(), '/DAppVer=' + MOD_VERSION, os.path.join(ROOT, 'installer', 'AoX_HD.iss')], check=True)
+    import mkexe
+    patches = os.path.join(BUILD, 'exe_patches')
+    mkexe.installer_patches(patches); test_installer(patches)
+    iscc('/DGameDir=' + game_dir(), '/DAppVer=' + MOD_VERSION, os.path.join(ROOT, 'installer', 'AoX_HD.iss'))
     print('installer: ' + os.path.join(BUILD, 'installer'))
 
 COMMANDS = dict(exe=exe, dll=dll, layouts=layouts, test=test, build=build, deploy=deploy, installer=installer)

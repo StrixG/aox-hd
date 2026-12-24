@@ -1,5 +1,6 @@
 ﻿; Armies of Exigo HD - installer for the hi-res mod (ExigoHD.exe + aoxhook.dll + xmlmod\layouts)
 ; Build: python aox.py installer (passes AppVer and GameDir, only game.ico is taken from there; the payload comes from build\)
+; ExigoHD.exe is not in the package: patch_exe.iss makes it from the player's Exigo.exe
 
 #define AppName "Armies of Exigo HD"
 #ifndef GameDir
@@ -9,8 +10,7 @@
   #error Build with: python aox.py installer
 #endif
 #define Payload "..\build"
-; SHA-1 of the supported Exigo.exe (RU 1.4, StarForce-free) - ExigoHD.exe and aoxhook.dll are built against it
-#define BaseExeSha1 "e79a7190b2a65b476b7680c211164cc151f38129"
+#define Patches Payload + "\exe_patches"
 
 [Setup]
 AppId={{8D56FDA9-CA75-4B61-9D60-243C0A05E2D0}
@@ -34,18 +34,15 @@ UninstallFilesDir={app}\uninstall_hd
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
-InfoBeforeFile=readme_ru.txt
 CloseApplications=yes
 
 [Languages]
-Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
-Name: "en"; MessagesFile: "compiler:Default.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"; InfoBeforeFile: "readme_ru.txt"
+Name: "en"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "readme_en.txt"
 
 [CustomMessages]
 ru.NoGame=В выбранной папке не найдена игра Armies of Exigo (нет Exigo.exe или libxml2.dll).%n%nУкажите папку, в которую установлена игра.
 en.NoGame=Armies of Exigo was not found in the selected folder (Exigo.exe or libxml2.dll is missing).%n%nPlease select the folder the game is installed in.
-ru.WrongExe=Exigo.exe в этой папке отличается от поддерживаемой версии (русская 1.4 без StarForce).%n%nМод может не работать или вызывать вылеты. Всё равно продолжить?
-en.WrongExe=Exigo.exe in this folder differs from the supported version (Russian 1.4, StarForce-free).%n%nThe mod may not work or may crash the game. Continue anyway?
 ru.Shortcut=Armies of Exigo HD
 en.Shortcut=Armies of Exigo HD
 ru.RunGame=Запустить Armies of Exigo HD
@@ -55,10 +52,15 @@ en.RunGame=Launch Armies of Exigo HD
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 
 [Files]
-Source: "{#Payload}\ExigoHD.exe"; DestDir: "{app}"; Flags: ignoreversion
+; made by PrepareToInstall
+Source: "{tmp}\ExigoHD.exe"; DestDir: "{app}"; Flags: external ignoreversion
 Source: "{#Payload}\aoxhook.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Payload}\xmlmod\layouts\*"; DestDir: "{app}\xmlmod\layouts"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "readme_ru.txt";             DestDir: "{app}"; DestName: "AoX_HD_readme.txt"; Flags: ignoreversion
+; the English game: labels of the mod in English
+Source: "{#Payload}\layouts_en\*"; DestDir: "{app}\xmlmod\layouts"; Flags: ignoreversion recursesubdirs; Check: IsGame('en14')
+; in the language of the installer
+Source: "readme_ru.txt"; DestDir: "{app}"; DestName: "AoX_HD_readme.txt"; Languages: ru; Flags: ignoreversion
+Source: "readme_en.txt"; DestDir: "{app}"; DestName: "AoX_HD_readme.txt"; Languages: en; Flags: ignoreversion
 
 [InstallDelete]
 ; the exe was called Exigo_1440.exe in earlier builds
@@ -81,6 +83,8 @@ Filename: "{app}\ExigoHD.exe"; WorkingDir: "{app}"; Description: "{cm:RunGame}";
 [UninstallDelete]
 Type: files; Name: "{app}\aoxhook.log"
 Type: dirifempty; Name: "{app}\xmlmod"
+
+#include "patch_exe.iss"
 
 [Code]
 function GetGameDir(Param: String): String;
@@ -109,7 +113,25 @@ begin
       MsgBox(CustomMessage('NoGame'), mbError, MB_OK);
       Result := False;
     end
-    else if GetSHA1OfFile(Dir + 'Exigo.exe') <> '{#BaseExeSha1}' then
-      Result := MsgBox(CustomMessage('WrongExe'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES;
+    else if GameIdBySha1(GetSHA1OfFile(Dir + 'Exigo.exe')) = '' then
+    begin
+      MsgBox(FmtMessage(CustomMessage('WrongExe'), [SupportedGames]), mbError, MB_OK);
+      Result := False;
+    end;
   end;
+end;
+
+var
+  GameId: String;
+
+function IsGame(Id: String): Boolean;
+begin
+  Result := GameId = Id;
+end;
+
+{ before anything in the game folder is touched: an error text stops the installation }
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  GameId := GameIdBySha1(GetSHA1OfFile(ExpandConstant('{app}\Exigo.exe')));
+  Result := MakePatchedExe(ExpandConstant('{app}\Exigo.exe'), ExpandConstant('{tmp}\ExigoHD.exe'));
 end;

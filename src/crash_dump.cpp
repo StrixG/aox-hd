@@ -81,8 +81,8 @@ static bool report(const char* where, unsigned code, EXCEPTION_POINTERS* ep, wch
     if (InterlockedIncrement(&gCount) > kMaxDumps) { InterlockedDecrement(&gCount); return false; }
     static char note[512];
     MEMORYSTATUSEX ms; ms.dwLength = sizeof ms; GlobalMemoryStatusEx(&ms);
-    _snprintf(note, sizeof note - 1, "Armies of Exigo " VERSION_LABEL ", aoxhook.dll built " __DATE__ " " __TIME__ "\n%s, code 0x%08x, address 0x%08x\n"
-              "screen %dx%d, address space %u MB, free %u MB\n", where, code, ep ? (unsigned)ep->ExceptionRecord->ExceptionAddress : 0,
+    _snprintf(note, sizeof note - 1, "Armies of Exigo " VERSION_LABEL " (%s), aoxhook.dll built " __DATE__ " " __TIME__ "\n%s, code 0x%08x, address 0x%08x\n"
+              "screen %dx%d, address space %u MB, free %u MB\n", gameId(), where, code, ep ? (unsigned)ep->ExceptionRecord->ExceptionAddress : 0,
               GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), (unsigned)(ms.ullTotalVirtual >> 20), (unsigned)(ms.ullAvailVirtual >> 20));
     if (writeCrashDump(gDir, ep, note, out)) return true;
     InterlockedDecrement(&gCount);
@@ -96,18 +96,18 @@ static LONG CALLBACK Veh(EXCEPTION_POINTERS* ep) {            // sees every exce
     static int tries;                                         // each one costs a pause, so not without end
     EXCEPTION_RECORD* r = ep->ExceptionRecord;
     if (gPending[0] || tries >= kMaxTries) return EXCEPTION_CONTINUE_SEARCH;
-    unsigned code; EXCEPTION_POINTERS* at = ep;
+    unsigned code; EXCEPTION_POINTERS* ctx = ep;
     if (r->ExceptionCode == EXCEPTION_STACK_OVERFLOW) code = r->ExceptionCode;     // no room left for the translator
     else {
         if (r->ExceptionCode != 0xe06d7363 || r->NumberParameters < 3) return EXCEPTION_CONTINUE_SEARCH;
         unsigned* e = (unsigned*)r->ExceptionInformation[1];                      // 0 = rethrow
-        if (!e || e[0] != 0x9b2628) return EXCEPTION_CONTINUE_SEARCH;
+        if (!e || e[0] != at(0x9b2628)) return EXCEPTION_CONTINUE_SEARCH;
         code = e[1];
-        if (e[2]) at = (EXCEPTION_POINTERS*)e[2];             // the crash itself, its stack is not unwound yet
+        if (e[2]) ctx = (EXCEPTION_POINTERS*)e[2];             // the crash itself, its stack is not unwound yet
     }
     tries++;
     gPendingTid = GetCurrentThreadId();
-    report("exception", code, at, gPending);
+    report("exception", code, ctx, gPending);
     return EXCEPTION_CONTINUE_SEARCH;
 }
 void crashDumpsTick() {
@@ -141,6 +141,6 @@ static DWORD WINAPI Prepare(LPVOID) {
 }
 void installCrashDumps() {
     static const unsigned char orig[5] = { 0x55, 0x8b, 0xec, 0x6a, 0xff };                             // push ebp; mov ebp,esp; push -1
-    oFatal = (PFNFATAL)hookFn(0x7e5a70, orig, sizeof orig, (void*)HFatal);
+    oFatal = (PFNFATAL)hookFn(at(0x7e5a70), orig, sizeof orig, (void*)HFatal);
     CloseHandle(CreateThread(NULL, 0, Prepare, NULL, 0, NULL));
 }

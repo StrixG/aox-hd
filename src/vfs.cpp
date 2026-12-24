@@ -1,4 +1,5 @@
 #include "vfs.h"
+#include "hook.h"
 #include "layout_template.h"
 #include "resolution.h"
 #include <windows.h>
@@ -10,7 +11,7 @@ static PFNOPEN gOrigOpen;
 static int endsWithI(const char* s, const char* suf) { size_t a = strlen(s), b = strlen(suf); return a >= b && _stricmp(s + a - b, suf) == 0; }
 // current GUI width: the VFS keeps "gui\<width>\" at +0xc of the object at 0xecb9ac (set before every mode change)
 int curWidth() {
-    const char* s = *(const char**)(0xecb9ac + 0xc);
+    const char* s = *(const char**)(at(0xecb9ac) + 0xc);
     if (!s || IsBadReadPtr(s, 8) || _strnicmp(s, "gui\\", 4) != 0) return 0;
     return atoi(s + 4);
 }
@@ -50,7 +51,7 @@ static void* __fastcall HookOpen(void* self, void* edx, const char* path) {
 }
 void installVfsHook() {
     static int done; if (done) return;
-    void** obj = (void**)0xecb9ac;
+    void** obj = (void**)at(0xecb9ac);
     if (IsBadReadPtr(obj, 4) || !*obj) return;
     void** vt = (void**)*obj;
     DWORD old; VirtualProtect(&vt[2], 4, PAGE_EXECUTE_READWRITE, &old);
@@ -58,5 +59,5 @@ void installVfsHook() {
     VirtualProtect(&vt[2], 4, old, &old);
     done = 1;
 }
-static DWORD WINAPI Poller(LPVOID) { for (int i = 0; i < 60000; i++) { void** obj = (void**)0xecb9ac; if (*obj) { installVfsHook(); return 0; } Sleep(1); } return 0; }
+static DWORD WINAPI Poller(LPVOID) { for (int i = 0; i < 60000; i++) { void** obj = (void**)at(0xecb9ac); if (*obj) { installVfsHook(); return 0; } Sleep(1); } return 0; }
 void startVfsPoller() { CloseHandle(CreateThread(NULL, 0, Poller, NULL, 0, NULL)); }

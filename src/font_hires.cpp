@@ -20,8 +20,8 @@ struct Font { Face* face; void* mgr; char cache[0x24 - 8]; int extra; char pad28
 static_assert(sizeof(Slot) == 0x6c && offsetof(Texture, parent) == 0x8c && offsetof(Font, tex) == 0x5c && offsetof(Font, l) == 0x3c, "font layout");
 typedef int (__cdecl *PFNLOADCHAR)(Face*, unsigned ch, int flags);                                                        // FT_Load_Char
 typedef int (__cdecl *PFNSETSIZE)(Face*, int w, int h, unsigned resX, unsigned resY);                                     // FT_Set_Char_Size, 26.6
-static const PFNLOADCHAR loadChar = (PFNLOADCHAR)0x9252e0;
-static const PFNSETSIZE setSize = (PFNSETSIZE)0x923eb0;
+static const PFNLOADCHAR loadChar = (PFNLOADCHAR)at(0x9252e0);
+static const PFNSETSIZE setSize = (PFNSETSIZE)at(0x923eb0);
 enum { LOAD_RENDER = 4, LEVELS = 3 };                                                                                    // 4x, 2x, 1x
 
 static IDirect3DTexture9* large(Texture* t, bool create) {                                                               // with a reference
@@ -72,7 +72,7 @@ static void addGlyph(Font* f, unsigned ch, const Glyph* g) {
 }
 // 0x6f5f78: the finished glyph goes into the cache, a member at +8 of the font
 static void* __fastcall HCacheGlyph(void* cache, void*, void* out, unsigned* ch, Glyph* g) {
-    void* r = ((void* (__fastcall*)(void*, void*, void*, unsigned*, Glyph*))0x6f5c80)(cache, 0, out, ch, g);
+    void* r = ((void* (__fastcall*)(void*, void*, void*, unsigned*, Glyph*))at(0x6f5c80))(cache, 0, out, ch, g);
     addGlyph((Font*)((char*)cache - 8), *ch, g);
     return r;
 }
@@ -91,9 +91,9 @@ static void __fastcall HIcon(Font* f, void*, int ch, void* picture) {
     store(f->tex, r.left, r.top, c);
 }
 void installHiresFonts() {
-    redirectCall(0x6f5f78, 0x6f5c80, (void*)HCacheGlyph);
+    redirectCall(at(0x6f5f78), at(0x6f5c80), (void*)HCacheGlyph);
     static const unsigned char pIcon[] = { 0x83, 0xec, 0x6c, 0x53, 0x55 };                                                // sub esp,6ch; push ebx; push ebp
-    oIcon = (PFNICON)hookFn(0x6f5fa0, pIcon, sizeof pIcon, (void*)HIcon);
+    oIcon = (PFNICON)hookFn(at(0x6f5fa0), pIcon, sizeof pIcon, (void*)HIcon);
 }
 
 // ---- drawing ----

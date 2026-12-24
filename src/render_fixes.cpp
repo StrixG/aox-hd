@@ -9,7 +9,7 @@
 // applied by bit 0x20, on top of the base colour set by bit 0x10. Mask -> 0x89 | 4 | 0x10 | 0x20 = 0xbd.
 static void patchFogRefresh() {
     static const unsigned char orig[5] = { 0x68, 0x89, 0x00, 0x00, 0x00 }, rep[5] = { 0x68, 0xbd, 0x00, 0x00, 0x00 };   // push mask
-    patchBytes(0x5931b5, orig, rep, 5);
+    patchBytes(at(0x5931b5), orig, rep, 5);
 }
 // ---- shadow of a building no worker has reached yet ----
 // The game draws such a building through the invisibility path (alpha 0.35, flag 2), and the shadow map caster 0x79dd90
@@ -18,7 +18,7 @@ static void patchFogRefresh() {
 // (ent+0x148 -> word +0x60).
 static bool isIdleSite(const char* node) {
     int id = node ? *(int*)(node + 0x10) : 0;
-    const char* base = *(char**)0xf7d7c0;
+    const char* base = *(char**)at(0xf7d7c0);
     if (!id || !base) return false;
     const char* ent = base + *(unsigned short*)(node + 0xe) * 0x1e8;
     if (*(int*)(ent + 0x40) != id) return false;
@@ -38,6 +38,6 @@ static unsigned char __fastcall HCastMap(void* self, void* edx, char* node) {
 }
 static void patchSiteShadow() {
     static const unsigned char pMap[] = { 0x81, 0xec, 0xa0, 0x00, 0x00, 0x00 };                         // sub esp,0a0h
-    oCastMap = (PFNCAST)hookFn(0x79dd90, pMap, sizeof pMap, (void*)HCastMap);
+    oCastMap = (PFNCAST)hookFn(at(0x79dd90), pMap, sizeof pMap, (void*)HCastMap);
 }
 void installRenderFixes() { patchFogRefresh(); patchSiteShadow(); }
