@@ -16,7 +16,7 @@ there the mod owns only `ExigoHD.exe`, `aoxhook.dll` and `xmlmod\layouts\` — d
   reference (both are third-party content: don't publish without asking)
 - `build\` (ignored) — all outputs; `archive\` (ignored) — the pre-split sources (`_aox1440_src\`, incl. RE data) and
   `dev_history.zip` (incl. `aoxhook.cpp.bak_precleanup`, the last version with diagnostics instrumentation)
-- `README.md` is in Russian, `README.en.md` is its English version, `installer\readme_ru.txt`/`readme_en.txt` are the players' readmes: change both languages together
+- `README.md` is in English, `README.ru.md` is its Russian version, `installer\readme_ru.txt`/`readme_en.txt` are the players' readmes: change both languages together
 
 ## Commands
 
