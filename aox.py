@@ -26,7 +26,7 @@ def msvc(args, sub=''):
     bat = os.path.join(vs, 'VC', 'Auxiliary', 'Build', 'vcvars32.bat')
     if not vs or not os.path.isfile(bat): sys.exit('Visual Studio with C++ tools not found')
     obj = os.path.join(BUILD, 'obj', sub); os.makedirs(obj, exist_ok=True)
-    if subprocess.run('call "%s" >nul 2>nul && cl /nologo /W3 /D_CRT_SECURE_NO_WARNINGS /DMOD_VERSION=%s %s' % (bat, MOD_VERSION, args), shell=True, cwd=obj).returncode: sys.exit('build failed')
+    if subprocess.run('call "%s" >nul 2>nul && cl /nologo /utf-8 /W3 /D_CRT_SECURE_NO_WARNINGS /DMOD_VERSION=%s %s' % (bat, MOD_VERSION, args), shell=True, cwd=obj).returncode: sys.exit('build failed')
 
 def exe():
     import mkexe
@@ -63,7 +63,7 @@ def test():
         r = subprocess.run([p], capture_output=True, text=True, errors='replace')
         return name, r.returncode, r.stdout + r.stderr
     def templates():
-        t = compile('eval_templates', 'eval_templates.cpp', '/O2 /MT', 'layout_template resolution monitor language early_setting cvars hook', 'user32.lib advapi32.lib')
+        t = compile('eval_templates', 'eval_templates.cpp', '/O2 /MT', 'layout_template labels resolution monitor language early_setting cvars hook', 'user32.lib advapi32.lib')
         test_templates.run(t, LAYOUTS); test_templates.run(t, LAYOUTS_EN)
         return 'templates', 0, ''
     with concurrent.futures.ThreadPoolExecutor(4) as pool:

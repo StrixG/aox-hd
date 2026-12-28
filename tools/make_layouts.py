@@ -1,6 +1,7 @@
 # Build resolution-independent GUI layout templates (build\xmlmod\layouts\, installed as xmlmod\layouts\).
 # Every coordinate that depends on the screen size is written as an expression in {...} (W, H = screen size,
 # + - * / (integer floor division), max, min; {f:...} = float with 6 decimals; {RES}, {SCALES}, {MONITORS}, {LANGUAGES} = lists for Options,
+# {T:...} = a label in the language of the game, src\labels.inc;
 # {ALL} = the template also applies at 1280x1024). aoxhook.dll evaluates them when the game opens the file.
 # How: the layouts are built for many sample resolutions with the transformations below, then every number
 # that differs between the samples is fitted as c + kx*(W-1280)/2 + ky*(H-1024)/2 and checked on all samples.
@@ -17,7 +18,7 @@ SAMPLES = [(1920, 1080), (2560, 1440), (3440, 1440), (3840, 2160), (1600, 1200),
            (3840, 1600), (5120, 2160), (7680, 2160)]
 CUR = [1280, 1024]                                              # resolution being built (for the size checks)
 SKIPINTRO = ('<CGuiObject Class="CGuiCheckBox" Name="ui_SkipIntro" ObjectRect="21 368 621 398">'
-             '<Property Name="Text">Пропускать вступительные ролики</Property>'
+             '<Property Name="Text">{T:Skip Intro Movies}</Property>'
              '<Property Name="Icon">Gui\\Controls\\check-right-on.gtex</Property>'
              '<Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e6c054</Property>'
              '<Property Name="Checked">yes</Property></CGuiObject>')
@@ -29,32 +30,32 @@ TALLER_PROPS = [('OptionsWindow', 'ClientRect', '7 6 838 546', '7 6 838 586'), (
                 ('GameTab', 'PickupRect', '0 0 821 418', '0 0 821 458')]
 # gfx_AntiAliasing combo (cvar registered by aoxhook.dll; item index = value) under Texture Detail on the Video tab
 ANTIALIAS = ('<CGuiObject Class="CGuiLabel" Name="AntiAliasingTag" ObjectRect="354 362 598 398"><Property Name="ClientRect">0 0 238 36</Property>'
-             '<Property Name="Text">Сглаживание:</Property><Property Name="Align">MidRight</Property><Property Name="Font">GameFontNormal</Property>'
+             '<Property Name="Text">{T:Anti-Aliasing:}</Property><Property Name="Align">MidRight</Property><Property Name="Font">GameFontNormal</Property>'
              '<Property Name="FontColor">e6c054</Property></CGuiObject>'
              '<CGuiObject Class="CGuiComboBox" Name="gfx_AntiAliasing" ObjectRect="610 362 788 398"><Property Name="Background">Gui\\Frame\\win_main_008.gtex</Property>'
              '<Property Name="TextureFrame">Gui\\Frame\\Win_tex_000.gtex</Property><Property Name="ClientRect">7 7 171 29</Property>'
-             '<Property Name="Items">Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x</Property><Property Name="FontColor">fefefe</Property>'
+             '<Property Name="Items">{T:Off}&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x</Property><Property Name="FontColor">fefefe</Property>'
              '<Property Name="HighlightedFontColor">fffffff</Property><Property Name="Font">GameFontNormal</Property></CGuiObject>')
 # gfx_Interpolation checkbox (cvar registered by aoxhook.dll) under Draw Portraits on the Video tab (VIDEO_ROWS moves that one row down)
 INTERPOLATION = ('<CGuiObject Class="CGuiCheckBox" Name="gfx_Interpolation" ObjectRect="13 259 363 287">'
-                 '<Property Name="Text">Плавное движение</Property>'
+                 '<Property Name="Text">{T:Smooth Motion}</Property>'
                  '<Property Name="Icon">Gui\\Controls\\check-right-on.gtex</Property>'
                  '<Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e6c054</Property>'
                  '<Property Name="Checked">yes</Property></CGuiObject>')
 # gfx_Borderless checkbox under it
 BORDERLESS = INTERPOLATION.replace('gfx_Interpolation', 'gfx_Borderless').replace('13 259 363 287', '13 299 363 327') \
-    .replace('Плавное движение', 'Окно без рамки').replace('<Property Name="Checked">yes</Property>', '')
+    .replace('{T:Smooth Motion}', '{T:Borderless Window}').replace('<Property Name="Checked">yes</Property>', '')
 # cam_MoveSway checkbox right under Camera Idle Move
 MOVESWAY = INTERPOLATION.replace('gfx_Interpolation', 'cam_MoveSway').replace('13 259 363 287', '13 139 363 167') \
-    .replace('Плавное движение', 'Качание камеры в движении')
+    .replace('{T:Smooth Motion}', '{T:Camera Sway When Moving}')
 # ui_Scale combo; {SCALES} = the steps possible at the current resolution (scaleList in src\resolution.cpp)
-SCALE = ANTIALIAS.replace('AntiAliasingTag', 'ScaleTag').replace('gfx_AntiAliasing', 'ui_Scale').replace('Сглаживание:', 'Масштаб интерфейса:') \
-    .replace('Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x', '{SCALES}').replace(' 362 ', ' 259 ').replace(' 398"', ' 295"')
+SCALE = ANTIALIAS.replace('AntiAliasingTag', 'ScaleTag').replace('gfx_AntiAliasing', 'ui_Scale').replace('{T:Anti-Aliasing:}', '{T:Interface Scale:}') \
+    .replace('{T:Off}&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x', '{SCALES}').replace(' 362 ', ' 259 ').replace(' 398"', ' 295"')
 # gfx_Monitor combo under Borderless Window; {MONITORS} = monitorList in src\monitor.cpp
-MONITOR = SCALE.replace('ScaleTag', 'MonitorTag').replace('ui_Scale', 'gfx_Monitor').replace('Масштаб интерфейса:', 'Монитор:').replace('{SCALES}', '{MONITORS}') \
+MONITOR = SCALE.replace('ScaleTag', 'MonitorTag').replace('ui_Scale', 'gfx_Monitor').replace('{T:Interface Scale:}', '{T:Monitor:}').replace('{SCALES}', '{MONITORS}') \
     .replace('354 259 598 295', '13 339 163 375').replace('610 259 788 295', '175 339 353 375').replace('0 0 238 36', '0 0 150 36')
 # ui_Language combo in the first row of the Game tab, right of the shortened Detailed Tooltips; {LANGUAGES} = languageList in src\language.cpp
-LANGUAGE = SCALE.replace('ScaleTag', 'LanguageTag').replace('ui_Scale', 'ui_Language').replace('Масштаб интерфейса:', 'Язык (нужен перезапуск):').replace('{SCALES}', 'По умолчанию{LANGUAGES}') \
+LANGUAGE = SCALE.replace('ScaleTag', 'LanguageTag').replace('ui_Scale', 'ui_Language').replace('{T:Interface Scale:}', '{T:Language (Restart Required):}').replace('{SCALES}', '{T:As Installed}{LANGUAGES}') \
     .replace('354 259 598 295', '284 9 598 45').replace('610 259 788 295', '610 9 788 45').replace('0 0 238 36', '0 0 308 36')
 TOOLTIP_ROW = ('Name="ui_DetailedTooltip" ObjectRect="21 9 621 39"', 'Name="ui_DetailedTooltip" ObjectRect="21 9 281 39"')
 GAME_WIDER = ('GameTab', 'ClientRect', '3 23 718 506', '3 23 803 506')      # it would cut the combo off
@@ -83,11 +84,23 @@ SCALE_SAMPLE = '&#10;'.join('%d%%' % p for p in (100, 125, 150, 175, 200, 250, 3
 MONITOR_SAMPLE = '&#10;'.join('%d: 3840x2160' % i for i in range(1, 10))
 LANGUAGE_SAMPLE = ''.join('&#10;' + s for s in 'English German French Spanish Italian Polish Czech Hungarian Russian'.split() + ['Chinese (Traditional)', 'Chinese (Simplified)'])
 LISTS = dict(LANGUAGES=LANGUAGE_SAMPLE, ALL='', RES=RES_SAMPLE, SCALES=SCALE_SAMPLE, MONITORS=MONITOR_SAMPLE)
+# labels of the mod's options: English text -> its translations, in the order of LABEL_IDS (kLabelIds in src\labels.cpp)
+LABEL_IDS = [0x407, 0x40c, 0xc0a, 0x410, 0x415, 0x405, 0x40e, 0x419, 0x404, 0x804]
+LABELS = {}
+for row in re.findall(r'^\{ (.*?) \} \},', open(os.path.join(ROOT, 'src', 'labels.inc'), encoding='utf-8').read(), re.M | re.S):
+    row = re.findall(r'"([^"]*)"', row); LABELS[row[0]] = row[1:]
+    assert len(row) == len(LABEL_IDS) + 1 and all(row) and not re.search('[&<{\\\\]', ''.join(row)), row
+def label(s, lang):                             # lang: a Windows id, None = the longest one, for the size checks
+    if lang is None: return max([s] + LABELS[s], key=lambda x: len(x.encode('utf-8')))
+    return LABELS[s][LABEL_IDS.index(lang)] if lang in LABEL_IDS else s
 def ev(e, W, H):
     if e.startswith('f:'): return '%.6f' % eval(e[2:], {'__builtins__': {}}, {'W': float(W), 'H': float(H), 'max': max, 'min': min})
     return str(eval(e.replace('/', '//'), {'__builtins__': {}}, {'W': W, 'H': H, 'max': max, 'min': min}))
-def expand(t, W, H):
-    return PH.sub(lambda m: LISTS[m.group(1)] if m.group(1) in LISTS else ev(m.group(1), W, H), t)
+def expand(t, W, H, lang=None):
+    def value(m):
+        e = m.group(1)
+        return LISTS[e] if e in LISTS else label(e[2:], lang) if e.startswith('T:') else ev(e, W, H)
+    return PH.sub(value, t)
 
 CENTER = '''Gui/MainMenu1280.xml Gui/SinglePlayerMenu1280.xml Gui/CampaignMenu1280.xml
 Gui/Campaign1StageMenu.xml Gui/Campaign2StageMenu.xml Gui/Campaign3StageMenu.xml Gui/CreditsMenu1280.xml
@@ -289,24 +302,13 @@ def make(OUT):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-# the game's own texts are English in every edition (translated through its dictionary), only the labels added here are not
-ENGLISH = [('Пропускать вступительные ролики', 'Skip Intro Movies'), ('Сглаживание:', 'Anti-Aliasing:'), ('Выкл', 'Off'), ('Масштаб интерфейса:', 'Interface Scale:'),
-           ('Плавное движение', 'Smooth Motion'), ('Окно без рамки', 'Borderless Window'),
-           ('Качание камеры в движении', 'Camera Sway When Moving'), ('Монитор:', 'Monitor:'),
-           ('Язык (нужен перезапуск):', 'Language (Restart Required):'), ('По умолчанию', 'As Installed')]
 def make_english(layouts, OUT):
-    # the templates that differ in the English game: Options.xml (labels) and those made from layouts/orig_en (its own files)
+    # the templates that differ in the English game: those made from layouts/orig_en (its own files)
     global ORIG
     ru = ORIG; tmp = tempfile.mkdtemp(prefix='aoxlayouts_en_')
     try:
         ORIG = os.path.join(tmp, 'orig'); shutil.copytree(ru, ORIG); shutil.copytree(ORIG_EN, ORIG, dirs_exist_ok=True)
         full = os.path.join(tmp, 'out'); make(full)
-        p = os.path.join(full, 'Gui', 'Options.xml'); t = open(p, encoding='utf-8', newline='').read()
-        for a, b in ENGLISH:
-            assert t.count(a) == 1 and len(b) <= len(a.encode('utf-8')), a         # not longer, so it still fits
-            t = t.replace(a, b)
-        assert t.isascii()
-        open(p, 'w', encoding='utf-8', newline='').write(t)
         if os.path.isdir(OUT): shutil.rmtree(OUT)
         for d, _, fs in os.walk(full):
             for f in fs:

@@ -61,6 +61,7 @@ src\                   aoxhook.dll, one module per feature
   render_fixes           engine bug fixes
   monitor                choice of the monitor
   language               choice of the language
+  labels, labels.inc     labels of the mod's options in all languages
   early_setting          settings the game needs before it reads its config (registry)
 tools\                 mkexe.py (exe patches), match_exe.py (address table), make_layouts.py + anchor_xml.py + center_xml.py,
                        dx.py (disassembler)
@@ -99,7 +100,7 @@ The steps `exe`, `dll`, `layouts` and `test` can be run separately, and commands
 `xmlmod\layouts\<path>` is a game file in which every coordinate that depends on the screen size is written as an expression in
 braces: `{W-12}`, `{(W-1280)/2}`, `{max(W,(H*1280+368)/736)}`. `W` and `H` are the screen size, `/` is integer division rounding
 down; `max`, `min` and unary minus are available. `{f:...}` is a fractional value with 6 decimals (Aspect), `{RES}`, `{SCALES}`, `{MONITORS}` and `{LANGUAGES}` are the
-resolution and scale lists for Options, and `{ALL}` at the start of a file applies the template at 1280x1024 too (otherwise only in wider
+resolution and scale lists for Options, `{T:...}` is a label of the mod in the language of the game (`src\labels.inc`), and `{ALL}` at the start of a file applies the template at 1280x1024 too (otherwise only in wider
 modes). The DLL evaluates a template when the game opens the file and writes the result into the game's buffer. The result cannot be
 longer than the original file; the generator checks this.
 
@@ -116,7 +117,7 @@ Options lists only the modes reported by the graphics adapter, because the game 
 monitor if you enable DSR/VSR in the driver). If a mode still fails to start, the previous one is restored. To add a permanent
 resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layouts do not need rebuilding.
 
-@@OPT@@## Options (Config.con of the profile)
+## Options (Config.con of the profile)
 
 - `ui_SkipIntro`: skip the intro movies (Options > Game)
 - `gfx_AntiAliasing`: 0/1/2/3 = off / MSAA 2x/4x/8x (Options > Video)
@@ -128,7 +129,7 @@ resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layou
 - `ui_Language`: language of the texts, item of the list in Options > Game > Language, 0 = as installed; works after a restart, kept in the
   registry too. The list shows the languages found in the game's archives: in the English version these are English, German, French, Spanish,
   Italian, Polish, Czech, Hungarian and Chinese. Voices change only if their archives are installed (`Data.de-DE.ork` and the like). The
-  mod's own labels are not translated
+  mod's own labels follow the language (`src\labels.inc`)
 - `cam_MoveSway`: the camera tilts while scrolling and zooming, as in the original game, 1 by default (Options > Video > Camera Sway When Moving)
 - `ui_Scale`: interface scale, 0..6 = 100/125/150/175/200/250/300% (Options > Video)
 

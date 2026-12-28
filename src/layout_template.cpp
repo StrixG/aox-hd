@@ -1,4 +1,5 @@
 #include "layout_template.h"
+#include "labels.h"
 #include "language.h"
 #include "monitor.h"
 #include "resolution.h"
@@ -10,6 +11,7 @@
 // xmlmod\layouts\<path> is the game file with every size-dependent number written as an expression in {...}
 // (built by tools\make_layouts.py; tests\test_templates.py compares both evaluators): W, H = screen size, integers, + - * / (floor division), unary -, ( ), max(a,b),
 // min(a,b); {f:...} = float arithmetic printed with 6 decimals; {RES}, {SCALES}, {MONITORS}, {LANGUAGES} = the lists for the Options combos;
+// {T:...} = a label of the mod in the language of the game, by its English text (labels.inc);
 // {ALL} (leading) = the template also applies at 1280x1024, otherwise only to wider modes. The result is written
 // into the game's own file buffer, so it must not be longer than the original file.
 static unsigned pathHash(const char* s) {
@@ -124,6 +126,7 @@ int evalTemplate(const Tpl* t, char* out, unsigned cap, int W, int H) {
         else if (strcmp(ex, "SCALES") == 0) k = scaleList(val, sizeof val);
         else if (strcmp(ex, "MONITORS") == 0) k = monitorList(val, sizeof val);
         else if (strcmp(ex, "LANGUAGES") == 0) k = languageList(val, sizeof val);
+        else if (ex[0] == 'T' && ex[1] == ':') { const char* s = label(ex + 2, textLanguage()); k = (int)strlen(s); if (k >= (int)sizeof val) return -1; memcpy(val, s, k); }
         else {
             EP p = { ex, (double)W, (double)H, false, false };
             if (ex[0] == 'f' && ex[1] == ':') { p.s += 2; p.fl = true; }

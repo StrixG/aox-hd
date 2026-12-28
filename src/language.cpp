@@ -48,6 +48,14 @@ int languageList(char* out, int cap) {
     }
     return n;
 }
+int gTextLanguage;
+int textLanguage() {
+    const Language* l = gTextLanguage ? 0 : *(const Language**)at(0xac97e0);
+    if (!l) return gTextLanguage;
+    if (strcmp(gameId(), "ru14") == 0 || !search()) return l->id;
+    for (int i = 0; i < gFoundN; i++) if (gFound[i] == l) return l->id;
+    return 0x409;                                                                          // no such texts: the game shows English, and its fonts may lack the letters
+}
 void languageTick() {
     if (!cvarsReady() || !search()) return;
     int i = (int)(cvarValue(&gLanguage) + 0.5f);

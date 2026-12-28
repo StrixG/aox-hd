@@ -1,5 +1,6 @@
-// eval_templates <layouts folder> <out folder> <WxH>...   reads template paths from stdin, writes <out>\<WxH>\<n>.txt
+// eval_templates <layouts folder> <out folder> <WxH@language id>...   reads template paths from stdin, writes <out>\<WxH@id>\<n>.txt
 // and <out>\res.txt, scales.txt, monitors.txt (the {RES}, {SCALES} and {MONITORS} lists; {LANGUAGES} is empty without the game). Driven by test_templates.py.
+#include "../src/language.h"
 #include "../src/layout_template.h"
 #include "../src/monitor.h"
 #include "../src/resolution.h"
@@ -26,7 +27,7 @@ int main(int argc, char** argv) {
         Tpl* t = getTemplate(rel);
         if (!t) { printf("no template: %s\n", rel); return 1; }
         for (int i = 3; i < argc; i++) {
-            int W, H; if (sscanf(argv[i], "%dx%d", &W, &H) != 2) return 2;
+            int W, H; if (sscanf(argv[i], "%dx%d@%x", &W, &H, &gTextLanguage) != 3) return 2;
             int n = evalTemplate(t, buf, sizeof buf, W, H);
             if (n < 0) { printf("eval failed: %s %s\n", rel, argv[i]); return 1; }
             sprintf(p, "%s\\%s\\%d.txt", argv[2], argv[i], k);
