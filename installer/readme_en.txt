@@ -20,6 +20,8 @@ What it adds:
     (Options > Video > Smooth Motion, on by default).
   • Smooth camera flights in cutscenes; camera speed no longer depends
     on FPS.
+  • The camera sway when scrolling and zooming can be turned off:
+    Options > Video > Camera Sway When Moving.
   • Fixed flickering of buildings whose construction has not started yet.
   • Intro movies can be skipped: Options > Game > Skip Intro Movies.
   • The mouse wheel scrolls menu lists and zooms the camera in a match.

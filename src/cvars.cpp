@@ -2,10 +2,10 @@
 #include "hook.h"
 #include <string.h>
 
-CvarHandle gInterp, gAA, gBorderless, gScale;
+CvarHandle gInterp, gAA, gBorderless, gScale, gMoveSway;
 static CvarHandle gSkipIntro;                          // ui_SkipIntro: startup logos / intro movies on and off
 static const char kSkipIntro[] = "ui_SkipIntro", kInterp[] = "gfx_Interpolation", kAA[] = "gfx_AntiAliasing",
-                  kBorderless[] = "gfx_Borderless", kScaleName[] = "ui_Scale";
+                  kBorderless[] = "gfx_Borderless", kScaleName[] = "ui_Scale", kMoveSway[] = "cam_MoveSway";
 static volatile bool gReady;
 struct StrRef { const char* p; int n; };
 typedef void (__fastcall *PFNCTOR)(void* self, void* edx);                                   // 0x43f540 thiscall
@@ -29,6 +29,7 @@ static void __cdecl RegisterUiCvars() {
     regInt(&gAA, kAA, 0);
     regBool(&gBorderless, kBorderless, false);
     regInt(&gScale, kScaleName, 0);
+    regBool(&gMoveSway, kMoveSway, true);
     gReady = true;
 }
 bool cvarsReady() { return gReady; }
@@ -60,4 +61,7 @@ void installCvars() {
     patchBytes(at(0xa70b48), &oldName4, &newName4, 4);
     const char* oldName5 = (const char*)at(0x9b3b9c); const char* newName5 = kScaleName;
     patchBytes(at(0xa70b80), &oldName5, &newName5, 4);
+    // gfx_Shadow (no such cvar, its checkbox is hidden) -> cam_MoveSway (checkbox on the Video tab)
+    const char* oldName6 = *(const char**)at(0xa70b74); const char* newName6 = kMoveSway;
+    if (oldName6 && !IsBadReadPtr(oldName6, 11) && strcmp(oldName6, "gfx_Shadow") == 0) patchBytes(at(0xa70b74), &oldName6, &newName6, 4);
 }

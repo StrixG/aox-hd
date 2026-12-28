@@ -45,6 +45,7 @@ src\                   aoxhook.dll, one module per feature
   interp_*               interpolation: track = clock and history, mesh = models, ground = selection rings and HP bars
   frame_rate, camera_math, game_clock   independence from FPS: camera, score screen, game clock
   camera_flight          smooth scripted camera flights
+  camera_sway            option to turn off the camera sway when scrolling and zooming
   gui_scale              interface scale at the D3D level
   font_hires, glyph_cell sharp text under the scale: glyphs are rasterized larger into a second texture
   display                borderless window, mouse coordinate conversion
@@ -114,6 +115,7 @@ resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layou
 - `gfx_AntiAliasing`: 0/1/2/3 = off / MSAA 2x/4x/8x (Options > Video)
 - `gfx_Interpolation`: smooth motion between server ticks (30 Hz), 1 by default (Options > Video > Smooth Motion)
 - `gfx_Borderless`: borderless window (Options > Video), 0 by default; the gamma setting has no effect in it
+- `cam_MoveSway`: the camera tilts while scrolling and zooming, as in the original game, 1 by default (Options > Video > Camera Sway When Moving)
 - `ui_Scale`: interface scale, 0..6 = 100/125/150/175/200/250/300% (Options > Video)
 
 The scale is limited by the resolution, because the layouts need at least 1280x1024 logical pixels: 141% at 2560x1440,

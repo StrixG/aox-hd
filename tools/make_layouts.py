@@ -35,20 +35,24 @@ ANTIALIAS = ('<CGuiObject Class="CGuiLabel" Name="AntiAliasingTag" ObjectRect="3
              '<Property Name="TextureFrame">Gui\\Frame\\Win_tex_000.gtex</Property><Property Name="ClientRect">7 7 171 29</Property>'
              '<Property Name="Items">Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x</Property><Property Name="FontColor">fefefe</Property>'
              '<Property Name="HighlightedFontColor">fffffff</Property><Property Name="Font">GameFontNormal</Property></CGuiObject>')
-# gfx_Interpolation checkbox (cvar registered by aoxhook.dll) in the free row under Draw Portraits on the Video tab
-INTERPOLATION = ('<CGuiObject Class="CGuiCheckBox" Name="gfx_Interpolation" ObjectRect="13 219 363 247">'
+# gfx_Interpolation checkbox (cvar registered by aoxhook.dll) under Draw Portraits on the Video tab (VIDEO_ROWS moves that one row down)
+INTERPOLATION = ('<CGuiObject Class="CGuiCheckBox" Name="gfx_Interpolation" ObjectRect="13 259 363 287">'
                  '<Property Name="Text">Плавное движение</Property>'
                  '<Property Name="Icon">Gui\\Controls\\check-right-on.gtex</Property>'
                  '<Property Name="Font">GameFontNormal</Property><Property Name="FontColor">e6c054</Property>'
                  '<Property Name="Checked">yes</Property></CGuiObject>')
 # gfx_Borderless checkbox under it
-BORDERLESS = INTERPOLATION.replace('gfx_Interpolation', 'gfx_Borderless').replace('13 219 363 247', '13 259 363 287') \
+BORDERLESS = INTERPOLATION.replace('gfx_Interpolation', 'gfx_Borderless').replace('13 259 363 287', '13 299 363 327') \
     .replace('Плавное движение', 'Окно без рамки').replace('<Property Name="Checked">yes</Property>', '')
+# cam_MoveSway checkbox right under Camera Idle Move
+MOVESWAY = INTERPOLATION.replace('gfx_Interpolation', 'cam_MoveSway').replace('13 259 363 287', '13 139 363 167') \
+    .replace('Плавное движение', 'Качание камеры в движении')
 # ui_Scale combo; {SCALES} = the steps possible at the current resolution (scaleList in src\resolution.cpp)
 SCALE = ANTIALIAS.replace('AntiAliasingTag', 'ScaleTag').replace('gfx_AntiAliasing', 'ui_Scale').replace('Сглаживание:', 'Масштаб интерфейса:') \
     .replace('Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x', '{SCALES}').replace(' 362 ', ' 259 ').replace(' 398"', ' 295"')
-# right column of the Video tab: a row every 50 px instead of 60, so that the scale fits between resolution and textures
-VIDEO_ROWS = [('gfx_AnimationQuality', '610 59 786 95', 59), ('Animation_Quality', '354 60 598 96', 60), ('gfx_ShadowLevel', '610 119 786 155', 109),
+# left column of the Video tab: two rows go down to make room for cam_MoveSway; right column: a row every 50 px instead of 60, so that the scale fits between resolution and textures
+VIDEO_ROWS = [('gfx_DrawAirEntityGroundPos', '13 139 363 167', 179), ('ui_UnitPortraitOn', '13 179 363 207', 219),
+              ('gfx_AnimationQuality', '610 59 786 95', 59), ('Animation_Quality', '354 60 598 96', 60), ('gfx_ShadowLevel', '610 119 786 155', 109),
               ('Label4', '354 120 598 156', 110), ('gfx_FogShaderDetail', '610 179 786 215', 159), ('Label3', '354 180 598 216', 160),
               ('ui_Resolution', '610 239 788 275', 209), ('Resolution:', '354 240 598 276', 210), ('TextureDetailTag', '354 302 598 338', 310),
               ('gfx_TextureDetail', '610 302 788 338', 309), ('AntiAliasingTag', '354 362 598 398', 360), ('gfx_AntiAliasing', '610 362 788 398', 359)]
@@ -184,7 +188,7 @@ def options(dst, W):
     t = t[:i] + SKIPINTRO + t[i:]
     i = t.find('Name="gfx_TextureDetail"'); assert i > 0
     i = t.find('</CGuiObject>', i) + len('</CGuiObject>')
-    t = t[:i] + ANTIALIAS + SCALE + INTERPOLATION + BORDERLESS + t[i:]
+    t = t[:i] + ANTIALIAS + SCALE + INTERPOLATION + BORDERLESS + MOVESWAY + t[i:]
     for name, old, y in VIDEO_ROWS:
         x1, y1, x2, y2 = map(int, old.split())
         t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (re.escape(name), old), lambda m: m.group(1) + '%d %d %d %d"' % (x1, y, x2, y + y2 - y1), t)
@@ -275,7 +279,8 @@ def make(OUT):
 
 # the game's own texts are English in every edition (translated through its dictionary), only the labels added here are not
 ENGLISH = [('Пропускать вступительные ролики', 'Skip Intro Movies'), ('Сглаживание:', 'Anti-Aliasing:'), ('Выкл', 'Off'), ('Масштаб интерфейса:', 'Interface Scale:'),
-           ('Плавное движение', 'Smooth Motion'), ('Окно без рамки', 'Borderless Window')]
+           ('Плавное движение', 'Smooth Motion'), ('Окно без рамки', 'Borderless Window'),
+           ('Качание камеры в движении', 'Camera Sway When Moving')]
 def make_english(layouts, OUT):
     # the templates that differ in the English game: Options.xml (labels) and those made from layouts/orig_en (its own files)
     global ORIG

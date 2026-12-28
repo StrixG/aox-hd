@@ -1,6 +1,7 @@
 // aoxhook.dll - Armies of Exigo HD. Loaded in place of libxml2.dll, patches the game in memory before it starts.
 // Each feature is a module with an install function; all patches check the original bytes first.
 #include <windows.h>
+#include "camera_sway.h"
 #include "crash_dump.h"
 #include "cvars.h"
 #include "display.h"
@@ -30,6 +31,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     installInterpolation();
     installFrameHook();
     installFrameRateFixes();
+    installCameraSway();
     installRenderFixes();
     installOptionsCentering();
     installVersionLabel();
