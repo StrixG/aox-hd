@@ -2,7 +2,7 @@
 import hashlib, os, sys, winreg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, 'build')
-MOD_VERSION = '1.3'                                              # bump when shipping: menu label, installer, crash dumps
+MOD_VERSION = '1.4'                                              # bump when shipping: menu label, installer, crash dumps
 VERSION_LABEL = '1.4.%s HD' % MOD_VERSION                        # same text as in src\version.h; at most 23 characters
 # Supported Exigo.exe builds. The sources use the addresses of the first one, src\addresses_<id>.inc (made by match_exe.py) gives those of
 # the others. All of them are needed for a build: the exe is taken from the game folder or from archive\exe\Exigo_<id>.exe.

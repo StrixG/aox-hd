@@ -15,6 +15,7 @@
 #include "options_window.h"
 #include "render_fixes.h"
 #include "resolution.h"
+#include "texture_pack.h"
 #include "version_label.h"
 #include "vfs.h"
 #include "window.h"
@@ -35,6 +36,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     installRenderFixes();
     installOptionsCentering();
     installVersionLabel();
+    installTexturePack();
     installMsaa();
     startVfsPoller();
     startWindowHook();

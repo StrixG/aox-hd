@@ -16,6 +16,7 @@ Features:
 - MSAA anti-aliasing and skipping of the intro movies, both in Options;
 - the mouse wheel scrolls lists and zooms the camera, Alt+F4 closes the game after a confirmation;
 - up to 4 GB of memory instead of 2, and a crash dump you can send to the author;
+- replacing the game's textures with your own, of any size, from the folder `xmlmod\textures`;
 - engine bug fixes: flickering transparent objects, shadows of buildings not yet started.
 
 ## Installing and playing
@@ -53,6 +54,8 @@ src\                   aoxhook.dll, one module per feature
   wheel, close_confirm   mouse wheel; Alt+F4 with a confirmation
   options_window, msaa   centred Options window; D3D device parameters and anti-aliasing
   crash_dump             crash dumps in Documents\Armies of Exigo\Crash
+  texture_pack           replacement textures from xmlmod\textures
+  texture_dump           saving of the originals: search for names in the archives, GTEX -> DDS
   version_label          the "1.4.<mod version> HD" label in the corner of the menu
   render_fixes           engine bug fixes
 tools\                 mkexe.py (exe patches), match_exe.py (address table), make_layouts.py + anchor_xml.py + center_xml.py,
@@ -109,7 +112,7 @@ Options lists only the modes reported by the graphics adapter, because the game 
 monitor if you enable DSR/VSR in the driver). If a mode still fails to start, the previous one is restored. To add a permanent
 resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layouts do not need rebuilding.
 
-## Options (Config.con of the profile)
+@@OPT@@## Options (Config.con of the profile)
 
 - `ui_SkipIntro`: skip the intro movies (Options > Game)
 - `gfx_AntiAliasing`: 0/1/2/3 = off / MSAA 2x/4x/8x (Options > Video)
@@ -120,6 +123,25 @@ resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layou
 
 The scale is limited by the resolution, because the layouts need at least 1280x1024 logical pixels: 141% at 2560x1440,
 211% at 3840x2160, 105% at 1920x1080. A scale changed during a match applies after returning to the menus.
+
+## Replacing textures
+
+The file `xmlmod\textures\<path of the texture>.dds` (or `.png`, `.tga`, `.bmp`) in the game folder is drawn in place of that texture. The game's
+archives are not changed: delete the file to get the original back.
+
+1. Create the folder `xmlmod\textures_dump` and start the game. In about a minute in the main menu the mod finds and saves the game's textures
+   there, about 7200 files, 260 MB. When it has finished, the file `done.txt` appears. Textures it did not find are saved when the game loads them.
+2. Edit a texture and put it into `xmlmod\textures` under the same path: `textures_dump\summer\x.dds` -> `textures\summer\x.dds` (or `x.png`).
+3. Restart the game. When the originals are no longer needed, delete `textures_dump`.
+
+- Any size, but the sides should be powers of two, otherwise the picture is stretched to them. Keep the proportions and the layout of the original.
+- DDS (DXT1, DXT5) with mip levels is best: it loads faster and takes less memory. The mod makes missing levels itself.
+- Both folders are looked for when the game starts. A file that cannot be read is named in `aoxhook.log`, and the original stays.
+- The mod uses the interface textures of `gui\1280`; those of `gui\800` and `gui\1024` belong to smaller resolutions.
+- The minimap and the icons inside text are made from the original textures.
+
+The archives keep only hashes of the file names, so the mod collects names from the exe, the models and the data files and tries them in every
+folder. This finds about 85% of all files.
 
 ## Troubleshooting
 

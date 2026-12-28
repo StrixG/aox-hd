@@ -27,6 +27,10 @@ What it adds:
   • The mouse wheel scrolls menu lists and zooms the camera in a match.
   • The options window opens in the centre of the screen.
   • Alt+F4 closes the game (after a confirmation).
+  • The game's textures can be replaced with your own: put .dds, .png or
+    .tga files into xmlmod\textures. To get the originals, create the folder
+    xmlmod\textures_dump and wait about a minute in the main menu, until
+    done.txt appears in it. Keep the same paths in xmlmod\textures.
   • The game can use up to 4 GB of memory instead of 2.
   • After a crash, a report (.dmp file) is saved to
     Documents\Armies of Exigo\Crash. Please send it to the mod's author.
