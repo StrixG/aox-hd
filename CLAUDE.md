@@ -4,7 +4,8 @@ Sources of "Armies of Exigo HD", a hi-res mod for **Armies of Exigo** 1.4: a pat
 (`src\`) in place of libxml2, plus GUI layout templates (`tools\make_layouts.py`).
 
 Read before working on a part:
-- `README.md`: source tree with one line per module, template syntax, resolutions, cvars, troubleshooting (log, dumps), building.
+- `docs\development.md`: source tree with one line per module, template syntax, resolutions, log and dumps, building. `README.md` is for
+  players: features, settings with their cvars, replacing textures.
 - the comments at the top of the `src\` module: what it hooks, how the engine behaves there, why it is done this way. They are the only
   copy of that knowledge, so new findings about the engine go there, not here.
 
@@ -44,8 +45,8 @@ python tools\match_exe.py en14 [va]  # rewrite the en14 address table / look up 
   Git Bash gives wrong answers.
 - One module per feature with an `install*()` function called from `dllmain.cpp`, where the order matters. New `.cpp` files are picked up
   automatically. Addresses used by several modules go to `game.h`, others stay next to their code.
-- Change both languages together: `README.md` / `README.ru.md`, `installer\readme_en.txt` / `readme_ru.txt`, release notes. Labels of new
-  options: `{T:<English>}` in `make_layouts.py` and a row with all languages in `src\labels.inc` (UTF-8).
+- Change both languages together: `README.md` / `README.ru.md`, `docs\development.md` / `development.ru.md`,
+  `installer\readme_en.txt` / `readme_ru.txt`, release notes. Labels of new options: `{T:<English>}` in `make_layouts.py` and a row with all languages in `src\labels.inc` (UTF-8).
 - When shipping, bump `MOD_VERSION` (`tools\paths.py`) and copy `build\aoxhook.pdb` to `build\installer\aoxhook_<version>.pdb` by hand: the next
   build overwrites it, and crash dumps of that release cannot be read without it.
 - Write commit messages in English. Talk to the user in Russian.
