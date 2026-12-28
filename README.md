@@ -12,6 +12,7 @@ Features:
 - smooth motion between game ticks (30 Hz) on high refresh rate monitors;
 - interface scale (up to 300%, as far as the resolution allows): text stays sharp and 3D is rendered at full resolution;
 - borderless window instead of fullscreen; in both modes the cursor stays off the second monitor;
+- choice of the monitor and of the language of the texts in Options;
 - the camera and the score screen run at the same speed at any FPS, and camera flights in cutscenes are smooth;
 - MSAA anti-aliasing and skipping of the intro movies, both in Options;
 - the mouse wheel scrolls lists and zooms the camera, Alt+F4 closes the game after a confirmation;
@@ -24,7 +25,7 @@ Features:
 1. Run `ArmiesOfExigo_HD_Setup_<version>.exe` from the [latest release](https://github.com/StrixG/aox-hd/releases/latest). It finds the game
    folder and makes `ExigoHD.exe` from your own `Exigo.exe`. If your version of `Exigo.exe` is not supported, nothing is installed.
 2. Play using the "Armies of Exigo HD" shortcut (`ExigoHD.exe`). The bottom left corner of the menu should say `1.4.<mod version> HD`.
-3. Resolution, interface scale, borderless window, anti-aliasing and smooth motion are in Options > Video;
+3. Resolution, interface scale, monitor, borderless window, anti-aliasing and smooth motion are in Options > Video;
    skipping the intro movies is in Options > Game.
 
 The mod does not change the game's own files: it adds `ExigoHD.exe`, `aoxhook.dll`, `xmlmod\layouts\` and its readme.
@@ -58,6 +59,9 @@ src\                   aoxhook.dll, one module per feature
   texture_dump           saving of the originals: search for names in the archives, GTEX -> DDS
   version_label          the "1.4.<mod version> HD" label in the corner of the menu
   render_fixes           engine bug fixes
+  monitor                choice of the monitor
+  language               choice of the language
+  early_setting          settings the game needs before it reads its config (registry)
 tools\                 mkexe.py (exe patches), match_exe.py (address table), make_layouts.py + anchor_xml.py + center_xml.py,
                        dx.py (disassembler)
 layouts\               original GUI files of the game and files of the older widescreen mod v1 (input of make_layouts.py)
@@ -94,7 +98,7 @@ The steps `exe`, `dll`, `layouts` and `test` can be run separately, and commands
 
 `xmlmod\layouts\<path>` is a game file in which every coordinate that depends on the screen size is written as an expression in
 braces: `{W-12}`, `{(W-1280)/2}`, `{max(W,(H*1280+368)/736)}`. `W` and `H` are the screen size, `/` is integer division rounding
-down; `max`, `min` and unary minus are available. `{f:...}` is a fractional value with 6 decimals (Aspect), `{RES}` and `{SCALES}` are the
+down; `max`, `min` and unary minus are available. `{f:...}` is a fractional value with 6 decimals (Aspect), `{RES}`, `{SCALES}`, `{MONITORS}` and `{LANGUAGES}` are the
 resolution and scale lists for Options, and `{ALL}` at the start of a file applies the template at 1280x1024 too (otherwise only in wider
 modes). The DLL evaluates a template when the game opens the file and writes the result into the game's buffer. The result cannot be
 longer than the original file; the generator checks this.
@@ -107,7 +111,7 @@ Non-linear values (loading screen cover, Aspect) are written as expressions dire
 
 The `gRes` table in `src\resolution.cpp` holds width×height pairs from 1280x1024 to 7680x4320, including 21:9 and 32:9.
 The game only knows the width, but the `ui_Resolution` cvar holds the full text of the item (`"2560x1080"`), which tells modes of
-the same width apart. The native resolution of the primary monitor is added automatically if it is between 1280x1024 and 8192x8192.
+the same width apart. The native resolutions of the monitors are added automatically if they are between 1280x1024 and 8192x8192.
 Options lists only the modes reported by the graphics adapter, because the game refuses the others (4K appears on a lower-resolution
 monitor if you enable DSR/VSR in the driver). If a mode still fails to start, the previous one is restored. To add a permanent
 resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layouts do not need rebuilding.
@@ -118,6 +122,13 @@ resolution, put it in `gRes` (in ascending order) and rebuild the DLL; the layou
 - `gfx_AntiAliasing`: 0/1/2/3 = off / MSAA 2x/4x/8x (Options > Video)
 - `gfx_Interpolation`: smooth motion between server ticks (30 Hz), 1 by default (Options > Video > Smooth Motion)
 - `gfx_Borderless`: borderless window (Options > Video), 0 by default; the gamma setting has no effect in it
+- `gfx_Monitor`: number of the monitor, 0 = primary (Options > Video > Monitor). A borderless window moves at once, exclusive full screen
+  after a restart: the game creates its device before it reads the config, so the choice is also kept in the registry
+  (`HKCU\Software\Armies of Exigo HD`). If the monitor is missing, the game starts on the primary one
+- `ui_Language`: language of the texts, item of the list in Options > Game > Language, 0 = as installed; works after a restart, kept in the
+  registry too. The list shows the languages found in the game's archives: in the English version these are English, German, French, Spanish,
+  Italian, Polish, Czech, Hungarian and Chinese. Voices change only if their archives are installed (`Data.de-DE.ork` and the like). The
+  mod's own labels are not translated
 - `cam_MoveSway`: the camera tilts while scrolling and zooming, as in the original game, 1 by default (Options > Video > Camera Sway When Moving)
 - `ui_Scale`: interface scale, 0..6 = 100/125/150/175/200/250/300% (Options > Video)
 

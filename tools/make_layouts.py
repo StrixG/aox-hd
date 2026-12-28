@@ -1,6 +1,6 @@
 # Build resolution-independent GUI layout templates (build\xmlmod\layouts\, installed as xmlmod\layouts\).
 # Every coordinate that depends on the screen size is written as an expression in {...} (W, H = screen size,
-# + - * / (integer floor division), max, min; {f:...} = float with 6 decimals; {RES}, {SCALES} = lists for Options,
+# + - * / (integer floor division), max, min; {f:...} = float with 6 decimals; {RES}, {SCALES}, {MONITORS}, {LANGUAGES} = lists for Options,
 # {ALL} = the template also applies at 1280x1024). aoxhook.dll evaluates them when the game opens the file.
 # How: the layouts are built for many sample resolutions with the transformations below, then every number
 # that differs between the samples is fitted as c + kx*(W-1280)/2 + ky*(H-1024)/2 and checked on all samples.
@@ -50,6 +50,14 @@ MOVESWAY = INTERPOLATION.replace('gfx_Interpolation', 'cam_MoveSway').replace('1
 # ui_Scale combo; {SCALES} = the steps possible at the current resolution (scaleList in src\resolution.cpp)
 SCALE = ANTIALIAS.replace('AntiAliasingTag', 'ScaleTag').replace('gfx_AntiAliasing', 'ui_Scale').replace('Сглаживание:', 'Масштаб интерфейса:') \
     .replace('Выкл&#10;MSAA 2x&#10;MSAA 4x&#10;MSAA 8x', '{SCALES}').replace(' 362 ', ' 259 ').replace(' 398"', ' 295"')
+# gfx_Monitor combo under Borderless Window; {MONITORS} = monitorList in src\monitor.cpp
+MONITOR = SCALE.replace('ScaleTag', 'MonitorTag').replace('ui_Scale', 'gfx_Monitor').replace('Масштаб интерфейса:', 'Монитор:').replace('{SCALES}', '{MONITORS}') \
+    .replace('354 259 598 295', '13 339 163 375').replace('610 259 788 295', '175 339 353 375').replace('0 0 238 36', '0 0 150 36')
+# ui_Language combo in the first row of the Game tab, right of the shortened Detailed Tooltips; {LANGUAGES} = languageList in src\language.cpp
+LANGUAGE = SCALE.replace('ScaleTag', 'LanguageTag').replace('ui_Scale', 'ui_Language').replace('Масштаб интерфейса:', 'Язык (нужен перезапуск):').replace('{SCALES}', 'По умолчанию{LANGUAGES}') \
+    .replace('354 259 598 295', '284 9 598 45').replace('610 259 788 295', '610 9 788 45').replace('0 0 238 36', '0 0 308 36')
+TOOLTIP_ROW = ('Name="ui_DetailedTooltip" ObjectRect="21 9 621 39"', 'Name="ui_DetailedTooltip" ObjectRect="21 9 281 39"')
+GAME_WIDER = ('GameTab', 'ClientRect', '3 23 718 506', '3 23 803 506')      # it would cut the combo off
 # left column of the Video tab: two rows go down to make room for cam_MoveSway; right column: a row every 50 px instead of 60, so that the scale fits between resolution and textures
 VIDEO_ROWS = [('gfx_DrawAirEntityGroundPos', '13 139 363 167', 179), ('ui_UnitPortraitOn', '13 179 363 207', 219),
               ('gfx_AnimationQuality', '610 59 786 95', 59), ('Animation_Quality', '354 60 598 96', 60), ('gfx_ShadowLevel', '610 119 786 155', 109),
@@ -72,11 +80,14 @@ PH = re.compile(r'\{([^{}]*)\}')
 RES_SAMPLE = '&#10;'.join('''1280x1024 1600x1200 1680x1050 1920x1080 1920x1200 1920x1440 2048x1152 2560x1080 2560x1440 2560x1600 2880x1800
 3200x1800 3440x1440 3840x1080 3840x1600 3840x2160 5120x1440 5120x2160 5120x2880 7680x2160 7680x4320 8192x4608'''.split())
 SCALE_SAMPLE = '&#10;'.join('%d%%' % p for p in (100, 125, 150, 175, 200, 250, 300))      # the longest list
+MONITOR_SAMPLE = '&#10;'.join('%d: 3840x2160' % i for i in range(1, 10))
+LANGUAGE_SAMPLE = ''.join('&#10;' + s for s in 'English German French Spanish Italian Polish Czech Hungarian Russian'.split() + ['Chinese (Traditional)', 'Chinese (Simplified)'])
+LISTS = dict(LANGUAGES=LANGUAGE_SAMPLE, ALL='', RES=RES_SAMPLE, SCALES=SCALE_SAMPLE, MONITORS=MONITOR_SAMPLE)
 def ev(e, W, H):
     if e.startswith('f:'): return '%.6f' % eval(e[2:], {'__builtins__': {}}, {'W': float(W), 'H': float(H), 'max': max, 'min': min})
     return str(eval(e.replace('/', '//'), {'__builtins__': {}}, {'W': W, 'H': H, 'max': max, 'min': min}))
 def expand(t, W, H):
-    return PH.sub(lambda m: '' if m.group(1) == 'ALL' else RES_SAMPLE if m.group(1) == 'RES' else SCALE_SAMPLE if m.group(1) == 'SCALES' else ev(m.group(1), W, H), t)
+    return PH.sub(lambda m: LISTS[m.group(1)] if m.group(1) in LISTS else ev(m.group(1), W, H), t)
 
 CENTER = '''Gui/MainMenu1280.xml Gui/SinglePlayerMenu1280.xml Gui/CampaignMenu1280.xml
 Gui/Campaign1StageMenu.xml Gui/Campaign2StageMenu.xml Gui/Campaign3StageMenu.xml Gui/CreditsMenu1280.xml
@@ -185,10 +196,11 @@ def options(dst, W):
     # ui_SkipIntro checkbox (cvar registered by aoxhook.dll) under the scroll-speed slider on the Game tab
     i = t.find('Name="Define mouse Scrollspeed"'); assert i > 0
     i = t.find('</CGuiObject>', i) + len('</CGuiObject>')
-    t = t[:i] + SKIPINTRO + t[i:]
+    t = t[:i] + SKIPINTRO + LANGUAGE + t[i:]
+    assert t.count(TOOLTIP_ROW[0]) == 1; t = t.replace(*TOOLTIP_ROW)
     i = t.find('Name="gfx_TextureDetail"'); assert i > 0
     i = t.find('</CGuiObject>', i) + len('</CGuiObject>')
-    t = t[:i] + ANTIALIAS + SCALE + INTERPOLATION + BORDERLESS + MOVESWAY + t[i:]
+    t = t[:i] + ANTIALIAS + SCALE + INTERPOLATION + BORDERLESS + MOVESWAY + MONITOR + t[i:]
     for name, old, y in VIDEO_ROWS:
         x1, y1, x2, y2 = map(int, old.split())
         t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (re.escape(name), old), lambda m: m.group(1) + '%d %d %d %d"' % (x1, y, x2, y + y2 - y1), t)
@@ -197,7 +209,7 @@ def options(dst, W):
     for name, old, new in TALLER + [VIDEO_TALLER]:
         t, n = re.subn(r'(Name="%s" ObjectRect=")%s"' % (name, old), lambda m: m.group(1) + new + '"', t, count=1)
         assert n == 1, name
-    for name, prop, old, new in TALLER_PROPS + VIDEO_TALLER_PROPS:
+    for name, prop, old, new in TALLER_PROPS + VIDEO_TALLER_PROPS + [GAME_WIDER]:
         i = t.find('Name="%s"' % name); assert i > 0, name
         j = t.find('<Property Name="%s">%s<' % (prop, old), i); assert 0 < j < t.find('<CGuiObject', i + 1), (name, prop)
         j += len('<Property Name="%s">' % prop)
@@ -280,7 +292,8 @@ def make(OUT):
 # the game's own texts are English in every edition (translated through its dictionary), only the labels added here are not
 ENGLISH = [('Пропускать вступительные ролики', 'Skip Intro Movies'), ('Сглаживание:', 'Anti-Aliasing:'), ('Выкл', 'Off'), ('Масштаб интерфейса:', 'Interface Scale:'),
            ('Плавное движение', 'Smooth Motion'), ('Окно без рамки', 'Borderless Window'),
-           ('Качание камеры в движении', 'Camera Sway When Moving')]
+           ('Качание камеры в движении', 'Camera Sway When Moving'), ('Монитор:', 'Monitor:'),
+           ('Язык (нужен перезапуск):', 'Language (Restart Required):'), ('По умолчанию', 'As Installed')]
 def make_english(layouts, OUT):
     # the templates that differ in the English game: Options.xml (labels) and those made from layouts/orig_en (its own files)
     global ORIG

@@ -7,8 +7,9 @@ import capstone, pefile
 from paths import BUILD, GAMES, ROOT, game_exe
 B = 0x400000
 # not found automatically: functions whose twins look the same or that are called only through tables, checked by hand
-FUNCS = dict(en14={0x43f540: 0x44f450, 0x52f2c0: 0x53f480, 0x564460: 0x59a3b0, 0x78ab90: 0x7bded0})
-DATA = dict(en14=[(0xa70b20, 0xa70bc0, 0xadbed8)])              # cvar names of the Options window: from, to, new place of the start
+FUNCS = dict(en14={0x43f540: 0x44f450, 0x52f2c0: 0x53f480, 0x564460: 0x59a3b0, 0x78ab90: 0x7bded0, 0x493750: 0x4a3460})
+# from, to, new place of the start: cvar names of the Options window; the loop of its 0x488eb0, which is not seen as a function
+DATA = dict(en14=[(0xa70b20, 0xa70bc0, 0xadbed8), (0x488ecb, 0x488f4f, 0x498bdb)])
 ADDR = re.compile(r'0x[0-9a-f]{6,8}')
 
 class Exe:

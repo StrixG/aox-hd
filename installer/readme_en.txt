@@ -16,6 +16,10 @@ What it adds:
   • Borderless window: Options > Video > Borderless Window. Fast Alt+Tab.
     The game's gamma setting has no effect in this mode. The cursor does
     not slip onto a second monitor.
+  • The monitor can be chosen: Options > Video > Monitor. Without the borderless
+    window it takes effect after a restart of the game.
+  • The language of the texts can be chosen from those found in the game's
+    archives: Options > Game > Language (after a restart).
   • Smooth unit movement and animation on monitors faster than 30 Hz
     (Options > Video > Smooth Motion, on by default).
   • Smooth camera flights in cutscenes; camera speed no longer depends

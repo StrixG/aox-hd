@@ -37,7 +37,7 @@ def exe():
 def dll():
     src = os.path.join(ROOT, 'src')
     files = ' '.join('"%s"' % f for f in sorted(glob.glob(os.path.join(src, '*.cpp'))))
-    msvc('/O2 /EHsc /GL /Gy /GS- /Zi /FS /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /DEBUG /PDB:"%s" /PDBALTPATH:aoxhook.pdb /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib shell32.lib'
+    msvc('/O2 /EHsc /GL /Gy /GS- /Zi /FS /LD /MT /MP %s /Fe:"%s" /link /NOLOGO /DEBUG /PDB:"%s" /PDBALTPATH:aoxhook.pdb /LTCG /OPT:REF /OPT:ICF /DEF:"%s" /IMPLIB:aoxhook.lib kernel32.lib user32.lib shell32.lib advapi32.lib'
          % (files, DLL, DLL[:-3] + 'pdb', os.path.join(src, 'aoxhook.def')))
 
 def layouts():
@@ -47,7 +47,8 @@ def layouts():
 # test program: compiler flags, sources in src/, linker options
 TESTS = dict(hook=('/O2 /MT', 'hook', ''), crash=('/O2 /MT', 'crash_dump hook', 'user32.lib shell32.lib'), scale=('/O2 /MT', 'resolution cvars hook', 'user32.lib'),
              gui_scale=('/O2 /EHsc /MT', 'gui_scale font_hires glyph_cell resolution cvars hook', 'user32.lib'), glyph=('/O2 /EHsc /MT', 'glyph_cell', ''),
-             interp=('/O2 /MT', 'interp_math', ''), camera=('/O2 /MT', 'camera_math', ''))
+             interp=('/O2 /MT', 'interp_math', ''), camera=('/O2 /MT', 'camera_math', ''),
+             monitor=('/O2 /MT', 'monitor early_setting', 'user32.lib advapi32.lib'))
 
 def test():
     import test_addresses, test_templates
@@ -62,7 +63,7 @@ def test():
         r = subprocess.run([p], capture_output=True, text=True, errors='replace')
         return name, r.returncode, r.stdout + r.stderr
     def templates():
-        t = compile('eval_templates', 'eval_templates.cpp', '/O2 /MT', 'layout_template resolution cvars hook', 'user32.lib')
+        t = compile('eval_templates', 'eval_templates.cpp', '/O2 /MT', 'layout_template resolution monitor language early_setting cvars hook', 'user32.lib advapi32.lib')
         test_templates.run(t, LAYOUTS); test_templates.run(t, LAYOUTS_EN)
         return 'templates', 0, ''
     with concurrent.futures.ThreadPoolExecutor(4) as pool:

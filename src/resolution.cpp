@@ -9,7 +9,7 @@
 // ---- resolution table ----
 // The game knows a mode by its width only (helper 0x45fcc0: width -> height), but the ui_Resolution cvar keeps the
 // whole text picked in Options ("2560x1080"), so modes of the same width are told apart by that text.
-// Sorted by width, then height. The desktop mode of the primary monitor is added on first use; layouts need at least
+// Sorted by width, then height. The desktop modes of the monitors are added on first use; layouts need at least
 // 1280x1024-class space, so only modes >= 1280 wide and >= 1024 high qualify; the GUI MaxSize (mkexe.py) caps them at 8192.
 #define MAXRES 48
 static int gRes[MAXRES][2] = {
@@ -27,19 +27,22 @@ static bool gSetting;                                   // inside the game's mod
 bool (*gModeSupported)(int w, int h);
 
 static bool known(int w, int h) { for (int i = 0; i < gResN; i++) if (gRes[i][0] == w && gRes[i][1] == h) return true; return false; }
+static void addDesktop(const char* device, bool primary) {
+    DEVMODEA dm; memset(&dm, 0, sizeof dm); dm.dmSize = sizeof dm;
+    if (!EnumDisplaySettingsA(device, ENUM_CURRENT_SETTINGS, &dm)) return;
+    int w = (int)dm.dmPelsWidth, h = (int)dm.dmPelsHeight, i;
+    if (w < 1280 || h < 1024 || w > 8192 || h > 8192) return;
+    if (primary) { gDeskW = w; gDeskH = h; }
+    if (known(w, h) || gResN >= MAXRES) return;
+    for (i = gResN; i > 0 && (gRes[i - 1][0] > w || (gRes[i - 1][0] == w && gRes[i - 1][1] > h)); i--) { gRes[i][0] = gRes[i - 1][0]; gRes[i][1] = gRes[i - 1][1]; }
+    gRes[i][0] = w; gRes[i][1] = h; gResN++;
+}
 static void initRes() {
     if (gResReady) return;
-    DEVMODEA dm; memset(&dm, 0, sizeof dm); dm.dmSize = sizeof dm;
-    if (EnumDisplaySettingsA(NULL, ENUM_CURRENT_SETTINGS, &dm)) {
-        int w = (int)dm.dmPelsWidth, h = (int)dm.dmPelsHeight, i;
-        if (w >= 1280 && h >= 1024 && w <= 8192 && h <= 8192) {
-            gDeskW = w; gDeskH = h;
-            if (!known(w, h) && gResN < MAXRES) {
-                for (i = gResN; i > 0 && (gRes[i - 1][0] > w || (gRes[i - 1][0] == w && gRes[i - 1][1] > h)); i--) { gRes[i][0] = gRes[i - 1][0]; gRes[i][1] = gRes[i - 1][1]; }
-                gRes[i][0] = w; gRes[i][1] = h; gResN++;
-            }
-        }
-    }
+    addDesktop(NULL, true);
+    DISPLAY_DEVICEA dd; dd.cb = sizeof dd;
+    for (DWORD i = 0; EnumDisplayDevicesA(NULL, i, &dd, 0); i++)
+        if ((dd.StateFlags & DISPLAY_DEVICE_ATTACHED_TO_DESKTOP) && !(dd.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE)) addDesktop(dd.DeviceName, false);
     gResReady = true;
 }
 // height for a bare width: the desktop mode, else the mode closest to 16:9

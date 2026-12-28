@@ -2,10 +2,10 @@
 #include "hook.h"
 #include <string.h>
 
-CvarHandle gInterp, gAA, gBorderless, gScale, gMoveSway;
+CvarHandle gInterp, gAA, gBorderless, gScale, gMoveSway, gMonitor, gLanguage;
 static CvarHandle gSkipIntro;                          // ui_SkipIntro: startup logos / intro movies on and off
 static const char kSkipIntro[] = "ui_SkipIntro", kInterp[] = "gfx_Interpolation", kAA[] = "gfx_AntiAliasing",
-                  kBorderless[] = "gfx_Borderless", kScaleName[] = "ui_Scale", kMoveSway[] = "cam_MoveSway";
+                  kBorderless[] = "gfx_Borderless", kScaleName[] = "ui_Scale", kMoveSway[] = "cam_MoveSway", kMonitor[] = "gfx_Monitor", kLanguage[] = "ui_Language";
 static volatile bool gReady;
 struct StrRef { const char* p; int n; };
 typedef void (__fastcall *PFNCTOR)(void* self, void* edx);                                   // 0x43f540 thiscall
@@ -30,6 +30,8 @@ static void __cdecl RegisterUiCvars() {
     regBool(&gBorderless, kBorderless, false);
     regInt(&gScale, kScaleName, 0);
     regBool(&gMoveSway, kMoveSway, true);
+    regInt(&gMonitor, kMonitor, 0);
+    regInt(&gLanguage, kLanguage, 0);
     gReady = true;
 }
 bool cvarsReady() { return gReady; }
@@ -39,6 +41,27 @@ float cvarValue(CvarHandle* h) {
     if (!mgr || !h->id) return 0;
     typedef float (__fastcall *PFNGETF)(void*, void*, int);
     return ((PFNGETF)(*(void***)mgr)[0xbc / 4])(mgr, 0, h->id);
+}
+// The Options window has two arrays of 36 items: cvar names (0xa70b30) and the controls of the same names (0xac3b70), filled by
+// 0x493490, read by 0x491910 (apply) and 0x488eb0 (show). There are no unused names left, so both are moved here with room for more.
+static void extendOptions() {
+    enum { OLD = 36, MORE = 2, ALL = OLD + MORE };
+    static const char* names[ALL]; static void* controls[ALL];
+    static const char* const more[MORE] = { kMonitor, kLanguage };
+    const unsigned n = at(0xa70b30), c = at(0xac3b70);
+    struct Ref { unsigned va; int len; unsigned char code[3]; unsigned old, now; } refs[] = {
+        { at(0x491970), 2, { 0x8b, 0x83 }, n, (unsigned)names },                 // mov eax,[ebx+names]
+        { at(0x493750), 3, { 0x8b, 0x14, 0x9d }, n, (unsigned)names },           // mov edx,[ebx*4+names]
+        { at(0x488ecb), 1, { 0xbf }, c, (unsigned)controls },                    // mov edi,controls
+        { at(0x491a02), 2, { 0x8b, 0xb3 }, c, (unsigned)controls },              // mov esi,[ebx+controls]
+        { at(0x493765), 3, { 0x89, 0x3c, 0x9d }, c, (unsigned)controls },        // mov [ebx*4+controls],edi
+        { at(0x488f49), 2, { 0x81, 0xff }, c + OLD * 4, (unsigned)(controls + ALL) },      // cmp edi,end
+        { at(0x491b08), 2, { 0x81, 0xfb }, OLD * 4, ALL * 4 } };                 // cmp ebx,size
+    static const unsigned char count[3] = { 0x83, 0xfb, OLD }, newCount[3] = { 0x83, 0xfb, ALL };                 // cmp ebx,count
+    for (auto& r : refs) if (memcmp((void*)r.va, r.code, r.len) || *(unsigned*)(r.va + r.len) != r.old) { logLine("Options: unexpected code at 0x%x, no new items", r.va); return; }
+    if (!patchBytes(at(0x4937f4), count, newCount, 3)) return;                   // all or nothing
+    memcpy(names, (void*)n, OLD * 4); memcpy(names + OLD, more, sizeof more);
+    for (auto& r : refs) patchBytes(r.va + r.len, &r.old, &r.now, 4);
 }
 void installCvars() {
     redirectCall(at(0x56427a), at(0x463b50), (void*)RegisterUiCvars);
@@ -64,4 +87,5 @@ void installCvars() {
     // gfx_Shadow (no such cvar, its checkbox is hidden) -> cam_MoveSway (checkbox on the Video tab)
     const char* oldName6 = *(const char**)at(0xa70b74); const char* newName6 = kMoveSway;
     if (oldName6 && !IsBadReadPtr(oldName6, 11) && strcmp(oldName6, "gfx_Shadow") == 0) patchBytes(at(0xa70b74), &oldName6, &newName6, 4);
+    extendOptions();                                      // last: copies the names
 }

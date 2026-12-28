@@ -10,6 +10,7 @@
 #include "frame_rate.h"
 #include "game_clock.h"
 #include "interp.h"
+#include "language.h"
 #include "libxml_proxy.h"
 #include "msaa.h"
 #include "options_window.h"
@@ -29,6 +30,7 @@ BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     installDisplay();
     installHiresFonts();
     installCvars();
+    installLanguage();
     installInterpolation();
     installFrameHook();
     installFrameRateFixes();

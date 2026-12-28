@@ -3,6 +3,7 @@
 #include "display.h"
 #include "gui_scale.h"
 #include "hook.h"
+#include "monitor.h"
 #include "resolution.h"
 #include <windows.h>
 #include <d3d9.h>
@@ -81,6 +82,12 @@ static HRESULT STDMETHODCALLTYPE HReset(IDirect3DDevice9* d, D3DPRESENT_PARAMETE
     return r;
 }
 static HRESULT STDMETHODCALLTYPE HCreateDev(IDirect3D9* self, UINT ad, D3DDEVTYPE t, HWND w, DWORD fl, D3DPRESENT_PARAMETERS* pp, IDirect3DDevice9** out) {
+    if (!ad && (ad = monitorForDevice(self)) != 0) {                                    // not on the chosen monitor = on the primary one
+        HRESULT r = HCreateDev(self, ad, t, w, fl, pp, out);
+        if (SUCCEEDED(r)) return r;
+        logLine("no device on monitor %u: 0x%08x", ad + 1, (unsigned)r);
+        ad = monitorPrimary();
+    }
     gD3D = self; gAdapter = ad; gDevType = t;
     if (!pp) return oCreateDev(self, ad, t, w, fl, pp, out);
     D3DPRESENT_PARAMETERS mine = *pp;
@@ -102,10 +109,10 @@ static HRESULT STDMETHODCALLTYPE HCreateDev(IDirect3D9* self, UINT ad, D3DDEVTYP
 }
 // the same list the game checks a full-screen mode against (0x8148c0); no list = no filter
 static bool modeSupported(int w, int h) {
-    UINT n = gD3D ? gD3D->GetAdapterModeCount(gAdapter, D3DFMT_X8R8G8B8) : 0;
+    UINT ad = monitorForModes(wantBorderless()), n = gD3D ? gD3D->GetAdapterModeCount(ad, D3DFMT_X8R8G8B8) : 0;
     for (UINT i = 0; i < n; i++) {
         D3DDISPLAYMODE m;
-        if (SUCCEEDED(gD3D->EnumAdapterModes(gAdapter, D3DFMT_X8R8G8B8, i, &m)) && (int)m.Width == w && (int)m.Height == h) return true;
+        if (SUCCEEDED(gD3D->EnumAdapterModes(ad, D3DFMT_X8R8G8B8, i, &m)) && (int)m.Width == w && (int)m.Height == h) return true;
     }
     return n == 0;
 }

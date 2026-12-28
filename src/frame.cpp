@@ -4,6 +4,7 @@
 #include "display.h"
 #include "hook.h"
 #include "interp.h"
+#include "language.h"
 #include "texture_dump.h"
 
 typedef void (__cdecl *PFNVOID0)();
@@ -15,6 +16,7 @@ static void __cdecl HFrame() {           // 0x6da8b0 render + Present
     closeTick();
     displayTick();
     crashDumpsTick();
+    languageTick();
     textureDumpTick();
 }
 void installFrameHook() {

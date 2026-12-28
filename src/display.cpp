@@ -2,6 +2,7 @@
 #include "cvars.h"
 #include "game.h"
 #include "hook.h"
+#include "monitor.h"
 #include "resolution.h"
 
 // ---- full-screen window ----
@@ -46,17 +47,14 @@ static BOOL WINAPI HGetClientRect(HWND h, RECT* r) {
 static int WINAPI HWrapMetrics(int i) { return !gMode.lw ? GetSystemMetrics(i) : i == SM_CXSCREEN ? gMode.lw : gMode.lh; }
 static BOOL WINAPI HWrapCursor(int x, int y) { POINT p = { x, y }; HClientToScreen(gameWindow(), &p); return SetCursorPos(p.x, p.y); }
 
-static bool monitorRect(HWND h, RECT* r) {
-    MONITORINFO mi; mi.cbSize = sizeof mi;
-    if (!GetMonitorInfoA(MonitorFromWindow(h, MONITOR_DEFAULTTOPRIMARY), &mi)) return false;
-    *r = mi.rcMonitor;
-    return true;
-}
 static BOOL WINAPI HSetWindowPos(HWND h, HWND after, int x, int y, int w, int t, UINT fl) {
     if (ours(h) && !(fl & (SWP_NOSIZE | SWP_NOMOVE))) {                             // the game passes the logical size
-        RECT r;
-        if (wantBorderless() && monitorRect(h, &r)) { x = r.left; y = r.top; w = r.right - r.left; t = r.bottom - r.top; }
-        else { w = gMode.w; t = gMode.h; }
+        RECT r; bool window = wantBorderless();
+        w = gMode.w; t = gMode.h;
+        if (monitorRect(h, window, &r)) {
+            x = r.left; y = r.top;
+            if (window) { w = r.right - r.left; t = r.bottom - r.top; }
+        }
     }
     return SetWindowPos(h, after, x, y, w, t, fl);
 }
@@ -66,6 +64,7 @@ static HWND WINAPI HForeground() { return wantBorderless() ? gameWindow() : GetF
 static bool __fastcall HModeExists(void* self, void*, int w, int h, int fmt) {
     if (wantBorderless()) return true;
     if (w == gMode.lw && h == gMode.lh) { w = gMode.w; h = gMode.h; }
+    if (monitorForModes(false) && gModeSupported && !gModeSupported(w, h)) return false;   // the game asks all monitors together
     return ((bool (__fastcall*)(void*, void*, int, int, int))at(0x8148c0))(self, 0, w, h, fmt);
 }
 
@@ -73,11 +72,12 @@ static bool gClipped;
 static void releaseCursor() { if (gClipped) { ClipCursor(NULL); gClipped = false; } }
 void displayFocus(bool active) { if (!active) releaseCursor(); }
 void displayTick() {
+    monitorTick();
     HWND h = gameWindow();
     if (!ours(h)) return;
     if (GetForegroundWindow() != h || IsIconic(h)) { releaseCursor(); return; }
     RECT m, r;
-    if (wantBorderless() && monitorRect(h, &m) && GetWindowRect(h, &r) && !EqualRect(&m, &r)) {      // e.g. right after exclusive mode
+    if (wantBorderless() && monitorRect(h, true, &m) && GetWindowRect(h, &r) && !EqualRect(&m, &r)) {      // right after exclusive mode, another monitor chosen
         SetWindowLongA(h, GWL_STYLE, (LONG)(WS_POPUP | WS_VISIBLE));
         SetWindowPos(h, HWND_NOTOPMOST, m.left, m.top, m.right - m.left, m.bottom - m.top, SWP_FRAMECHANGED);
     }

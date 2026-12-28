@@ -60,8 +60,8 @@ python tools\match_exe.py en14 [va]  # rewrite the en14 address table / look up 
   `src\layout_template.cpp`.
 - Layouts cannot stretch textures; only a `Background` with `BackgroundMode` `Streched` (the engine's spelling) scales.
 - A new resolution goes to `gRes` (sorted) and to `RES_SAMPLE` in `make_layouts.py`, which is the size check.
-- Options controls bind to cvars by name through a fixed table (`0xa70b30..0xa70bbc`). All its unused slots are taken, a new option needs
-  another way.
+- Options controls bind to cvars by name through a table that `extendOptions()` in `src\cvars.cpp` moves into the DLL: add the name of a new
+  option to `more` there.
 - Never write interpolated values into scene nodes: the render code updates node data itself. Hand over a copy.
 - Never write into the game's `D3DPRESENT_PARAMETERS`: it takes its GUI size from there.
 - Never change the version object `0xf5857c`: saves, replays and network games compare it.
